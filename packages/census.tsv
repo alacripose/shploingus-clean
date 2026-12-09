@@ -9,7 +9,7 @@ architecture	documents	architecture/workspace.dsl	22386	1
 artifacts	records	artifacts/agents-judge.json	4165	1
 chains	records	chains/workspace.chain	1532419	1
 clean-room	reference	clean-room/.specify/memory/constitution.md	3598891	186
-conformance	records	conformance/missing-docs.txt	26195	3
+conformance	records	conformance/missing-docs.txt	26391	3
 crates	source	Cargo.toml	13674126	469
 display-packages	source	display-packages/README.md	135369	37
 docs	documents	docs/LEDGER.md	41475875	322
