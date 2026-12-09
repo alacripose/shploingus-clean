@@ -18,7 +18,7 @@
 //!
 //! # The `axis.rs` pattern, and why it is here
 //!
-//! `C:/home/<user>/Documents/shploingus-game/crates/diffusion-core/src/axis.rs`
+//! `C:/Users/ala/Documents/shploingus-game/crates/diffusion-core/src/axis.rs`
 //! gets coverage right in a way this project could not argue its way into on its
 //! own, and this module is that pattern applied to the crate set:
 //!

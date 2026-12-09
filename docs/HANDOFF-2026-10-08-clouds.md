@@ -37,10 +37,10 @@ Since the cloud pass landed, the game **freezes and then crashes** once clouds a
 Two screenshots the user attached (temporary paths; copy them into the repo if they should be
 kept):
 
-- `<home>\AppData\Local\Temp\freebuff-desktop-pastes\paste-1791467548293-27996.png` —
+- `C:\Users\ala\AppData\Local\Temp\freebuff-desktop-pastes\paste-1791467548293-27996.png` —
   the frame **after the crash**: scattered shaded squares. This is the post-crash surface, in
   the user's words; it is not the cloud render and must not be read as one.
-- `<home>\AppData\Local\Temp\freebuff-desktop-pastes\paste-1791468280614-27996.png` —
+- `C:\Users\ala\AppData\Local\Temp\freebuff-desktop-pastes\paste-1791468280614-27996.png` —
   the game **before** the crash, showing the wispy cloud streaks in the sky.
 
 Leading hypothesis, **unproven**: the fullscreen march hangs the GPU (Vulkan device loss →

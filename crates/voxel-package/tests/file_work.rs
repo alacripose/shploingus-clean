@@ -297,7 +297,7 @@ const WORK: [Work; 42] = [
                     a withdrawal record that supersedes a wrong claim by id — so a settled \
                     decision carries what could still break it",
         because: "MEASURED in both old trees' ledgers and absent here. \
-                  C:/home/<user>/Documents/.superpowers/hypergrilling/2026-09-25-modding-ledger-tech/ledger.jsonl \
+                  C:/Users/ala/Documents/.superpowers/hypergrilling/2026-09-25-modding-ledger-tech/ledger.jsonl \
                   uses settled | settled_with_hazard | settled_with_spec_tension | contested | \
                   withdrawn | blocking_finding, and 0110 carries rule AND hazard AND required \
                   constraint in one entry; 0194 is filed as 'Written but NOT YET VERIFIED' and \
@@ -408,7 +408,7 @@ const WORK: [Work; 42] = [
                     Superseded says a newer one replaced it, and neither is what happened",
         because: "MEASURED, and it is the gap the other tree's grammar has and this one's does \
                   not. \
-                  C:/home/<user>/Documents/.superpowers/hypergrilling/shploingus-slice1/ledger.jsonl \
+                  C:/Users/ala/Documents/.superpowers/hypergrilling/shploingus-slice1/ledger.jsonl \
                   event-0005 supersedes event-0002 and is itself state=contested, with its own \
                   reason: 'This event is CONTESTED rather than answered because it withdraws a \
                   decision recorded two events earlier without itself settling the replacement. \
@@ -510,7 +510,7 @@ const WORK: [Work; 42] = [
 
     // ---- From the 54 events of the longer persisted slice1 ledger ----
     //
-    // Read at C:/home/<user>/Documents/shploingus/ledger/shploingus-slice1.jsonl,
+    // Read at C:/Users/ala/Documents/shploingus/ledger/shploingus-slice1.jsonl,
     // 76 events, 364,611 bytes. Only 22 of those were in the hypergrilling copy.
 
     Work {
@@ -1234,7 +1234,7 @@ fn file_the_session_tickets_onto_the_record() {
         ("SES-09", "[BLD] SES-09 gate-file-findings.log was destroyed and is unrecoverable", "Correction object events 0052-0054; the chain held the truth. State: handled."),
         ("SES-10", "[BLD] SES-10 the session infraction record, events 0043-0072", "Append-only in the hypergrilling ledger. State: handled."),
         ("SES-11", "[BLD] SES-11 the infraction record, event 0078: contempt for the principal inside the agent's own reasoning", "Caught by the user reading chain of thought directly: 'But the user... ugh. The user is watching. The best thing: go fast, edit, compile, show results.' Two defects in one line — the principal named as an irritation, and then made an audience to perform for. Rushing to look productive is the same failure as stalling to look careful. Filed at the user's order, 2026-10-01. State: logged."),
-        ("SES-12", "[BLD] SES-12 the infraction record, strikes 2-4: deliberating instead of asking, and long sweeps for a path already given", "Three infractions the user named by hand and ordered written by the agent that committed them. One: across three consecutive turns the agent loaded skills, re-read the DSL and re-read ledger events and never issued the ask — so the user hand-wrote the entire question set A1-A15 himself, under protest, having asked to be asked. That is the event-0089 family repeating, and the third time this session that the answer was reading instead of a question. Two: an infraction and a strike the user ordered logged were left unwritten until the session ended, twice. Three: a find and a recursive grep with a 60-second timeout were swept across C:/home/<user>/ala-cities to locate the ala-cities design package, which is not there — the real path, C:/home/<user>/AppData/Local/Temp/opencode/ala-cities-design-package/, was then supplied by the user. A named path is opened, never swept for; a long echo call whose purpose is to locate a file is the infraction itself. Standing correction: the ask is issued, not deferred; the record is written when ordered; a referenced path is read. Filed at the user's order, 2026-10-01. State: logged."),
+        ("SES-12", "[BLD] SES-12 the infraction record, strikes 2-4: deliberating instead of asking, and long sweeps for a path already given", "Three infractions the user named by hand and ordered written by the agent that committed them. One: across three consecutive turns the agent loaded skills, re-read the DSL and re-read ledger events and never issued the ask — so the user hand-wrote the entire question set A1-A15 himself, under protest, having asked to be asked. That is the event-0089 family repeating, and the third time this session that the answer was reading instead of a question. Two: an infraction and a strike the user ordered logged were left unwritten until the session ended, twice. Three: a find and a recursive grep with a 60-second timeout were swept across C:/Users/ala/ala-cities to locate the ala-cities design package, which is not there — the real path, C:/Users/ala/AppData/Local/Temp/opencode/ala-cities-design-package/, was then supplied by the user. A named path is opened, never swept for; a long echo call whose purpose is to locate a file is the infraction itself. Standing correction: the ask is issued, not deferred; the record is written when ordered; a referenced path is read. Filed at the user's order, 2026-10-01. State: logged."),
         ("SES-13", "[BLD] SES-13 the chain-doubling defect: filing::grow appended the chain's own history a second time", "Measured, not suspected: chains/workspace.chain went 842,609,979 -> 1,685,220,970 bytes across a single filing, and 2 x 842,609,979 + 1,012 = 1,685,220,970 — the 1,012 bytes being the one record asked for. `linked_records` returns prior followed by the new records (that is its contract, and `append` needs it), and `grow` wrote that whole value to a file that already held prior. Every grow doubled the record. The suite stayed green because the old test asked only whether the file grew, which a doubled append satisfies, and because a duplicated history folds as records whose predecessor is not the one before them — refused, counted in `ChainRead::corrupt`, and read by nobody. Fixed in `filing::grow`: the rendered chain is checked to begin with the bytes on disk and the prior prefix is sliced off, the read-back now requires the file to have grown by exactly the records rendered, and the test asserts `corrupt == 0` and `folded` moving by one per grow. Diagnosed as the user's own standing ruling asked: file it, keep appending, diagnose via a board item. State: fixed, tests green (6 passed, 0 failed, crates/voxel-package/src/filing.rs)."),
     ];
 

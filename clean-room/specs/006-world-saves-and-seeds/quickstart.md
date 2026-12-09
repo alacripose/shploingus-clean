@@ -25,7 +25,7 @@ No network is required: the crate depends only on `sha2`, already resolved local
 ```bash
 cargo run --offline
 # measured 2026-10-12 (the binary takes no arguments; the world is the reference declaration's):
-#   U9 save:          465 bytes at "<home>\\AppData\\Local\\Temp\\shploingus-u9.save"
+#   U9 save:          465 bytes at "C:\\Users\\ala\\AppData\\Local\\Temp\\shploingus-u9.save"
 #                     (the file and the re-encoding are the bytes written = true)
 #   U9 identity:      seed=1592639215 period=1s tick=3  ruleset 7 revision 3
 #   U9 record:        2 event(s), head 6d0ae0913d918d986e0c5ab51049a8f4f707694f3398db6138cecffe278acb23

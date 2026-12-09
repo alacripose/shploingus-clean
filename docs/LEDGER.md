@@ -1692,7 +1692,7 @@ fails or the game's own build refuses with a report. Both are put to the user ra
 ### 52.2 The landing page's design surface — **reference**, and it is a real token system
 
 Found at `F:\Documents\alacripose-landing` (1,541-line `index.html`, 417-line `minecraft.html`,
-and `tools/`), plus a second copy under `/d/home/<user>/Downloads/Alacripose` (Lua/audio
+and `tools/`), plus a second copy under `/d/Users/alacrity/Downloads/Alacripose` (Lua/audio
 assets, no design surface). Read for what it *is*, not as authority: it is **not one of the
 three lineages the user selected**, so nothing below binds until they say so.
 
@@ -2269,9 +2269,9 @@ The user's note, 2026-09-30: *"there is also the file axis.rs, a lot of the miss
 shploingus-game are supposed to be evaluators for the building"*, followed by: *"I think there was
 some oracle related code in awa3d and the laya cua bot."*
 
-**Where it actually was, after searching:** `C:/home/<user>/Documents/laya-cua-agent` is a **Minecraft
+**Where it actually was, after searching:** `C:/Users/ala/Documents/laya-cua-agent` is a **Minecraft
 server directory only** (`server/`, `logs/`, `world/`, `eula.txt`) and holds no oracle code. The
-material is in `C:/home/<user>/AWA3D.zip` (2,564 entries), principally `awa3d_effort.py` (339 lines)
+material is in `C:/Users/ala/AWA3D.zip` (2,564 entries), principally `awa3d_effort.py` (339 lines)
 and `CONTEXT.md`, and in the `awa3d` skill file. This is recorded so a successor does not repeat the
 search or assume the first path was skipped.
 
@@ -3866,7 +3866,7 @@ it**."*
 | lines each | **51,273** |
 | lines differing between the two versions | **5,850** (one block, lines 11,830–13,783) |
 | location of all four | `docs/design_reference/` and `docs/original_reference/` — **reference directories, no copy at any project root** |
-| `godplan/` or `axes.py` anywhere under `<home>\Documents` or `F:\Documents` | **not found** |
+| `godplan/` or `axes.py` anywhere under `C:\Users\ala\Documents` or `F:\Documents` | **not found** |
 
 **The generator is not on disk.** The file's first line is
 `<!-- GENERATED FILE — derive it with godplan.reconstruct, never hand-edit it (rule 77) -->`, and
@@ -6310,7 +6310,7 @@ its sibling** — a sourced value the instance carries, refused when absent, nev
 ### 91.3 The visual reference, reported as zero
 
 The meta-ball surface reference was searched for and **not found**: `grep -rlisE "meta.?ball"`
-over `/c/home/<user>/Documents/shploingus` for `*.jsonl` and `*.md` returns **no files**, and
+over `/c/Users/ala/Documents/shploingus` for `*.jsonl` and `*.md` returns **no files**, and
 `ledger/shploingus-slice1.jsonl` scores **0**. Per C-88.3 an absence claim gets *read*, so this
 is stated as **"not in the tree searched"** and not as *unruled*. The nearest thing on the record
 is `docs/TODO.md` §3.5 in the user's own words — *"the subvoxels on the surface of water animate

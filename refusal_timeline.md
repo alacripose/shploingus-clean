@@ -40,8 +40,8 @@ Let me look. Time is limited; be surgical.
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "field.at\|light.at\|\.at(cell\|bands" crates/voxel-client/src/scene.rs | head -30; echo ===; sed -n '2820,2860p' crates/shploingus/src/main.rs
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "field.at\|light.at\|\.at(cell\|bands" crates/voxel-client/src/scene.rs | head -30; echo ===; sed -n '2820,2860p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "field.at\|light.at\|\.at(cell\|bands" crates/voxel-client/src/scene.rs | head -30; echo ===; sed -n '2820,2860p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "field.at\|light.at\|\.at(cell\|bands" crates/voxel-client/src/scene.rs | head -30; echo ===; sed -n '2820,2860p' crates/shploingus/src/main.rs
 
 stdout:
 37:/// A callback that gives the world's light at a cell, in band order (B3, B4, B5).
@@ -126,8 +126,8 @@ Let me check the shading shader's use of the flag/bands and the fallback. grep s
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "light_direct\|light_diffuse\|measured\|has_light\|unmeasured" crates/voxel-client/src/shading.wgsl | head -30; echo ===; grep -rn "light_direct" crates/voxel-client/src/*.rs | head -20
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "light_direct\|light_diffuse\|measured\|has_light\|unmeasured" crates/voxel-client/src/shading.wgsl | head -30; echo ===; grep -rn "light_direct" crates/voxel-client/src/*.rs | head -20
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "light_direct\|light_diffuse\|measured\|has_light\|unmeasured" crates/voxel-client/src/shading.wgsl | head -30; echo ===; grep -rn "light_direct" crates/voxel-client/src/*.rs | head -20
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "light_direct\|light_diffuse\|measured\|has_light\|unmeasured" crates/voxel-client/src/shading.wgsl | head -30; echo ===; grep -rn "light_direct" crates/voxel-client/src/*.rs | head -20
 
 stdout:
 35:    // scale the ladder's footprint is measured with; `y` is how much dither the
@@ -172,8 +172,8 @@ crates/voxel-client/src/scene.rs:2377:            scene.vertices.iter().any(|v| 
 crates/voxel-client/src/scene.rs:2453:            v.light_direct[0]
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '1340,1430p' crates/voxel-client/src/shading.wgsl
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '1340,1430p' crates/voxel-client/src/shading.wgsl
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '1340,1430p' crates/voxel-client/src/shading.wgsl
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '1340,1430p' crates/voxel-client/src/shading.wgsl
 
 stdout:
     //
@@ -281,8 +281,8 @@ Let me read horizon.wgsl around dome/transmittance/walk for the unmeasured seman
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn horizon_walk\|fn horizon_dome\|fn horizon_transmittance\|unmeasured\|FAR_MEASURED\|return" crates/voxel-client/src/horizon.wgsl | sed -n '1,60p'
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn horizon_walk\|fn horizon_dome\|fn horizon_transmittance\|unmeasured\|FAR_MEASURED\|return" crates/voxel-client/src/horizon.wgsl | sed -n '1,60p'
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn horizon_walk\|fn horizon_dome\|fn horizon_transmittance\|unmeasured\|FAR_MEASURED\|return" crates/voxel-client/src/horizon.wgsl | sed -n '1,60p'
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn horizon_walk\|fn horizon_dome\|fn horizon_transmittance\|unmeasured\|FAR_MEASURED\|return" crates/voxel-client/src/horizon.wgsl | sed -n '1,60p'
 
 stdout:
 21:    // 32 m slot of the 3×3×3 cube. A cell in an unset slot is *unmeasured*, not air — zero means
@@ -317,8 +317,8 @@ stdout:
 326:    return vec2<f32>(total / 5.0, select(0.0, 1.0, measured > 2.5));
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '296,330p' crates/voxel-client/src/horizon.wgsl; echo ===RS; sed -n '150,240p' crates/voxel-client/src/horizon.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '296,330p' crates/voxel-client/src/horizon.wgsl; echo ===RS; sed -n '150,240p' crates/voxel-client/src/horizon.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '296,330p' crates/voxel-client/src/horizon.wgsl; echo ===RS; sed -n '150,240p' crates/voxel-client/src/horizon.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '296,330p' crates/voxel-client/src/horizon.wgsl; echo ===RS; sed -n '150,240p' crates/voxel-client/src/horizon.rs
 
 stdout:
 }
@@ -492,8 +492,8 @@ Let me re-read the stamp loop and stamp() to check for a bug where chunks stampe
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub fn stamp\|pub fn retain\|pub fn recenter\|fn clear_slot\|far_anchor\|fn covers" -A 40 crates/voxel-client/src/horizon.rs | sed -n '1,130p'
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub fn stamp\|pub fn retain\|pub fn recenter\|fn clear_slot\|far_anchor\|fn covers" -A 40 crates/voxel-client/src/horizon.rs | sed -n '1,130p'
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub fn stamp\|pub fn retain\|pub fn recenter\|fn clear_slot\|far_anchor\|fn covers" -A 40 crates/voxel-client/src/horizon.rs | sed -n '1,130p'
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub fn stamp\|pub fn retain\|pub fn recenter\|fn clear_slot\|far_anchor\|fn covers" -A 40 crates/voxel-client/src/horizon.rs | sed -n '1,130p'
 
 stdout:
 165:    far_anchor: [i32; 3],
@@ -652,8 +652,8 @@ Hmm, does tree_shared return Some for all resident chunks? Let me check voxel-wo
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn tree_shared\|fn tree_chunks\|fn tree_version\|fn drawn\|fn meshes" -A 18 crates/voxel-work/src/stream.rs | head -90
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn tree_shared\|fn tree_chunks\|fn tree_version\|fn drawn\|fn meshes" -A 18 crates/voxel-work/src/stream.rs | head -90
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn tree_shared\|fn tree_chunks\|fn tree_version\|fn drawn\|fn meshes" -A 18 crates/voxel-work/src/stream.rs | head -90
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn tree_shared\|fn tree_chunks\|fn tree_version\|fn drawn\|fn meshes" -A 18 crates/voxel-work/src/stream.rs | head -90
 
 stdout:
 377:    pub fn meshes(&self) -> impl Iterator<Item = &Mesh> {
@@ -754,8 +754,8 @@ Let me look at ResidentScene::sync signature and Residency.
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub struct Residency" -A 30 crates/voxel-client/src/scene.rs | head -45; echo ===; grep -n "pub fn sync" -A 30 crates/voxel-client/src/scene.rs | head -45
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub struct Residency" -A 30 crates/voxel-client/src/scene.rs | head -45; echo ===; grep -n "pub fn sync" -A 30 crates/voxel-client/src/scene.rs | head -45
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub struct Residency" -A 30 crates/voxel-client/src/scene.rs | head -45; echo ===; grep -n "pub fn sync" -A 30 crates/voxel-client/src/scene.rs | head -45
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub struct Residency" -A 30 crates/voxel-client/src/scene.rs | head -45; echo ===; grep -n "pub fn sync" -A 30 crates/voxel-client/src/scene.rs | head -45
 
 stdout:
 1492:pub struct Residency {
@@ -851,8 +851,8 @@ Yes—main line 2839: let held = field.as_ref().map(|f| f.borrow().held()).unwra
 
 
 Run
-cd /c/<home>/Documents/shploingus-clean 2>/dev/null; cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub fn held\|fn held" -A 16 crates/voxel-client/src/field.rs; echo ===; grep -n "held" crates/voxel-client/src/field.rs | head -20
-cd /c/<home>/Documents/shploingus-clean 2>/dev/null; cd /c/home/<user>/Documents/shploingus-clean && grep -n "pub fn held\|fn held" -A 16 crates/voxel-client/src/field.rs; echo ===; grep -n "held" crates/voxel-client/src/field.rs | head -20
+cd /c/Users/Documents/shploingus-clean 2>/dev/null; cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub fn held\|fn held" -A 16 crates/voxel-client/src/field.rs; echo ===; grep -n "held" crates/voxel-client/src/field.rs | head -20
+cd /c/Users/Documents/shploingus-clean 2>/dev/null; cd /c/Users/ala/Documents/shploingus-clean && grep -n "pub fn held\|fn held" -A 16 crates/voxel-client/src/field.rs; echo ===; grep -n "held" crates/voxel-client/src/field.rs | head -20
 
 stdout:
 481:    pub fn held(&self) -> usize {
@@ -976,8 +976,8 @@ You're right — that's a decisive rule, and the current code breaks it. Let me 
 Ran commands, edited a file
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '940,1000p' crates/voxel-client/src/scene.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '940,1000p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '940,1000p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '940,1000p' crates/voxel-client/src/scene.rs
 
 stdout:
                     Err(_) => None,
@@ -1103,8 +1103,8 @@ Given budget, do the CPU gate + a doc note. Let me find the sync call.
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "resident.sync\|\.sync(" crates/shploingus/src/main.rs | head; echo ===; sed -n '2930,3000p' crates/shploingus/src/main.rs
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "resident.sync\|\.sync(" crates/shploingus/src/main.rs | head; echo ===; sed -n '2930,3000p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "resident.sync\|\.sync(" crates/shploingus/src/main.rs | head; echo ===; sed -n '2930,3000p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "resident.sync\|\.sync(" crates/shploingus/src/main.rs | head; echo ===; sed -n '2930,3000p' crates/shploingus/src/main.rs
 
 stdout:
 2910:            self.resident.sync(
@@ -1182,8 +1182,8 @@ stdout:
         // **It is one number for the frame, and it is the shader that spends it.** The scene
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '2896,2925p' crates/shploingus/src/main.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '2896,2925p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '2896,2925p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '2896,2925p' crates/shploingus/src/main.rs
 
 stdout:
         let eye_chunk = self.chunk_of_eye();
@@ -1242,8 +1242,8 @@ Let me look at ResidentScene's per-chunk emission quickly (search for fn emit or
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn add_block\|fn build_block\|fn emit\|fn refresh\|fn add(" crates/voxel-client/src/scene.rs | head; echo ===; sed -n '1800,1900p' crates/voxel-client/src/scene.rs
-cd /c/home/<user>/Documents/shploingus-clean && grep -n "fn add_block\|fn build_block\|fn emit\|fn refresh\|fn add(" crates/voxel-client/src/scene.rs | head; echo ===; sed -n '1800,1900p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn add_block\|fn build_block\|fn emit\|fn refresh\|fn add(" crates/voxel-client/src/scene.rs | head; echo ===; sed -n '1800,1900p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && grep -n "fn add_block\|fn build_block\|fn emit\|fn refresh\|fn add(" crates/voxel-client/src/scene.rs | head; echo ===; sed -n '1800,1900p' crates/voxel-client/src/scene.rs
 
 stdout:
 924:    fn emit(
@@ -1478,20 +1478,20 @@ Run check.
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate.txt; tail -6 logs/check-light-gate.txt
-cd /c/home/<user>/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate.txt; tail -6 logs/check-light-gate.txt
+cd /c/Users/ala/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate.txt; tail -6 logs/check-light-gate.txt
+cd /c/Users/ala/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate.txt; tail -6 logs/check-light-gate.txt
 
 message:
-Started background command. Check readiness and logs at <home>\AppData\Local\Temp\codebuff-process-lIe6qp\stdout.log and <home>\AppData\Local\Temp\codebuff-process-lIe6qp\stderr.log; starting is not proof of success. Use subsequent terminal calls to inspect or stop PID 20212.
+Started background command. Check readiness and logs at C:\Users\ala\AppData\Local\Temp\codebuff-process-lIe6qp\stdout.log and C:\Users\ala\AppData\Local\Temp\codebuff-process-lIe6qp\stderr.log; starting is not proof of success. Use subsequent terminal calls to inspect or stop PID 20212.
 
 Ran commands, edited a file
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sleep 200; tail -8 logs/check-light-gate.txt
-cd /c/home/<user>/Documents/shploingus-clean && sleep 200; tail -8 logs/check-light-gate.txt
+cd /c/Users/ala/Documents/shploingus-clean && sleep 200; tail -8 logs/check-light-gate.txt
+cd /c/Users/ala/Documents/shploingus-clean && sleep 200; tail -8 logs/check-light-gate.txt
 
 stdout:
-  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\display-packages/alpha-shell/frames
+  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\display-packages/alpha-shell/frames
 
   --- stderr
 
@@ -1548,8 +1548,8 @@ crates/shploingus/src/main.rs · 2/2
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'EOF' p='docs/lighting-sky-and-moon.md' s=open(p,encoding='utf-8',newline='').read() section = """ ## A chunk is drawn only with sampled light **The rule.** A chunk whose horizon cells have not been stamped is **not drawn**: it is absent from the frame, exactly as an unmeshed chunk is, and it is retried on the next frame. It is never drawn on the rig's flat ambient as a stand-in. **Why the rule had to be written.** A chunk that streamed in was handed to the scene before its light had arrived, so its fragments fell through to `rig.ambient` — one number for the whole frame — and the chunk read as unlit against the chunks beside it. That is the whole visible defect: not a wrong light, but a *missing* one with a plausible-looking substitute behind it. The same rule the far surface already obeys applied here: unfilled slots are unmeasured, not air. **Where it lives.** The frame's stamp pass runs before the residency sync (`crates/shploingus/src/main.rs`, the horizon block), and the chunks still wanting a stamp inside the horizon cube are filtered out of `drawn_meshes()` before `ResidentScene::sync` sees them. The cost is one map lookup per resident chunk per frame and no new state; the budget that stamps nine chunks a frame is unchanged, so a chunk that lands during a crossing becomes drawable within one or two frames. **What this trades.** The demo walk's "the chunk under the eye is drawn on the frame it arrives" count now measures *lighted* arrivals: a chunk the streamer holds and the light has not stamped is counted absent, because it is. That is the honest reading — a chunk drawn without its light was the defect, not the arrival. **What it does not claim.** Cells outside the horizon cube (96 m around the eye, three chunks a side) have no stamp and no rule; a fragment there takes the frame's sampled sky and the shadow map, which is the far field's own answer rather than a chunk's. The cube is the boundary of the claim. """ s = s.rstrip() + "\n" + section open(p,'w',encoding='utf-8',newline='').write(s) EOF tail -8 docs/lighting-sky-and-moon.md
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'EOF'
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'EOF' p='docs/lighting-sky-and-moon.md' s=open(p,encoding='utf-8',newline='').read() section = """ ## A chunk is drawn only with sampled light **The rule.** A chunk whose horizon cells have not been stamped is **not drawn**: it is absent from the frame, exactly as an unmeshed chunk is, and it is retried on the next frame. It is never drawn on the rig's flat ambient as a stand-in. **Why the rule had to be written.** A chunk that streamed in was handed to the scene before its light had arrived, so its fragments fell through to `rig.ambient` — one number for the whole frame — and the chunk read as unlit against the chunks beside it. That is the whole visible defect: not a wrong light, but a *missing* one with a plausible-looking substitute behind it. The same rule the far surface already obeys applied here: unfilled slots are unmeasured, not air. **Where it lives.** The frame's stamp pass runs before the residency sync (`crates/shploingus/src/main.rs`, the horizon block), and the chunks still wanting a stamp inside the horizon cube are filtered out of `drawn_meshes()` before `ResidentScene::sync` sees them. The cost is one map lookup per resident chunk per frame and no new state; the budget that stamps nine chunks a frame is unchanged, so a chunk that lands during a crossing becomes drawable within one or two frames. **What this trades.** The demo walk's "the chunk under the eye is drawn on the frame it arrives" count now measures *lighted* arrivals: a chunk the streamer holds and the light has not stamped is counted absent, because it is. That is the honest reading — a chunk drawn without its light was the defect, not the arrival. **What it does not claim.** Cells outside the horizon cube (96 m around the eye, three chunks a side) have no stamp and no rule; a fragment there takes the frame's sampled sky and the shadow map, which is the far field's own answer rather than a chunk's. The cube is the boundary of the claim. """ s = s.rstrip() + "\n" + section open(p,'w',encoding='utf-8',newline='').write(s) EOF tail -8 docs/lighting-sky-and-moon.md
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'EOF'
 p='docs/lighting-sky-and-moon.md'
 s=open(p,encoding='utf-8',newline='').read()
 section = """
@@ -1597,11 +1597,11 @@ side) have no stamp and no rule; a fragment there takes the frame's sampled sky 
 which is the far field's own answer rather than a chunk's. The cube is the boundary of the claim.
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate2.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate2.txt; tail -8 logs/check-light-gate2.txt
-cd /c/home/<user>/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate2.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate2.txt; tail -8 logs/check-light-gate2.txt
+cd /c/Users/ala/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate2.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate2.txt; tail -8 logs/check-light-gate2.txt
+cd /c/Users/ala/Documents/shploingus-clean && cargo check -p shploingus --offline > logs/check-light-gate2.txt 2>&1; echo "EXIT=$?" >> logs/check-light-gate2.txt; tail -8 logs/check-light-gate2.txt
 
 message:
-Started background command. Check readiness and logs at <home>\AppData\Local\Temp\codebuff-process-wynD1C\stdout.log and <home>\AppData\Local\Temp\codebuff-process-wynD1C\stderr.log; starting is not proof of success. Use subsequent terminal calls to inspect or stop PID 18056.
+Started background command. Check readiness and logs at C:\Users\ala\AppData\Local\Temp\codebuff-process-wynD1C\stdout.log and C:\Users\ala\AppData\Local\Temp\codebuff-process-wynD1C\stderr.log; starting is not proof of success. Use subsequent terminal calls to inspect or stop PID 18056.
 
 Thinking
 While it builds: the second half of the user's message — "the growth and shape of the trees needs to not be hand rolled". The profile system design landed last turn; the tree in the game is still flora.rs's block tree. This pass I should at least make the tree's shape and growth derive from the profile law rather than hardcoded blocks — but that requires the shader carrier, which is the next unit.
@@ -1610,8 +1610,8 @@ Given the build is the gate, I'll wait, report, and list the tree work as the ne
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sleep 240; tail -6 logs/check-light-gate2.txt
-cd /c/home/<user>/Documents/shploingus-clean && sleep 240; tail -6 logs/check-light-gate2.txt
+cd /c/Users/ala/Documents/shploingus-clean && sleep 240; tail -6 logs/check-light-gate2.txt
+cd /c/Users/ala/Documents/shploingus-clean && sleep 240; tail -6 logs/check-light-gate2.txt
 
 stdout:
     |
@@ -1651,8 +1651,8 @@ Let me quickly grep the final block to ensure it reads cleanly, then finalize to
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '2834,2884p' crates/shploingus/src/main.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '2834,2884p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '2834,2884p' crates/shploingus/src/main.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '2834,2884p' crates/shploingus/src/main.rs
 
 stdout:
         // when the field measured the cell it stands in; a field holding nothing leaves every corner
@@ -1815,8 +1815,8 @@ Then add the new tests. Then run the scene test filter.
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '3070,3115p' crates/voxel-client/src/scene.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '3070,3115p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '3070,3115p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '3070,3115p' crates/voxel-client/src/scene.rs
 
 stdout:
             );
@@ -1962,8 +1962,8 @@ Now append the test to scene's test module. I'll insert before the final closing
 
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && tail -12 crates/voxel-client/src/scene.rs
-cd /c/home/<user>/Documents/shploingus-clean && tail -12 crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && tail -12 crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && tail -12 crates/voxel-client/src/scene.rs
 
 stdout:
         assert_eq!(two.0.indices.len(), 384, "an 8 × 8 grid is 128 cells, six indices each");
@@ -1982,8 +1982,8 @@ stdout:
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'PY' p='crates/voxel-client/src/scene.rs' s=open(p,encoding='utf-8',newline='').read() add = r''' /// One chunk of clear air: enough for a beam to cross, so a measured cell has the march's /// answer rather than a refusal. struct Air(std::sync::Arc<voxel_mesh::SparseVoxelOctree>); impl crate::field::ChunkTrees for Air { fn tree_at( &self, _pos: voxel_model::ChunkPos, ) -> Option<std::sync::Arc<voxel_mesh::SparseVoxelOctree>> { Some(std::sync::Arc::clone(&self.0)) } } /// **A drawn corner's light is the field's march or it is nothing.** /// /// The two builds below are the same face through the same constructor the frame calls. The /// first asks a field that has measured nothing: every corner says `light_present = 0` and /// carries zero bands, so a chunk in that state is *unlit and says so* rather than wearing the /// rig's number as if it were a measurement. The second measures each corner's own cell from a /// resident octree — the worker's march, run here on this thread because a test has no worker — /// and every corner then carries that measurement, band for band. #[test] fn a_corner_carries_the_fields_march_or_it_says_it_has_none() { let spec = voxel_shapers::WorldSpec::new(2468, voxel_shapers::Config::default()); let inputs = voxel_appearance::sky::SkyInputs::default(); let field = crate::field::CellField::of(&spec, 9_000, inputs, 0, None) .expect("a tick the atmosphere can describe"); let field = std::cell::RefCell::new(field); let mesh = one_block_face(Face::PosY, MaterialId(0)); let unmeasured = { let light = crate::field::light_at(&field); Scene::build_with_light(std::iter::once(&mesh), [0.0; 3], &light, None, None) }; assert!(!unmeasured.vertices.is_empty(), "the face drew no corners"); for v in &unmeasured.vertices { assert_eq!(v.light_present, 0, "an unmeasured corner claimed a light"); assert_eq!(v.light_direct, [0.0; 3], "an unmeasured corner carried bands"); assert_eq!(v.light_diffuse, [0.0; 3]); } // **The march.** Every corner's own cell is measured from a resident octree, which is the // same call the worker makes; the point handed over is the corner's world position. let air = Air(std::sync::Arc::new(voxel_mesh::SparseVoxelOctree::new())); let mut measured_bands = Vec::new(); for v in &unmeasured.vertices { let point = [v.position[0] as f64, v.position[1] as f64, v.position[2] as f64]; let cell = crate::field::SubvoxelPos::of_point(point).expect("a corner has a cell"); let (bands, _) = field .borrow_mut() .measure(&air as &dyn crate::field::ChunkTrees, cell) .expect("the field has a beam"); measured_bands.push(bands); } let measured = { let light = crate::field::light_at(&field); Scene::build_with_light(std::iter::once(&mesh), [0.0; 3], &light, None, None) }; assert_eq!(measured.vertices.len(), unmeasured.vertices.len()); for (v, bands) in measured.vertices.iter().zip(&measured_bands) { assert_eq!(v.light_present, 1, "a measured corner disowned its bands"); assert_eq!( [v.light_direct[0], v.light_direct[1], v.light_direct[2], v.light_diffuse[0], v.light_diffuse[1], v.light_diffuse[2]], *bands, "the corner's bands are not the march's" ); } assert!( measured_bands.iter().flatten().any(|b| *b > 0.0), "the march answered a beam and a sky of zero" ); } ''' i = s.rstrip().rfind('\n}') s = s[:i] + add + s[i:] open(p,'w',encoding='utf-8',newline='').write(s) PY cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | tail -25
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'PY'
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'PY' p='crates/voxel-client/src/scene.rs' s=open(p,encoding='utf-8',newline='').read() add = r''' /// One chunk of clear air: enough for a beam to cross, so a measured cell has the march's /// answer rather than a refusal. struct Air(std::sync::Arc<voxel_mesh::SparseVoxelOctree>); impl crate::field::ChunkTrees for Air { fn tree_at( &self, _pos: voxel_model::ChunkPos, ) -> Option<std::sync::Arc<voxel_mesh::SparseVoxelOctree>> { Some(std::sync::Arc::clone(&self.0)) } } /// **A drawn corner's light is the field's march or it is nothing.** /// /// The two builds below are the same face through the same constructor the frame calls. The /// first asks a field that has measured nothing: every corner says `light_present = 0` and /// carries zero bands, so a chunk in that state is *unlit and says so* rather than wearing the /// rig's number as if it were a measurement. The second measures each corner's own cell from a /// resident octree — the worker's march, run here on this thread because a test has no worker — /// and every corner then carries that measurement, band for band. #[test] fn a_corner_carries_the_fields_march_or_it_says_it_has_none() { let spec = voxel_shapers::WorldSpec::new(2468, voxel_shapers::Config::default()); let inputs = voxel_appearance::sky::SkyInputs::default(); let field = crate::field::CellField::of(&spec, 9_000, inputs, 0, None) .expect("a tick the atmosphere can describe"); let field = std::cell::RefCell::new(field); let mesh = one_block_face(Face::PosY, MaterialId(0)); let unmeasured = { let light = crate::field::light_at(&field); Scene::build_with_light(std::iter::once(&mesh), [0.0; 3], &light, None, None) }; assert!(!unmeasured.vertices.is_empty(), "the face drew no corners"); for v in &unmeasured.vertices { assert_eq!(v.light_present, 0, "an unmeasured corner claimed a light"); assert_eq!(v.light_direct, [0.0; 3], "an unmeasured corner carried bands"); assert_eq!(v.light_diffuse, [0.0; 3]); } // **The march.** Every corner's own cell is measured from a resident octree, which is the // same call the worker makes; the point handed over is the corner's world position. let air = Air(std::sync::Arc::new(voxel_mesh::SparseVoxelOctree::new())); let mut measured_bands = Vec::new(); for v in &unmeasured.vertices { let point = [v.position[0] as f64, v.position[1] as f64, v.position[2] as f64]; let cell = crate::field::SubvoxelPos::of_point(point).expect("a corner has a cell"); let (bands, _) = field .borrow_mut() .measure(&air as &dyn crate::field::ChunkTrees, cell) .expect("the field has a beam"); measured_bands.push(bands); } let measured = { let light = crate::field::light_at(&field); Scene::build_with_light(std::iter::once(&mesh), [0.0; 3], &light, None, None) }; assert_eq!(measured.vertices.len(), unmeasured.vertices.len()); for (v, bands) in measured.vertices.iter().zip(&measured_bands) { assert_eq!(v.light_present, 1, "a measured corner disowned its bands"); assert_eq!( [v.light_direct[0], v.light_direct[1], v.light_direct[2], v.light_diffuse[0], v.light_diffuse[1], v.light_diffuse[2]], *bands, "the corner's bands are not the march's" ); } assert!( measured_bands.iter().flatten().any(|b| *b > 0.0), "the march answered a beam and a sky of zero" ); } ''' i = s.rstrip().rfind('\n}') s = s[:i] + add + s[i:] open(p,'w',encoding='utf-8',newline='').write(s) PY cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | tail -25
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'PY'
 p='crates/voxel-client/src/scene.rs'
 s=open(p,encoding='utf-8',newline='').read()
 add = r'''
@@ -2094,8 +2094,8 @@ warning: `voxel-client` (lib test) generated 10 warnings
 error: could not compile `voxel-client` (lib test) due to 2 previous errors; 10 warnings emitted
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -B4 -A 14 "^error\[" | head -50
-cd /c/home/<user>/Documents/shploingus-clean && cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -B4 -A 14 "^error\[" | head -50
+cd /c/Users/ala/Documents/shploingus-clean && cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -B4 -A 14 "^error\[" | head -50
+cd /c/Users/ala/Documents/shploingus-clean && cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -B4 -A 14 "^error\[" | head -50
 
 stdout:
    |
@@ -2135,8 +2135,8 @@ Let me patch both.
 Ran 2 terminal commands
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '1112,1125p' crates/voxel-client/src/renderer.rs; echo ===; sed -n '3494,3506p' crates/voxel-client/src/scene.rs
-cd /c/home/<user>/Documents/shploingus-clean && sed -n '1112,1125p' crates/voxel-client/src/renderer.rs; echo ===; sed -n '3494,3506p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '1112,1125p' crates/voxel-client/src/renderer.rs; echo ===; sed -n '3494,3506p' crates/voxel-client/src/scene.rs
+cd /c/Users/ala/Documents/shploingus-clean && sed -n '1112,1125p' crates/voxel-client/src/renderer.rs; echo ===; sed -n '3494,3506p' crates/voxel-client/src/scene.rs
 
 stdout:
             .max_by_key(|q| q.area())
@@ -2169,8 +2169,8 @@ stdout:
                 material: MaterialId(6),
 
 Run
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'PY' for p in ['crates/voxel-client/src/renderer.rs','crates/voxel-client/src/scene.rs']: s=open(p,encoding='utf-8',newline='').read() old=" origin: pos.origin(),\n" new=" origin: {\n let o = pos.origin();\n [o.x, o.y, o.z]\n },\n" assert old in s, p s=s.replace(old,new,1) open(p,'w',encoding='utf-8',newline='').write(s) PY cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -E "^error|test result|panicked|assertion|^test " | head -20
-cd /c/home/<user>/Documents/shploingus-clean && python - <<'PY'
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'PY' for p in ['crates/voxel-client/src/renderer.rs','crates/voxel-client/src/scene.rs']: s=open(p,encoding='utf-8',newline='').read() old=" origin: pos.origin(),\n" new=" origin: {\n let o = pos.origin();\n [o.x, o.y, o.z]\n },\n" assert old in s, p s=s.replace(old,new,1) open(p,'w',encoding='utf-8',newline='').write(s) PY cargo test -p voxel-client --offline --lib scene::tests::a_corner_carries 2>&1 | grep -E "^error|test result|panicked|assertion|^test " | head -20
+cd /c/Users/ala/Documents/shploingus-clean && python - <<'PY'
 for p in ['crates/voxel-client/src/renderer.rs','crates/voxel-client/src/scene.rs']:
     s=open(p,encoding='utf-8',newline='').read()
     old="            origin: pos.origin(),\n"

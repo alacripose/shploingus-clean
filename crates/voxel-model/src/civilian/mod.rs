@@ -111,7 +111,7 @@
 //! file against this tree — `docs/CIVILIAN-PORT.md` holds the table and the verdicts. It is not a
 //! civilians file: it is the **Bonsai agent daemon's governance ledger** (`agent:bonsai-agentd`,
 //! AWSO_BSPT's console mailbox and activity log, the lawmaker lesson's §16 schema via
-//! `agent/src/gov_ledger.py`, constants into `<home>\Bonsai-demo\agent_uploads\`).
+//! `agent/src/gov_ledger.py`, constants into `C:\Users\ala\Bonsai-demo\agent_uploads\`).
 //! **Nothing in it is copied as code.** Two shape-blocks map — the §16 envelope (`gov.rs`) onto
 //! `voxel_model::{ticket, envelope, grant}` plus `axis.rs`, and the obligation book (`kinds.rs`:
 //! chat | question | commission, and *a new kind may raise what is owed, never lower it*) onto the
