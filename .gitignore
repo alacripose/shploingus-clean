@@ -17,6 +17,7 @@ logs/test-workspaces/
 # Captures, not content: a run writes its console transcripts, its chain and its judge row.
 # They stay on disk and out of the tree, so a machine path in a log is not a published one.
 /logs/
-/docs/baselines/
+/docs/baselines/**
+!/docs/baselines/worldgen.json
 /chains/
 /artifacts/
