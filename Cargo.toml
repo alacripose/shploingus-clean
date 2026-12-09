@@ -25,6 +25,7 @@ members = [
     "crates/voxel-work",
     "crates/voxel-audio",
     "crates/voxel-client",
+    "crates/voxel-far-wasm",
     "crates/shploingus",
     "crates/voxel-ui",
     "crates/voxel-package",

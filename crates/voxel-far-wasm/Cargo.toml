@@ -1,0 +1,19 @@
+[package]
+name = "voxel-far-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The far terrain mesher as a WebAssembly module, for a client with no GPU of its own."
+
+# The far field is `voxel-client`'s own module; this crate compiles the same files for
+# `wasm32-unknown-unknown` so a browser client draws the family's far terrain rather than a
+# reimplementation of it. No wgpu, no windowing, no threads on the draw path.
+[dependencies]
+voxel-model = { path = "../voxel-model" }
+voxel-mesh = { path = "../voxel-mesh" }
+voxel-shapers = { path = "../voxel-shapers" }
+voxel-stream = { path = "../voxel-stream" }
+
+[lib]
+crate-type = ["cdylib", "rlib"]

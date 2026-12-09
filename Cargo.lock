@@ -3273,6 +3273,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "voxel-far-wasm"
+version = "0.1.0"
+dependencies = [
+ "voxel-mesh",
+ "voxel-model",
+ "voxel-shapers",
+ "voxel-stream",
+]
+
+[[package]]
 name = "voxel-instrument"
 version = "0.1.0"
 dependencies = [
