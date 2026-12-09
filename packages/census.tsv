@@ -7,7 +7,7 @@ folder	kind	owner	bytes	files
 .superpowers	harness	.superpowers/sdd	4105	2
 architecture	documents	architecture/workspace.dsl	22386	1
 artifacts	records	artifacts/agents-judge.json	4165	1
-chains	records	chains/workspace.chain	1532419	1
+chains	records	chains/workspace.chain	1532516	1
 clean-room	reference	clean-room/.specify/memory/constitution.md	3598891	186
 conformance	records	conformance/missing-docs.txt	26391	3
 crates	source	Cargo.toml	13674126	469
