@@ -207,7 +207,7 @@ and **a corrupt record loses that record, not the file**.
 different stack: `SOURCE = "agent:bonsai-agentd"`, AWSO_BSPT's chat mailbox and activity log, the
 `us_2000_government_corporate_lawmaker_orchestration_lesson.md` §16/§17/§18/§22/§30/§32 schema as
 encoded by `agent/src/gov_ledger.py`, and constants that point at
-`C:\Users\ala\Bonsai-demo\agent_uploads\*.jsonl`.
+`<home>\Bonsai-demo\agent_uploads\*.jsonl`.
 
 ### The verdicts, file by file
 

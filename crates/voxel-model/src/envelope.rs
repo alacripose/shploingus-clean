@@ -2,7 +2,7 @@
 //!
 //! # Where this shape comes from, and what it is not
 //!
-//! This is the envelope of `C:\Users\ala\Documents\shploingus\ledger\shploingus-slice1.jsonl`
+//! This is the envelope of `<home>\Documents\shploingus\ledger\shploingus-slice1.jsonl`
 //! — 76 events, the hyperskill-conformant v3 ledger. **That tree is reference, not authority**
 //! (C-48/C-49), so what is ported here is the **shape and the reason**, measured rather than
 //! paraphrased, and the vocabulary is this tree's own.

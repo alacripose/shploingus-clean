@@ -6,7 +6,7 @@ This project carries formats at their own revisions, and the audit tools invento
 trusting a summary: `scan_drives_reaudit.py` in `secure_shell_v2` reads dotted schema identifiers and
 package magics across every project, and its register is checked rather than described.
 
-Read here on 2026-11-04 under `C:\Users\ala\Documents\shploingus-clean` (head `6049414`):
+Read here on 2026-11-04 under `<home>\Documents\shploingus-clean` (head `6049414`):
 
 - identifiers: `shploingus.recipe/3`x62, `shploingus.cellframe/1`x16, `doi.org/10`x16, `shploingus.ballot/1`x14, `shploingus.layer/1`x11, `shploingus.cells/0`x10, `shploingus.compendium/1`x7, `shploingus.cells/1`x7, `shploingus.receipt/2`x3, `shploingus.recipe/1`x2, `shploingus.api-answer/1`x2, `shploingus.api-field-values/1`x2
 - magics: `SHPKG002`x1, `SHPKG003`x1
