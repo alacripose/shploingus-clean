@@ -511,7 +511,7 @@ The instruction for this pass:
 and the locations: `desktop_simulator.py` (its **primitive version** — the file on
 disk is `F:\Documents\simulators\desktop_portal.py`, the parent of
 `portal_simulator.py`), the extra projects on `F:`, and the two Documents folders
-(`C:\Users\ala\Documents`, `F:\Documents`, `D:\Users\alacrity\Documents`).
+(`<home>\Documents`, `F:\Documents`, `<home>\Documents`).
 Paths below are **evidence of where a thing lives**, never authority over what
 this tree must do (C-48).
 
@@ -544,7 +544,7 @@ reference-language; the facts stay, the authority claim does not.
 
 ### L-1 — The implementations as found (reference)
 
-**1. `C:\Users\ala\Documents\shploingus` (dirty branch — reference only).**
+**1. `<home>\Documents\shploingus` (dirty branch — reference only).**
 `docs/DEBUG-VIEWS.md`, `crates/voxel-client/src/debug.rs` (1382 lines: the six
 `LaneClass` hues, the frozen 14-row `LANE_VOCABULARY`, `vocabulary_digest()` =
 17_908_169_584_511_756_368, `DebugOverlay`), `crates/voxel-client/src/shell/tabs.rs`,
@@ -570,7 +570,7 @@ capacity only green work is due). One SQLite file is truth; CLI and GUI are view
 **Lacks:** no world, no shapers, no windows; its receipt rule has no analogue for
 "what the world must show".
 
-**3. `C:\Users\ala\AppData\Local\Temp\opencode\ala-cities-design-package`** (the
+**3. `<home>\AppData\Local\Temp\opencode\ala-cities-design-package`** (the
 city builder's source-of-record — `~/ala-cities` now holds only `target/`).
 `src/gov/mod.rs` (1823), `src/gov/season.rs` (416), `src/agentledger.rs` (272),
 `src/agency/{action,actor,evidence,selection,task}.rs`, `src/observer/*`,
@@ -626,7 +626,7 @@ independent reviewer/cross-grill, no four-way outcome classification, no context
 arithmetic, no regression surface (nothing keeps "previously working behavior"),
 and its `contract` is a bare string rather than the seven fields.
 
-**4. `C:\Users\ala\.agents\skills\orchestrating-ticket-agents`** (plus the temp
+**4. `<home>\.agents\skills\orchestrating-ticket-agents`** (plus the temp
 `orchestrating-ticket-agents-workspace` and
 `orchestrating-ticket-agents-retirement-candidate`; read this pass: SKILL.md,
 `references/{ledger-and-state,authority-and-conformance,recovery-and-resources}.md`,
@@ -711,7 +711,7 @@ governor file.
 shapers; its "tasks ledger" is business work, not world work; its verification is
 Qt-offscreen tests, not world read-back.
 
-**6. `C:\Users\ala\.agents\skills\contracts`.** The seven-field envelope
+**6. `<home>\.agents\skills\contracts`.** The seven-field envelope
 (MISSION/SCOPE/CONSTRAINTS/RESOURCES/EVIDENCE/DELIVERABLE/STOP), *subcontracts
 narrow, never widen*, *evidence or it did not happen*, **grounding labels** (*"a
 screenshot from the player's client is evidence about what the player can see; it
@@ -744,7 +744,7 @@ sentence about me", capability graph → resume claim); `F:\Documents\wayfinder-
 `impeccable/`, `material-design-1/`, `grilling/`, `prototype/`, `domain-modeling/`,
 `research/`, plus `us_2000_government_corporate_lawmaker_orchestration_lesson.md`
 and `solution_dissolver.md`); and `F:\Documents\bspt`, `F:\Documents\AWA3D`,
-`F:\Documents\alacripose-landing`, `C:\Users\ala\Documents\laya-cua-agent`,
+`F:\Documents\alacripose-landing`, `<home>\Documents\laya-cua-agent`,
 `~/Bonsai-demo` (whose `rust-agent`/`mindcraft` are the bot bodies).
 
 ### L-2 — The "missing key elements" map
@@ -2122,7 +2122,7 @@ doc both state that meshing and drawing are **one pass** so the two cannot disag
 
 I told the user the missing-pixels fix was not in ala-cities and implied the memory was mistaken.
 **The user replied *"check in the dirty branch as well"*, and it was there.**
-`/c/Users/ala/Documents/shploingus` (reference only, C-48) contains
+`/c<home>/Documents/shploingus` (reference only, C-48) contains
 `crates/voxel-client/tests/greedy_mesh.rs` with
 
 > `the_greedy_mesh_covers_exactly_the_faces_the_naive_mesher_draws` — *"the load-bearing assertion

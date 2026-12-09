@@ -1,14 +1,14 @@
    Compiling unicode-ident v1.0.26
    Compiling libm v0.2.16
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
    Compiling proc-macro2 v1.0.107
    Compiling quote v1.0.47
    Compiling syn v3.0.6
    Compiling syn v2.0.119
    Compiling bytemuck_derive v1.12.1
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
    Compiling musli-macros v0.1.7
    Compiling bytemuck v1.25.2
    Compiling musli-core v0.1.7
@@ -52,7 +52,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling lock_api v0.4.14
    Compiling hashbrown v0.16.1
    Compiling naga v30.0.1
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
    Compiling windows v0.62.2
    Compiling ash v0.38.0+1.3.281
    Compiling parking_lot_core v0.9.12
@@ -68,7 +68,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling renderdoc-sys v1.1.0
    Compiling profiling v1.0.18
    Compiling glow v0.17.0
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
    Compiling wgpu-hal v30.0.1
    Compiling read-fonts v0.37.0
    Compiling read-fonts v0.41.0
@@ -85,7 +85,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling wgpu-core v30.0.1
    Compiling skrifa v0.40.0
    Compiling harfrust v0.5.2
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
 warning: function `signed_area` is never used
    --> crates\voxel-mesh\src\mesh.rs:858:4
     |
@@ -107,25 +107,25 @@ warning: `voxel-mesh` (lib) generated 1 warning
    Compiling linebender_resource_handle v0.1.1
    Compiling cosmic-text v0.19.0
    Compiling etagere v0.3.0
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
    Compiling wgpu v30.0.1
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
    Compiling tracing-core v0.1.36
    Compiling lru v0.16.4
    Compiling glyphon v0.12.0
    Compiling tracing v0.1.44
    Compiling windows-sys v0.52.0
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-light v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-light)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-light v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-light)
    Compiling cursor-icon v1.2.0
-   Compiling voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
+   Compiling voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
    Compiling smol_str v0.2.2
    Compiling dpi v0.1.2
    Compiling pollster v0.3.0
    Compiling winit v0.30.13
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused import: `voxel_model::MaterialId`
   --> crates\voxel-client\src\scene.rs:37:5
    |

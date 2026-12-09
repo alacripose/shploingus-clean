@@ -10,8 +10,8 @@ warning: associated function `synthetic_for_test` is never used
     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
 warning: `voxel-shapers` (lib test) generated 1 warning
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
     Finished `test` profile [optimized + debuginfo] target(s) in 10.84s
      Running unittests src\main.rs (F:/shploingus-target\debug\deps\shploingus-705df34b996114d5.exe)
 

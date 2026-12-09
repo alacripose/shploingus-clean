@@ -1,6 +1,6 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 warning: voxel-model@0.1.0: the `materials-regeneration` feature is on: this build verifies no digest, so that the generator can rewrite a stale record. Run `cargo run -p voxel-model --bin materials-generator --features materials-regeneration` now; every normal build verifies again.
 warning: missing documentation for a variant
    --> crates\voxel-model\src\axis.rs:504:5

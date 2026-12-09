@@ -1,4 +1,4 @@
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
     Finished `test` profile [optimized + debuginfo] target(s) in 37.68s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_model-507e69a88063750e.exe)
 

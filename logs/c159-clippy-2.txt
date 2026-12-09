@@ -82,5 +82,5 @@ warning: casting to the same type is unnecessary (`i128` -> `i128`)
     = note: `#[warn(clippy::unnecessary_cast)]` on by default
 
 warning: `voxel-shapers` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p voxel-shapers -- ` to apply 1 suggestion)
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
     Finished `dev` profile [optimized + debuginfo] target(s) in 28.82s

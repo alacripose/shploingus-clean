@@ -15,7 +15,7 @@
    Compiling bitflags v2.13.2
    Compiling equivalent v1.0.2
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libversion_check-83b85b2dd80bcad7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libversion_check-83b85b2dd80bcad7.rmeta
    Compiling generic-array v0.14.7
    Compiling windows-strings v0.5.1
    Compiling windows-result v0.4.1
@@ -53,7 +53,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling slotmap v1.1.1
    Compiling digest v0.10.7
    Compiling renderdoc-sys v1.1.0
-   Compiling voxel-noise v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-noise)
+   Compiling voxel-noise v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-noise)
    Compiling range-alloc v0.1.5
    Compiling glow v0.17.0
    Compiling sha2 v0.10.9
@@ -79,7 +79,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling ordered-float v5.5.0
    Compiling euclid v0.22.14
    Compiling linebender_resource_handle v0.1.1
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
    Compiling rangemap v1.8.0
    Compiling sys-locale v0.3.2
    Compiling document-features v0.2.12
@@ -99,7 +99,7 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling cursor-icon v1.2.0
    Compiling dpi v0.1.2
    Compiling windows-sys v0.52.0
-   Compiling voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
+   Compiling voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
    Compiling tracing v0.1.44
    Compiling fontdb v0.23.0
    Compiling windows-implement v0.60.2
@@ -124,22 +124,22 @@ kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COP
    Compiling musli-core v0.1.7
    Compiling musli v0.1.8
    Compiling gpu-allocator v0.28.0
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
    Compiling harfrust v0.5.2
    Compiling skrifa v0.40.0
    Compiling wgpu-naga-bridge v30.0.1
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
    Compiling skrifa v0.44.0
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
    Compiling swash v0.2.10
    Compiling wgpu-core-deps-windows-linux-android v30.0.1
    Compiling cosmic-text v0.19.0
    Compiling glyphon v0.12.0
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused variable: `wireframe`
     --> crates\voxel-client\src\world.rs:1054:9
      |

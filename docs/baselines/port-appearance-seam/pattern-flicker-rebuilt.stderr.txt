@@ -13932,6 +13932,6 @@ warning: missing documentation for a struct field
    |                    ^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 192 warnings
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
     Finished `release` profile [optimized] target(s) in 33.20s
      Running `target\release\examples\pattern-flicker.exe`

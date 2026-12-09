@@ -39,10 +39,10 @@ model-oracle	established
 oracle-note	accuracy 1.0000 against a majority class of 0.5631
 oracle-note	inverted accuracy 0.0291
 oracle-note	103 of 103 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
 
 # the record
 document	docs/LEDGER.md	authority	437231f8e77195e07d74cbc3c7cc4c796cc40a3eaa011de7c71426029c1bf926
@@ -1280,9 +1280,9 @@ console	[EVENT] t9000 (board) CSE-0568 case [queued] — filed in world-2468 at 
 console	[EVENT] t9000 (board) CSE-0569 case [queued] — filed in world-2468 at tick 0 — C-105 — the board-wide ticket evaluator: 473 open tickets compiled, the ledger's 314 cases to the agent
 console	[EVENT] t9000 (board) CSE-0570 case [queued] — filed in world-2468 at tick 0 — C-106 — the calibration is the tree's whole vocabulary: the judge at 104 readings over 52 domains, the package instrument at 103
 console	[EVENT] t9000 (board) the board holds 515 ticket(s): 18 filed in this console's world (shploingus), 497 filed in another world — every open ticket evaluated above, every one named here
-console	[EVENT] t9000 (laya) the game asked for this run's judgement at tick 9000: 212 decision(s) written to C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
+console	[EVENT] t9000 (laya) the game asked for this run's judgement at tick 9000: 212 decision(s) written to <home>\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
 console	[WARN] t9000 (laya) laya-0000 refused crates/shploingus/build.rs [not_belongs] at tick 9000: no proof of work on record: no claim, no evidence, no origin — the default is fail
-console	[EVENT] t9000 (reload) adopted C:\Users\ala\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s)
+console	[EVENT] t9000 (reload) adopted <home>\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s)
 console	[EVENT] t9000 (shell) shell drawing: 13 surface(s), 82 ink, 1 with no host, 2 covered by a later surface; first unhosted: "a rule" at 0,48 1280x1
 console	[WARN] t9002 (laya) laya-0001 refused crates/shploingus/src/main.rs [not_belongs] at tick 9002: no proof of work on record: no claim, no evidence, no origin — the default is fail
 console	[WARN] t9004 (laya) laya-0002 refused crates/voxel-appearance/src/composition.rs [not_belongs] at tick 9004: no proof of work on record: no claim, no evidence, no origin — the default is fail

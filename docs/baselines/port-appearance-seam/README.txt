@@ -4,7 +4,7 @@ touched; every parent figure below is pinned by **bytes**, never by branch name,
 modified paths under `crates/` at the time of writing).
 
 toolchain: rustc 1.99.0 (b940084d7 2026-09-28) · cargo 1.99.0 (5f94df478 2026-08-27)
-workspace: C:\Users\ala\Documents\shploingus-clean (branch main, HEAD 61e1223dc7f6ae28bc7da24b926c9b83aa333306db1e55be9ecbdec120eb5d05)
+workspace: <home>\Documents\shploingus-clean (branch main, HEAD 61e1223dc7f6ae28bc7da24b926c9b83aa333306db1e55be9ecbdec120eb5d05)
 
 --------------------------------------------------------------------------------
 1. The offline resolve: one crate, named exactly

@@ -1,5 +1,5 @@
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
 warning: associated function `synthetic_for_test` is never used
    --> crates\voxel-shapers\src\field_sampler.rs:502:19
     |

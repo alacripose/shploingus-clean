@@ -1,9 +1,9 @@
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 7.32s
      Running tests\chain_repair.rs (F:/shploingus-target\debug\deps\chain_repair-b564b86bcdafd719.exe)
 
 running 1 test
-chain-repair-file	C:\Users\ala\Documents\shploingus-clean\chains\workspace.chain
+chain-repair-file	<home>\Documents\shploingus-clean\chains\workspace.chain
 chain-repair-bytes-before	1685224504
 test repair_the_chain_onto_the_record has been running for over 60 seconds
 chain-repair-frames-before	folded=207 corrupt=333016
@@ -25,7 +25,7 @@ chain-repair-after-read	folded=207
 chain-repair-after-corrupt	0
 chain-repair-after-tickets	151
 chain-repair-after-bytes	555350
-chain-repair-kept	C:\Users\ala\Documents\shploingus-clean\logs/chain-repair\workspace.chain.as-found (the record as it was found)
+chain-repair-kept	<home>\Documents\shploingus-clean\logs/chain-repair\workspace.chain.as-found (the record as it was found)
 test repair_the_chain_onto_the_record ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 971.12s

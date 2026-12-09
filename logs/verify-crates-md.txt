@@ -1,15 +1,15 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_model-06e46e018c68209d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_model-06e46e018c68209d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
 warning: esaxx-rs@0.1.10: cl : Command line warning D9002 : ignoring unknown option '-std=c++11'
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
-   Compiling voxel-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mcp)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
+   Compiling voxel-mcp v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mcp)
     Finished `test` profile [optimized + debuginfo] target(s) in 5.71s
      Running unittests src\lib.rs (target\debug\deps\voxel_mcp-8bae6413b3b41b61.exe)
 

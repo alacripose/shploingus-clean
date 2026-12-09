@@ -1696,7 +1696,7 @@ then restored from byte-checked copies (`sha256sum -c` OK for all five) and the 
 
 | Line | Old → new | Which old value was host-specific |
 |---|---|---|
-| the intake's `source_absent` detail | `C:\Users\ala\AppData\Local\Temp\…\gone.md could not be consumed in place: The system cannot find the file specified. (os error 2)` → ``the declared reference `gone.md` could not be read in place: no such document`` | **the old text was this host's**: its temp path and its operating system's sentence. The new text says the same thing on any host, still names the reference (`gone.md`), and still records the refusal |
+| the intake's `source_absent` detail | `<home>\AppData\Local\Temp\…\gone.md could not be consumed in place: The system cannot find the file specified. (os error 2)` → ``the declared reference `gone.md` could not be read in place: no such document`` | **the old text was this host's**: its temp path and its operating system's sentence. The new text says the same thing on any host, still names the reference (`gone.md`), and still records the refusal |
 | `U6 record: 6 events, head …` | `d65001c7…` → `8921b820…` | the record in that section ends with the recorded `geometry_out_of_residency` refusal, whose payload lost its `detail=` field — so the head hashes different bytes. The chain's length (6 events), the appended derivati
 
 Every other line is byte-identical, including every published digest of U1–U4/U6/U9.

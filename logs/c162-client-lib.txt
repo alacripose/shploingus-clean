@@ -1,9 +1,9 @@
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
     Finished `test` profile [optimized + debuginfo] target(s) in 28.78s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_client-e81c39c525811ec8.exe)
 

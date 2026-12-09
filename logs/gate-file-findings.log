@@ -2,7 +2,7 @@
      Running tests\file_work.rs (F:/shploingus-target\debug\deps\file_work-2932d38f8efeec16.exe)
 
 running 1 test
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 2.01s
      Running tests\file_work.rs (F:/shploingus-target\debug\deps\file_work-2932d38f8efeec16.exe)
 
@@ -11,7 +11,7 @@ test file_the_six_framework_findings_onto_the_record ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 56.81s
 
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 2.02s
      Running tests\file_work.rs (F:/shploingus-target\debug\deps\file_work-2932d38f8efeec16.exe)
 
@@ -52,7 +52,7 @@ failures:
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 114.10s
 
 error: test failed, to rerun pass `-p voxel-package --test file_work`
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 2.39s
      Running tests\file_work.rs (F:/shploingus-target\debug\deps\file_work-2932d38f8efeec16.exe)
 

@@ -1,4 +1,4 @@
- Documenting voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+ Documenting voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
 warning: unresolved link to `Verdict`
   --> crates\voxel-package\src\apidoc.rs:14:82
    |
@@ -270,4 +270,4 @@ help: to link to the macro, add an exclamation mark
 
 warning: `voxel-package` (lib doc) generated 29 warnings
     Finished `dev` profile [optimized + debuginfo] target(s) in 2.54s
-   Generated C:\Users\ala\Documents\shploingus-clean\target\doc\voxel_package\index.html
+   Generated <home>\Documents\shploingus-clean\target\doc\voxel_package\index.html

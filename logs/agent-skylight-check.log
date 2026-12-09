@@ -1,4 +1,4 @@
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused variable: `wireframe`
    --> crates\voxel-client\src\world.rs:606:9
     |

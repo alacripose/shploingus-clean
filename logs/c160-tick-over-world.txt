@@ -1,4 +1,4 @@
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
     Finished `dev` profile [optimized + debuginfo] target(s) in 6.24s
      Running `F:/shploingus-target\debug\examples\tick-over-world.exe`
 terrain elevation, same seed, two spec ticks:

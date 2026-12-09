@@ -1,9 +1,9 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-noise\src\fractal.rs:35:5
    |
@@ -102,10 +102,10 @@ warning: missing documentation for a method
 
 warning: `voxel-noise` (lib) generated 15 warnings
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libsimd_adler32-18b66ceb6ebbbb8d.rmeta
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libsimd_adler32-18b66ceb6ebbbb8d.rmeta
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libfdeflate-8d8697c6c291c0f3.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libfdeflate-8d8697c6c291c0f3.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-light\src\spectra.rs:81:18
    |
@@ -6656,8 +6656,8 @@ warning: missing documentation for a struct field
 233 |     pub opened_tick: u64,
     |     ^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
 warning: `voxel-model` (lib) generated 907 warnings
 warning: missing documentation for a method
   --> crates\voxel-mesh\src\chunk.rs:45:5
@@ -9853,9 +9853,9 @@ warning: missing documentation for a function
 133 | pub fn sample(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> WeatherSample {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
 warning: `voxel-shapers` (lib) generated 464 warnings
 warning: missing documentation for a method
   --> crates\voxel-appearance\src\detail.rs:90:5
@@ -10326,7 +10326,7 @@ warning: missing documentation for a method
 147 |     pub fn hydro_radius(&self) -> usize {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: `voxel-stream` (lib) generated 22 warnings
 warning: missing documentation for a method
   --> crates\voxel-work\src\budget.rs:47:5
@@ -12742,7 +12742,7 @@ warning: missing documentation for a struct field
 573 |     pub trigger: Trigger,
     |     ^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: `voxel-package` (lib) generated 340 warnings
 warning: missing documentation for a struct field
    --> crates\voxel-client\src\lib.rs:127:17

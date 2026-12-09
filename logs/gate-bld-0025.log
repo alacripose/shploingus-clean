@@ -39,11 +39,11 @@ model-oracle	established
 oracle-note	accuracy 1.0000 against a majority class of 0.5631
 oracle-note	inverted accuracy 0.0291
 oracle-note	103 of 103 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
-oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
 
 # the record
 document	docs/LEDGER.md	authority	50ee316c1104cb4662c8492ba6040ededf69998be6fe5eebff2c599a97608150

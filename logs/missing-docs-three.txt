@@ -1,7 +1,7 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libnum_traits-6100793cb6d1b0da.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libnum_traits-6100793cb6d1b0da.rmeta
 warning: missing documentation for a variant
    --> crates\voxel-model\src\axis.rs:504:5
     |
@@ -11059,7 +11059,7 @@ warning: missing documentation for a method
 
 warning: `voxel-stream` (lib) generated 22 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
-    Checking voxel-von v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-von)
+    Checking voxel-von v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-von)
 warning: missing documentation for a method
   --> crates\voxel-work\src\budget.rs:47:5
    |
@@ -13888,6 +13888,6 @@ warning: missing documentation for a struct field
    |                    ^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 190 warnings
-    Checking shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-    Checking voxel-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mcp)
+    Checking shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+    Checking voxel-mcp v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mcp)
     Finished `dev` profile [optimized + debuginfo] target(s) in 2.28s

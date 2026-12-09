@@ -13135,7 +13135,7 @@ warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
 warning: `voxel-work` (lib) generated 61 warnings
 warning: `voxel-light` (lib) generated 10 warnings
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: missing documentation for a struct field
    --> crates\voxel-client\src\lib.rs:150:17
     |
@@ -14318,7 +14318,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 195 warnings
-    Checking shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+    Checking shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
 warning: field `light_built_under` is never read
    --> crates\shploingus\src\main.rs:954:5
     |

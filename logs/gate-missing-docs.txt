@@ -1,11 +1,11 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
-   Compiling voxel-noise v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-noise)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-noise v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-noise)
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-48677cdef3434cf9.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-48677cdef3434cf9.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-noise\src\fractal.rs:35:5
    |
@@ -5674,7 +5674,7 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-model` (lib) generated 907 warnings
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
 warning: `voxel-model` (lib) generated 907 warnings (907 duplicates)
 warning: `voxel-noise` (lib) generated 15 warnings (15 duplicates)
 warning: missing documentation for a struct field
@@ -8625,9 +8625,9 @@ warning: missing documentation for a function
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-shapers` (lib) generated 464 warnings
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
 warning: `voxel-shapers` (lib) generated 464 warnings (464 duplicates)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
 warning: missing documentation for a method
   --> crates\voxel-mesh\src\chunk.rs:45:5
    |
@@ -8875,7 +8875,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-mesh` (lib) generated 40 warnings
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
 warning: missing documentation for a struct field
   --> crates\voxel-package\src\lib.rs:95:14
    |
@@ -10926,7 +10926,7 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-package` (lib) generated 340 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
 warning: missing documentation for a struct field
   --> crates\voxel-stream\src\horizons.rs:84:5
    |
@@ -11066,7 +11066,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-stream` (lib) generated 22 warnings
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: missing documentation for a method
   --> crates\voxel-work\src\budget.rs:47:5
    |
@@ -11432,7 +11432,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-work` (lib) generated 58 warnings
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
 warning: missing documentation for a method
   --> crates\voxel-appearance\src\detail.rs:90:5
    |
@@ -11764,7 +11764,7 @@ warning: missing documentation for a constant
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-appearance` (lib) generated 54 warnings
-   Compiling voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
+   Compiling voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
 warning: missing documentation for an associated constant
   --> crates\voxel-ui\src\lib.rs:68:5
    |
@@ -12702,7 +12702,7 @@ warning: missing documentation for an associated constant
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-ui` (lib) generated 155 warnings
-   Compiling voxel-light v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-light)
+   Compiling voxel-light v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-light)
 warning: missing documentation for a struct field
   --> crates\voxel-light\src\spectra.rs:81:18
    |
@@ -12747,7 +12747,7 @@ warning: missing documentation for a struct field
 
 warning: `voxel-light` (lib) generated 6 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: missing documentation for a struct field
    --> crates\voxel-client\src\lib.rs:127:17
     |

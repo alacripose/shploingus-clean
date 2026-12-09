@@ -38,11 +38,11 @@ oracle-is-laya	no
 oracle-note	accuracy 1.0000 against a majority class of 0.6226
 oracle-note	inverted accuracy 0.0566
 oracle-note	53 of 53 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
-oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
 
 # the record
 document	docs/LEDGER.md	authority	ec6b20bf78139f1806ce62aa9730eea73f125b2537078a3118c17a6a41d310c3
@@ -341,9 +341,9 @@ console	[EVENT] t9000 inbox: recipe-BLD-0213.musli — BLD-0213 handed to the ag
 console	[EVENT] t9000 inbox: recipe-BLD-0214.musli — BLD-0214 handed to the agent: console window still not the one drom portal_smulator
 console	[EVENT] t9000 inbox: recipe-BLD-0215.musli — BLD-0215 handed to the agent: closing gane to edit shell
 console	[EVENT] t9000 inbox: the board's console filings: 9 handed to the agent, 4 already in the inbox, 0 refused (scope: world shploingus)
-console	[EVENT] t9000 laya: the game asked for this run's judgement at tick 9000: 133 decision(s) written to C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
+console	[EVENT] t9000 laya: the game asked for this run's judgement at tick 9000: 133 decision(s) written to <home>\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
 console	[EVENT] t9000 laya: laya-0000 refused crates/shploingus/build.rs [not_belongs] at tick 9000: no proof of work on record: no claim, no evidence, no origin — the default is fail
-console	[WARN] t9000 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0215-2c581ad214faae9ec079807f28da1888611cfcbcd9b98abc44abb139747ef45f.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t9000 reload: <home>\Documents\shploingus-clean\packages\BLD-0215-2c581ad214faae9ec079807f28da1888611cfcbcd9b98abc44abb139747ef45f.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 console	[EVENT] t9000 shell: shell drawing: 13 surface(s), 97 ink, 1 with no host, 9 covered by a later surface; first unhosted: "a rule" at 0,48 1280x1
 console	[EVENT] t9001 laya: laya-0001 refused crates/shploingus/src/main.rs [not_belongs] at tick 9001: no proof of work on record: no claim, no evidence, no origin — the default is fail
 console	[EVENT] t9002 laya: laya-0002 refused crates/voxel-appearance/src/composition.rs [not_belongs] at tick 9002: no proof of work on record: no claim, no evidence, no origin — the default is fail
@@ -489,10 +489,10 @@ console	[EVENT] t9135 laya: the queue is drained: 133 decision(s) shown by tick 
 console	[ACTION] t9000 CMD: > file hello?
 console	[EVENT] t9000 file: BLD-0217 filed
 console	[EVENT] t9000 file: hello?
-console	[EVENT] t9000 file: BLD-0217 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg (5 audited stage(s), package 029018344cf0c893)
-console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0217.musli — packages/BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg, at C:\Users\ala\Documents\shploingus-clean\logs\agent-inbox
+console	[EVENT] t9000 file: BLD-0217 emitted <home>\Documents\shploingus-clean\packages\BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg (5 audited stage(s), package 029018344cf0c893)
+console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0217.musli — packages/BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg, at <home>\Documents\shploingus-clean\logs\agent-inbox
 console	[WARN] t9000 file: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
-console	[WARN] t9148 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t9148 reload: <home>\Documents\shploingus-clean\packages\BLD-0217-029018344cf0c893e771bbbd24ff6ed8310e0bde87c1e40a57b9ac28a066b8a4.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 36 fps | 263/605 chunks | 0 stale-but-drawn | 11685 quads | 1.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 444 | digest 12818be6f6afc62b
 66 fps | 280/605 chunks | 0 stale-but-drawn | 13590 quads | 1.2/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 340 | digest 9afc138b30b0e953
 console	[EVENT] t9187 shell: shell drawing: 16 surface(s), 125 ink, 0 with no host, 89 covered by a later surface
@@ -521,10 +521,10 @@ console	[EVENT] t9334 shell: shell drawing: 4 surface(s), 36 ink, 0 with no host
 console	[ACTION] t9000 CMD: > file is this working?
 console	[EVENT] t9000 file: BLD-0218 filed
 console	[EVENT] t9000 file: is this working?
-console	[EVENT] t9000 file: BLD-0218 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg (5 audited stage(s), package 9246f1fe269d1725)
-console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0218.musli — packages/BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg, at C:\Users\ala\Documents\shploingus-clean\logs\agent-inbox
+console	[EVENT] t9000 file: BLD-0218 emitted <home>\Documents\shploingus-clean\packages\BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg (5 audited stage(s), package 9246f1fe269d1725)
+console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0218.musli — packages/BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg, at <home>\Documents\shploingus-clean\logs\agent-inbox
 console	[WARN] t9000 file: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
-console	[WARN] t9443 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t9443 reload: <home>\Documents\shploingus-clean\packages\BLD-0218-9246f1fe269d17257d2772eb5035a8d5e9a5b5e5491ed2041d43443853e6b1ea.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 31 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 33 | digest 8edd7b30cc84ba6f
 94 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 95 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
@@ -652,10 +652,10 @@ console	[INFO] t9000 HELP:   file (1+)
 console	[ACTION] t9000 CMD: > file help
 console	[EVENT] t9000 file: BLD-0219 filed
 console	[EVENT] t9000 file: help
-console	[EVENT] t9000 file: BLD-0219 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg (5 audited stage(s), package 02d28b6b67901624)
-console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0219.musli — packages/BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg, at C:\Users\ala\Documents\shploingus-clean\logs\agent-inbox
+console	[EVENT] t9000 file: BLD-0219 emitted <home>\Documents\shploingus-clean\packages\BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg (5 audited stage(s), package 02d28b6b67901624)
+console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0219.musli — packages/BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg, at <home>\Documents\shploingus-clean\logs\agent-inbox
 console	[WARN] t9000 file: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
-console	[WARN] t11328 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t11328 reload: <home>\Documents\shploingus-clean\packages\BLD-0219-02d28b6b6790162470aac56786f85d15ddf0a45293714dc202a5d1d6d7f1deaf.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 62 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 96 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 95 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
@@ -790,10 +790,10 @@ console	[INFO] t9000 HELP:   file (1+)
 console	[ACTION] t9000 CMD: > file help
 console	[EVENT] t9000 file: BLD-0220 filed
 console	[EVENT] t9000 file: help
-console	[EVENT] t9000 file: BLD-0220 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg (5 audited stage(s), package a0ef106e577f3b36)
-console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0220.musli — packages/BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg, at C:\Users\ala\Documents\shploingus-clean\logs\agent-inbox
+console	[EVENT] t9000 file: BLD-0220 emitted <home>\Documents\shploingus-clean\packages\BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg (5 audited stage(s), package a0ef106e577f3b36)
+console	[EVENT] t9000 inbox: the agent's inbox: recipe-BLD-0220.musli — packages/BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg, at <home>\Documents\shploingus-clean\logs\agent-inbox
 console	[WARN] t9000 file: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
-console	[WARN] t12028 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t12028 reload: <home>\Documents\shploingus-clean\packages\BLD-0220-a0ef106e577f3b3647d3d611ca9dd36773da8616623d740f48f990187c9e9de1.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 51 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 76 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 76 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.1/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f

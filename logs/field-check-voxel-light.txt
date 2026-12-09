@@ -1,4 +1,4 @@
-   Compiling voxel-light v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-light)
+   Compiling voxel-light v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-light)
 warning: missing documentation for a struct field
    --> crates\voxel-light\src\solver.rs:113:17
     |

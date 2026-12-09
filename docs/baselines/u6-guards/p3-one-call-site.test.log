@@ -1,4 +1,4 @@
-   Compiling shploingus-clean-room v0.1.0 (C:\Users\ala\Documents\shploingus-clean\clean-room)
+   Compiling shploingus-clean-room v0.1.0 (<home>\Documents\shploingus-clean\clean-room)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 4.81s
      Running unittests src\lib.rs (target\debug\deps\shploingus_clean_room-4324855fbab52049.exe)
 

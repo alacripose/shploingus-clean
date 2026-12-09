@@ -13135,4 +13135,4 @@ warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
 warning: `voxel-work` (lib) generated 61 warnings
 warning: `voxel-light` (lib) generated 10 warnings
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)

@@ -13136,27 +13136,27 @@ warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
 warning: `voxel-work` (lib) generated 61 warnings
 warning: `voxel-light` (lib) generated 10 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
-error: failed to run custom build command for `shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)`
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
+error: failed to run custom build command for `shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)`
 
 Caused by:
   process didn't exit successfully: `F:/shploingus-target\debug\build\shploingus-361b52537e765931\build-script-build` (exit code: 1)
   --- stdout
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\display-packages/alpha-shell/package.shspec
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\packages/alpha-shell.shspec
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\patches
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/LEDGER.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/HYPERGRILLING.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/DESIGN-SPEC.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/SHAPERS.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/UI-SPEC.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/MODS-MAP.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/APPEARANCE.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/TODO.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/STATUS.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/HANDOFF.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\chains
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\conformance
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\display-packages/alpha-shell/frames
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\display-packages/alpha-shell/package.shspec
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\packages/alpha-shell.shspec
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\patches
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/LEDGER.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/HYPERGRILLING.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/DESIGN-SPEC.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/SHAPERS.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/UI-SPEC.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/MODS-MAP.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/APPEARANCE.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/TODO.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/STATUS.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/HANDOFF.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\chains
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\conformance
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\display-packages/alpha-shell/frames
 warning: build failed, waiting for other jobs to finish...

@@ -5,18 +5,18 @@
    Compiling unicode-ident v1.0.26
    Compiling cfg-if v1.0.5
    Compiling cpufeatures v0.2.17
-   Compiling voxel-noise v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-noise)
+   Compiling voxel-noise v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-noise)
    Compiling syn v3.0.6
    Compiling generic-array v0.14.7
    Compiling crypto-common v0.1.7
    Compiling block-buffer v0.10.4
    Compiling digest v0.10.7
    Compiling sha2 v0.10.9
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
    Compiling musli-macros v0.1.7
    Compiling musli-core v0.1.7
    Compiling musli v0.1.8
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
     Finished `release` profile [optimized] target(s) in 56.19s
      Running `F:/shploingus-target\release\examples\biome-census.exe`
 the coverage test's diagonal, x in [-6000, 6000) step 300, z = 0.7x, tick 0:

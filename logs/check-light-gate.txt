@@ -98,7 +98,7 @@ warning: missing documentation for a method
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-noise` (lib) generated 15 warnings
-    Checking voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+    Checking voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 warning: `voxel-noise` (lib) generated 15 warnings (15 duplicates)
 warning: missing documentation for an associated constant
   --> crates\voxel-ui\src\lib.rs:68:5
@@ -7022,13 +7022,13 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-model` (lib) generated 960 warnings (run `cargo fix --lib -p voxel-model` to apply 5 suggestions)
-    Checking voxel-axis-ladder v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\ladder)
-    Checking voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-    Checking voxel-axis-matrix v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\matrix)
-    Checking voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
-    Checking voxel-axis-civilians v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\civilians)
-    Checking voxel-axis-coverage v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\coverage)
-    Checking voxel-axis-unit v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\unit)
+    Checking voxel-axis-ladder v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\ladder)
+    Checking voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+    Checking voxel-axis-matrix v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\matrix)
+    Checking voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
+    Checking voxel-axis-civilians v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\civilians)
+    Checking voxel-axis-coverage v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\coverage)
+    Checking voxel-axis-unit v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\unit)
 warning: unnecessary parentheses around function argument
    --> crates\voxel-mesh\src\mesh.rs:453:60
     |
@@ -7289,8 +7289,8 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p voxel-mesh` to apply 1 suggestion)
-    Checking voxel-axis-claim v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\claim)
-    Checking voxel-axis-view v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\view)
+    Checking voxel-axis-claim v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\claim)
+    Checking voxel-axis-view v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\view)
 warning: `voxel-model` (lib) generated 960 warnings (960 duplicates)
 warning: missing documentation for a struct field
   --> crates\voxel-shapers\src\atmosphere.rs:64:5
@@ -10240,9 +10240,9 @@ warning: missing documentation for a function
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-shapers` (lib) generated 464 warnings
-    Checking voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-    Checking voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-    Checking voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
+    Checking voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+    Checking voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+    Checking voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
 warning: missing documentation for a struct field
   --> crates\voxel-stream\src\horizons.rs:84:5
    |
@@ -10382,7 +10382,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-stream` (lib) generated 22 warnings
-    Checking voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+    Checking voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: missing documentation for a method
   --> crates\voxel-appearance\src\detail.rs:90:5
    |
@@ -13148,13 +13148,13 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-package` (lib) generated 340 warnings
-    Checking voxel-axis-security v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\security)
-    Checking voxel-axis-artifact v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\artifact)
-    Checking voxel-axis-verify v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\verify)
-    Checking voxel-axis-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\axis\mcp)
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+    Checking voxel-axis-security v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\security)
+    Checking voxel-axis-artifact v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\artifact)
+    Checking voxel-axis-verify v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\verify)
+    Checking voxel-axis-mcp v0.1.0 (<home>\Documents\shploingus-clean\crates\axis\mcp)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
 warning: missing documentation for a struct field
    --> crates\voxel-client\src\lib.rs:150:17
     |
@@ -14337,27 +14337,27 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 195 warnings
-error: failed to run custom build command for `shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)`
+error: failed to run custom build command for `shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)`
 
 Caused by:
   process didn't exit successfully: `F:/shploingus-target\debug\build\shploingus-361b52537e765931\build-script-build` (exit code: 101)
   --- stdout
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\display-packages/alpha-shell/package.shspec
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\packages/alpha-shell.shspec
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\patches
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/LEDGER.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/HYPERGRILLING.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/DESIGN-SPEC.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/SHAPERS.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/UI-SPEC.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/MODS-MAP.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/APPEARANCE.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/TODO.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/STATUS.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\docs/HANDOFF.md
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\chains
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\conformance
-  cargo:rerun-if-changed=C:\Users\ala\Documents\shploingus-clean\display-packages/alpha-shell/frames
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\display-packages/alpha-shell/package.shspec
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\packages/alpha-shell.shspec
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\patches
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/LEDGER.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/HYPERGRILLING.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/DESIGN-SPEC.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/SHAPERS.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/UI-SPEC.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/MODS-MAP.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/APPEARANCE.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/TODO.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/STATUS.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\docs/HANDOFF.md
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\chains
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\conformance
+  cargo:rerun-if-changed=<home>\Documents\shploingus-clean\display-packages/alpha-shell/frames
 
   --- stderr
 

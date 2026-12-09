@@ -40,10 +40,10 @@
     880.0  oracle-note	accuracy 1.0000 against a majority class of 0.5631
     880.0  oracle-note	inverted accuracy 0.0291
     880.0  oracle-note	103 of 103 known answers produced a reading
-    880.0  oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-    880.0  oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-    880.0  oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-    880.0  oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+    880.0  oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+    880.0  oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+    880.0  oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+    880.0  oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
     880.0  
     880.0  # the record
     880.0  document	docs/LEDGER.md	authority	3ed03dac1bc7143131e7f55a1888d631502fb598ac2c51468bc2fccbb0c7d6de
@@ -113,19 +113,19 @@
     880.1  
     880.1  # the build tree and the volume
     880.1  space-guard	ok
-    880.1  space-target	C:\Users\ala\Documents\shploingus-clean\target
+    880.1  space-target	<home>\Documents\shploingus-clean\target
     880.3  space-volume	C:	free-bytes	3683848192	floor-bytes	8589934592	measured-by	cmd /C dir
     880.3  space-trigger	volume-below-floor	the volume was below 8.00 GiB and the parts below were taken, cheapest first
     880.3  space-tree-bytes	0
     880.3  space-measured	found before this pass; the removals below are what changed it (0 B freed)
-    880.3  space-part	doc	empty	searched	C:\Users\ala\Documents\shploingus-clean\target\doc
-    880.3  space-part	examples	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-    880.3  space-part	incremental	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-    880.3  space-part	symbols	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-    880.3  space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\deps	not-measured	nothing at this path
-    880.3  space-kept	C:\Users\ala\Documents\shploingus-clean\target\release	not-measured	nothing at this path
-    880.3  space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\.fingerprint	not-measured	nothing at this path
-    880.3  space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\build	not-measured	nothing at this path
+    880.3  space-part	doc	empty	searched	<home>\Documents\shploingus-clean\target\doc
+    880.3  space-part	examples	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+    880.3  space-part	incremental	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+    880.3  space-part	symbols	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+    880.3  space-kept	<home>\Documents\shploingus-clean\target\debug\deps	not-measured	nothing at this path
+    880.3  space-kept	<home>\Documents\shploingus-clean\target\release	not-measured	nothing at this path
+    880.3  space-kept	<home>\Documents\shploingus-clean\target\debug\.fingerprint	not-measured	nothing at this path
+    880.3  space-kept	<home>\Documents\shploingus-clean\target\debug\build	not-measured	nothing at this path
     880.3  space-removed	nothing	the trigger fired but every measured part was already empty
     880.3  space-freed	0
     880.3  space-floor-reached	no
@@ -1730,9 +1730,9 @@
    5611.7  console	[EVENT] t81000 (board) CSE-0569 case [queued] â€” filed in world-2468 at tick 0 â€” C-105 â€” the board-wide ticket evaluator: 473 open tickets compiled, the ledger's 314 cases to the agent
    5611.7  console	[EVENT] t81000 (board) CSE-0570 case [queued] â€” filed in world-2468 at tick 0 â€” C-106 â€” the calibration is the tree's whole vocabulary: the judge at 104 readings over 52 domains, the package instrument at 103
    5611.7  console	[EVENT] t81000 (board) the board holds 515 ticket(s): 18 filed in this console's world (shploingus), 497 filed in another world â€” every open ticket evaluated above, every one named here
-   5611.7  console	[EVENT] t81000 (laya) the game asked for this run's judgement at tick 81000: 333 decision(s) written to C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
+   5611.7  console	[EVENT] t81000 (laya) the game asked for this run's judgement at tick 81000: 333 decision(s) written to <home>\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
    5611.7  console	[WARN] t81000 (laya) laya-0000 refused crates/axis/artifact/src/lib.rs [not_belongs] at tick 81000: no proof of work on record: no claim, no evidence, no origin â€” the default is fail
-   5611.7  console	[EVENT] t81000 (reload) adopted C:\Users\ala\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s), drawing 1
+   5611.7  console	[EVENT] t81000 (reload) adopted <home>\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s), drawing 1
    5649.3  horizon-recenter: eye [0.5, 19.62, -95.5] before false after Some(false)
    5649.3  far: 0 of 312 chunks, 0 quads
    5649.3  far-wide: 0 of 408 chunks, 0 quads
@@ -2633,7 +2633,7 @@
   16641.5  horizon: coverage 0x7ffffff at-eye Some(false) +1 Some(false) +3 Some(false) +8 Some(false) world false false tree Some((Some(false), Some(false)))
   16931.8  stall	t81118	367.0 ms â€” roster 0.14 | sky-light 0.00 | sky-dome 0.00 | judge 15.09 | api 1.21 | walk 0.07 | stream 22.33 | scene 38.55 | camera 0.62 | shell 29.67 | draw 259.30
   16932.6  process	t81120	12 of 13 ran; refused [earthworks:unadmitted-production-contract]
-  16972.6  console	[WARN] t81120 (laya) C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions\laya-0081.musli cannot be read: The system cannot find the file specified. (os error 2)
+  16972.6  console	[WARN] t81120 (laya) <home>\Documents\shploingus-clean\logs\laya-decisions\laya-0081.musli cannot be read: The system cannot find the file specified. (os error 2)
   17019.3  far: 8 of 312 chunks, 14 quads
   17019.3  far-wide: 8 of 408 chunks, 21 quads
   17020.3  surface: 21 of 21 rungs, 28478 quads, 1608.5 ms of samples

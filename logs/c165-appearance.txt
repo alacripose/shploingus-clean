@@ -1,5 +1,5 @@
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
     Finished `test` profile [optimized + debuginfo] target(s) in 10.29s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_appearance-dbf84b44d78a8229.exe)
 

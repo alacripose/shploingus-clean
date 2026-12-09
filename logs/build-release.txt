@@ -15,7 +15,7 @@
    Compiling lru v0.16.4
    Compiling miniz_oxide v0.8.9
    Compiling fdeflate v0.3.7
-   Compiling voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
+   Compiling voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
    Compiling pollster v0.3.0
    Compiling flate2 v1.1.10
    Compiling windows-interface v0.59.3
@@ -44,15 +44,15 @@
    Compiling half v2.7.1
    Compiling naga v30.0.1
    Compiling musli v0.1.8
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
    Compiling gpu-allocator v0.28.0
    Compiling skrifa v0.44.0
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
    Compiling swash v0.2.10
    Compiling wgpu-naga-bridge v30.0.1
    Compiling wgpu-hal v30.0.1
@@ -63,7 +63,7 @@
    Compiling wgpu-core v30.0.1
    Compiling wgpu v30.0.1
    Compiling glyphon v0.12.0
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused variable: `wireframe`
     --> crates\voxel-client\src\world.rs:1076:9
      |

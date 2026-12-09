@@ -1,4 +1,4 @@
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 3.42s
      Running tests\board_report.rs (F:/shploingus-target\debug\deps\board_report-5d79f6bea9848514.exe)
 

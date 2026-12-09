@@ -1,4 +1,4 @@
-    Checking voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+    Checking voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 warning: calls to `push` immediately after creation
   --> crates\voxel-model\src\materials\generated.rs:14:5
    |
@@ -57,8 +57,8 @@ warning: this expression creates a reference which is immediately dereferenced b
      = note: `#[warn(clippy::needless_borrow)]` on by default
 
 warning: `voxel-model` (lib) generated 5 warnings (run `cargo clippy --fix --lib -p voxel-model -- ` to apply 1 suggestion)
-    Checking voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-    Checking voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
+    Checking voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+    Checking voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
 warning: very complex type used. Consider factoring parts into `type` definitions
    --> crates\voxel-shapers\src\process.rs:391:75
     |
@@ -85,10 +85,10 @@ warning: casting to the same type is unnecessary (`i128` -> `i128`)
     = note: `#[warn(clippy::unnecessary_cast)]` on by default
 
 warning: `voxel-shapers` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p voxel-shapers -- ` to apply 1 suggestion)
-    Checking voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-    Checking voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-    Checking voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-    Checking voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+    Checking voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+    Checking voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+    Checking voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+    Checking voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: function `stated` is never used
   --> crates\voxel-appearance\src\fluid.rs:99:8
    |
@@ -98,5 +98,5 @@ warning: function `stated` is never used
    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
 warning: `voxel-appearance` (lib test) generated 1 warning
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
     Finished `dev` profile [optimized + debuginfo] target(s) in 45.03s

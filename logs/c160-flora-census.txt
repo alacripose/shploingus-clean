@@ -1,4 +1,4 @@
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
     Finished `dev` profile [optimized + debuginfo] target(s) in 2.46s
      Running `F:/shploingus-target\debug\examples\flora-census.exe`
 within ±512 m: 1010 conifer, 1093 broadleaf (8 m cells)

@@ -1,11 +1,11 @@
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
-    Checking voxel-noise v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-noise)
-    Checking voxel-light v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-light)
-    Checking voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-    Checking voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
-    Checking voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-    Checking voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-    Checking voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
+    Checking voxel-noise v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-noise)
+    Checking voxel-light v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-light)
+    Checking voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+    Checking voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
+    Checking voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+    Checking voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+    Checking voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: casting to the same type is unnecessary (`i32` -> `i32`)
    --> crates\voxel-stream\src\light.rs:753:32
     |
@@ -127,8 +127,8 @@ warning: manually reimplementing `div_ceil`
     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_div_ceil
 
 warning: `voxel-shapers` (example "onset-profile") generated 2 warnings (run `cargo clippy --fix --example "onset-profile" -p voxel-shapers -- ` to apply 2 suggestions)
-    Checking voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-    Checking voxel-instrument v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-instrument)
+    Checking voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+    Checking voxel-instrument v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-instrument)
 warning: this expression creates a reference which is immediately dereferenced by the compiler
    --> crates\voxel-package\src\patch.rs:928:62
     |
@@ -156,7 +156,7 @@ warning: digits grouped inconsistently by underscores
      = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#inconsistent_digit_grouping
      = note: `#[warn(clippy::inconsistent_digit_grouping)]` on by default
 
-    Checking voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
+    Checking voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
 warning: associated function `synthetic_for_test` is never used
    --> crates\voxel-shapers\src\field_sampler.rs:502:19
     |

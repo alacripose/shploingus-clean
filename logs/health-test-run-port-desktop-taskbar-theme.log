@@ -1,5 +1,5 @@
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
     Finished `test` profile [optimized + debuginfo] target(s) in 18.11s
      Running unittests src\main.rs (F:/shploingus-target\debug\deps\shploingus-4a4e9ad6ec95860b.exe)
 

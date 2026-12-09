@@ -1,4 +1,4 @@
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
     Finished `dev` profile [optimized + debuginfo] target(s) in 4.46s
      Running `F:/shploingus-target\debug\examples\surface-colours.exe`
  id name                  kg/m3  base colour (linear rgb)

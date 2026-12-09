@@ -1,24 +1,24 @@
-warning: output filename collision at C:\Users\ala\Documents\shploingus-clean\target\debug\examples\surface_colours.exe
+warning: output filename collision at <home>\Documents\shploingus-clean\target\debug\examples\surface_colours.exe
   |
-  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)`
+  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)`
   = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
   = help: consider changing their names to be unique or compiling them separately
-warning: output filename collision at C:\Users\ala\Documents\shploingus-clean\target\debug\examples\surface-colours.exe
+warning: output filename collision at <home>\Documents\shploingus-clean\target\debug\examples\surface-colours.exe
   |
-  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)`
+  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)`
   = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
   = help: consider changing their names to be unique or compiling them separately
-warning: output filename collision at C:\Users\ala\Documents\shploingus-clean\target\debug\examples\surface_colours.pdb
+warning: output filename collision at <home>\Documents\shploingus-clean\target\debug\examples\surface_colours.pdb
   |
-  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)`
+  = note: the example target `surface-colours` in package `voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)` has the same output filename as the example target `surface-colours` in package `voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)`
   = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
   = help: consider changing their names to be unique or compiling them separately
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-noise\src\fractal.rs:35:5
    |
@@ -117,12 +117,12 @@ warning: missing documentation for a method
 
 warning: `voxel-noise` (lib) generated 15 warnings
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libsimd_adler32-18b66ceb6ebbbb8d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libsimd_adler32-18b66ceb6ebbbb8d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 warning: missing documentation for a struct field
   --> crates\voxel-light\src\spectra.rs:81:18
    |
@@ -1105,14 +1105,14 @@ warning: missing documentation for an associated constant
 
 warning: `voxel-ui` (lib) generated 155 warnings
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libfdeflate-8d8697c6c291c0f3.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libfdeflate-8d8697c6c291c0f3.rmeta
 warning: `voxel-noise` (lib) generated 15 warnings (15 duplicates)
-   Compiling voxel-light v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-light)
+   Compiling voxel-light v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-light)
    Compiling jigor v0.1.12
-   Compiling voxel-ui v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-ui)
-   Compiling voxel-noise v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-noise)
+   Compiling voxel-ui v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-ui)
+   Compiling voxel-noise v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-noise)
 warning: `voxel-noise` (lib test) generated 15 warnings (15 duplicates)
 warning: `voxel-light` (lib test) generated 6 warnings (6 duplicates)
 warning: `voxel-ui` (lib test) generated 155 warnings (155 duplicates)
@@ -6687,9 +6687,9 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-model` (lib test) generated 907 warnings
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-mesh v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mesh)
-   Compiling voxel-instrument v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-instrument)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-mesh v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mesh)
+   Compiling voxel-instrument v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-instrument)
 warning: `voxel-model` (lib) generated 907 warnings (907 duplicates)
 warning: missing documentation for a method
   --> crates\voxel-mesh\src\chunk.rs:45:5
@@ -10098,10 +10098,10 @@ warning: missing documentation for a function
 
 warning: `voxel-mesh` (lib test) generated 40 warnings
 warning: `voxel-model` (lib) generated 907 warnings (907 duplicates)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-stream)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
-   Compiling voxel-audio v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-audio)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-stream v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-stream)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-audio v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-audio)
 warning: `voxel-shapers` (lib) generated 464 warnings (464 duplicates)
 warning: missing documentation for a constant
   --> crates\voxel-audio\src\lib.rs:86:1
@@ -12636,7 +12636,7 @@ warning: missing documentation for a struct field
 573 |     pub trigger: Trigger,
     |     ^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
 warning: `voxel-stream` (lib) generated 22 warnings (22 duplicates)
 warning: missing documentation for a method
   --> crates\voxel-work\src\budget.rs:47:5
@@ -13008,13 +13008,13 @@ warning: `voxel-shapers` (lib test) generated 465 warnings
 warning: `voxel-appearance` (lib test) generated 54 warnings (54 duplicates)
 warning: `voxel-work` (lib) generated 58 warnings (58 duplicates)
 warning: `voxel-work` (lib test) generated 58 warnings
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
-   Compiling voxel-von v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-von)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-von v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-von)
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
-   Compiling voxel-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mcp)
+   Compiling voxel-mcp v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mcp)
 warning: `voxel-package` (lib test) generated 340 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
 error: crate `ort_sys` required to be available in rlib format, but was not found in this form
 
 error[E0786]: found invalid metadata files for crate `voxel_model`
@@ -13023,7 +13023,7 @@ error[E0786]: found invalid metadata files for crate `voxel_model`
 65 | use voxel_model::{Face, MaterialId, SUBVOXEL_SIDE};
    |     ^^^^^^^^^^^
    |
-   = note: failed to mmap file '\\?\C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_model-08c107a4822a54ff.rlib': The paging file is too small for this operation to complete. (os error 1455)
+   = note: failed to mmap file '\\?\<home>\Documents\shploingus-clean\target\debug\deps\libvoxel_model-08c107a4822a54ff.rlib': The paging file is too small for this operation to complete. (os error 1455)
 
 error: could not compile `voxel-mcp` (bin "voxel-mcp" test) due to 1 previous error
 warning: build failed, waiting for other jobs to finish...

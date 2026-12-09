@@ -2,15 +2,15 @@
 2026-10-10T12:42:35-06:00
     Blocking waiting for file lock on build directory
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libunicode_ident-1311fe617de71ba7.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libshlex-e3cfa4f8f6e8146d.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libitoa-c2a71f8e590ef6f3.rmeta
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_noise-cb86823d0b5712b0.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-noise\src\fractal.rs:35:5
    |
@@ -8630,7 +8630,7 @@ warning: `voxel-shapers` (lib) generated 464 warnings
 warning: esaxx-rs@0.1.10: cl : Command line warning D9002 : ignoring unknown option '-std=c++11'
 warning: `voxel-model` (lib) generated 907 warnings (907 duplicates)
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libort_sys-ef2b1da0562260df.rmeta
 warning: missing documentation for a struct field
   --> crates\voxel-package\src\lib.rs:95:14
    |
@@ -12745,12 +12745,12 @@ warning: missing documentation for an associated constant
 1936 |     pub const ALL: [Corner; 4] = [Corner::TopStart, Corner::TopEnd, Corner::BottomStart, Corner::BottomEnd];
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-audio v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-audio)
-   Compiling voxel-instrument v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-instrument)
-   Compiling voxel-model v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-model)
+   Compiling voxel-audio v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-audio)
+   Compiling voxel-instrument v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-instrument)
+   Compiling voxel-model v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-model)
 warning: `voxel-work` (lib) generated 58 warnings
 warning: `voxel-ui` (lib) generated 155 warnings
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: missing documentation for a constant
   --> crates\voxel-audio\src\lib.rs:86:1
    |
@@ -14121,9 +14121,9 @@ warning: missing documentation for a struct field
    |                    ^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 190 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
    Compiling jigor v0.1.12
-error: failed to remove file `C:\Users\ala\Documents\shploingus-clean\target\debug\shploingus.exe`
+error: failed to remove file `<home>\Documents\shploingus-clean\target\debug\shploingus.exe`
 
 Caused by:
   Access is denied. (os error 5)
@@ -14169,8 +14169,8 @@ warning: missing documentation for a struct field
    |                    ^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 190 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-   Compiling voxel-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-mcp)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-mcp v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-mcp)
     Finished `dev` profile [optimized + debuginfo] target(s) in 9.86s
 EXIT=0
 2026-10-10T12:47:23-06:00

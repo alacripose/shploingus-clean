@@ -13135,8 +13135,8 @@ warning: missing documentation for a method
 warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
 warning: `voxel-work` (lib) generated 61 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: field `spec` is never read
    --> crates\voxel-client\src\surface.rs:427:5
     |

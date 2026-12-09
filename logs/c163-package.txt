@@ -1,6 +1,6 @@
     Blocking waiting for file lock on build directory
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
     Finished `test` profile [optimized + debuginfo] target(s) in 2m 40s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_package-ed3ed6b32b473a95.exe)
 

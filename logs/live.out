@@ -38,11 +38,11 @@ oracle-is-laya	no
 oracle-note	accuracy 1.0000 against a majority class of 0.6226
 oracle-note	inverted accuracy 0.0566
 oracle-note	53 of 53 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
-oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	change_view: the row names crates/voxel-client/src/shell/changes.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/changes.rs
 
 # the record
 document	docs/LEDGER.md	authority	b50da66b46697f9385491fbf3fd33a76c6f49e82215750022cffaadfb1c08272
@@ -325,9 +325,9 @@ shell mounted: 16 windows, 6 tabs [inventory, trees, mods, docs, settings, map-p
   Escape or F1 hides and shows the shell; a pinned window stays (H-9.8)
   F3 draws the debug lanes over the shell, and works with the shell closed (H-7.25, H-7.9)
 shploingus on NVIDIA GeForce RTX 2070 SUPER (Vulkan) — 15 worker threads, window 605×11 chunks, 256 MB ceiling
-console	[EVENT] t9000 laya: the game asked for this run's judgement at tick 9000: 133 decision(s) written to C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
+console	[EVENT] t9000 laya: the game asked for this run's judgement at tick 9000: 133 decision(s) written to <home>\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
 console	[EVENT] t9000 laya: laya-0000 refused crates/shploingus/build.rs [not_belongs] at tick 9000: no proof of work on record: no claim, no evidence, no origin — the default is fail
-console	[WARN] t9000 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0214.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t9000 reload: <home>\Documents\shploingus-clean\packages\BLD-0214.shpkg was refused: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 console	[EVENT] t9000 shell: shell drawing: 13 surface(s), 97 ink, 1 with no host, 9 covered by a later surface; first unhosted: "a rule" at 0,48 1280x1
 console	[EVENT] t9002 laya: laya-0001 refused crates/shploingus/src/main.rs [not_belongs] at tick 9002: no proof of work on record: no claim, no evidence, no origin — the default is fail
 console	[EVENT] t9004 laya: laya-0002 refused crates/voxel-appearance/src/composition.rs [not_belongs] at tick 9004: no proof of work on record: no claim, no evidence, no origin — the default is fail
@@ -482,7 +482,7 @@ console	[EVENT] t9136 laya: the queue is drained: 133 decision(s) shown by tick 
 console	[ACTION] t9000 CMD: > file closing gane to edit shell
 console	[EVENT] t9000 file: BLD-0215 filed
 console	[EVENT] t9000 file: closing gane to edit shell
-console	[EVENT] t9000 file: BLD-0215 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0215.shpkg (5 audited stage(s), package 5804c276abefd453)
+console	[EVENT] t9000 file: BLD-0215 emitted <home>\Documents\shploingus-clean\packages\BLD-0215.shpkg (5 audited stage(s), package 5804c276abefd453)
 console	[WARN] t9000 file: the package declares 0 window(s) () and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 35 fps | 400/605 chunks | 0 stale-but-drawn | 16647 quads | 1.8/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 297 | digest c3f6ccaf3cfe3701
 57 fps | 423/605 chunks | 0 stale-but-drawn | 17567 quads | 1.9/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 197 | digest d39208eae9a9ffc1
@@ -524,9 +524,9 @@ console	[EVENT] t9611 shell: shell drawing: 4 surface(s), 36 ink, 0 with no host
 console	[ACTION] t9000 CMD: > file help
 console	[EVENT] t9000 file: BLD-0216 filed
 console	[EVENT] t9000 file: help
-console	[EVENT] t9000 file: BLD-0216 emitted C:\Users\ala\Documents\shploingus-clean\packages\BLD-0216.shpkg (5 audited stage(s), package c1f5a81e414adb12)
+console	[EVENT] t9000 file: BLD-0216 emitted <home>\Documents\shploingus-clean\packages\BLD-0216.shpkg (5 audited stage(s), package c1f5a81e414adb12)
 console	[WARN] t9000 file: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
-console	[WARN] t9771 reload: C:\Users\ala\Documents\shploingus-clean\packages\BLD-0216.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
+console	[WARN] t9771 reload: <home>\Documents\shploingus-clean\packages\BLD-0216.shpkg was refused: the package declares 1 window(s) (help) and none of them is "console", so adopting it would take the command line off the screen. Not reloaded; the arrangement in force is unchanged
 62 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.2/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 98 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.2/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f
 98 fps | 605/605 chunks | 0 stale-but-drawn | 19960 quads | 2.2/256.0 MB mesh | scratch 72.4 MB | refusals-for-budget 0 | evicted 0 | in flight 0 | digest 8edd7b30cc84ba6f

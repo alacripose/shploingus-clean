@@ -1,4 +1,4 @@
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-shapers)
+   Compiling voxel-shapers v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-shapers)
     Finished `release` profile [optimized] target(s) in 7.47s
      Running `F:/shploingus-target\release\examples\biome-census.exe`
 the coverage test's diagonal, x in [-6000, 6000) step 300, z = 0.7x, tick 0:

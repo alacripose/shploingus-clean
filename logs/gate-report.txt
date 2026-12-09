@@ -39,10 +39,10 @@ model-oracle	established
 oracle-note	accuracy 1.0000 against a majority class of 0.5631
 oracle-note	inverted accuracy 0.0291
 oracle-note	103 of 103 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
 
 # the record
 document	docs/LEDGER.md	authority	fef3b4dc20d2150b41c73f864c113602988470db461172c4b99faba60609f91f
@@ -112,28 +112,28 @@ ledger-bloat-digest	7aea80984f7a31f00c1f8d09d51d6f6ffff07c0adc6e791d7efb24320d18
 
 # the build tree and the volume
 space-guard	short
-space-target	C:\Users\ala\Documents\shploingus-clean\target
+space-target	<home>\Documents\shploingus-clean\target
 space-volume	C:	free-bytes	7527317504	floor-bytes	8589934592	measured-by	cmd /C dir
 space-trigger	volume-below-floor	the volume was below 8.00 GiB and the parts below were taken, cheapest first
 space-tree-bytes	5897714808
 space-measured	found before this pass; the removals below are what changed it (312.59 MiB freed)
-space-part	doc	empty	searched	C:\Users\ala\Documents\shploingus-clean\target\doc
+space-part	doc	empty	searched	<home>\Documents\shploingus-clean\target\doc
 space-part	examples	bytes	0	files	0	cost	the examples rebuild, only when one is asked for
 space-part	incremental	bytes	2978859	files	5	cost	the next build of those crates is a full rebuild
 space-part	symbols	bytes	324800512	files	7	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\deps	bytes	3268761754	files	1465	reason	reusable compiled artefacts: removing them is a full rebuild, which is the cost this guard exists to avoid
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\release	bytes	1984717377	files	3778	reason	the profile that ships, and its artefacts are reused across runs
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\.fingerprint	bytes	1516073	files	4209	reason	cargo's own freshness record: the fewest bytes in the tree and the most expensive thing in it to lose
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\build	bytes	314940233	files	635	reason	sources and artefacts other crates include through OUT_DIR
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\examples	bytes	0	files	0	cost	the examples rebuild, only when one is asked for
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\incremental.kache-auto	bytes	2978859	files	5	cost	the next build of those crates is a full rebuild
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\retire_the_broken_rows-0cb1c5ed6c6269b3.pdb	bytes	37163008	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\round_trip-9c89eb77a0a17c6a.pdb	bytes	37171200	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\two_views-9630314e990ef9ad.pdb	bytes	37130240	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\voxel_mcp-021b7cfbb2a0f206.pdb	bytes	23891968	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\voxel_mcp-8bae6413b3b41b61.pdb	bytes	23900160	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\voxel_mcp.pdb	bytes	117231616	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
-space-removed	C:\Users\ala\Documents\shploingus-clean\target\debug\deps\voxel_package-a658111639fcbc1a.pdb	bytes	48312320	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-kept	<home>\Documents\shploingus-clean\target\debug\deps	bytes	3268761754	files	1465	reason	reusable compiled artefacts: removing them is a full rebuild, which is the cost this guard exists to avoid
+space-kept	<home>\Documents\shploingus-clean\target\release	bytes	1984717377	files	3778	reason	the profile that ships, and its artefacts are reused across runs
+space-kept	<home>\Documents\shploingus-clean\target\debug\.fingerprint	bytes	1516073	files	4209	reason	cargo's own freshness record: the fewest bytes in the tree and the most expensive thing in it to lose
+space-kept	<home>\Documents\shploingus-clean\target\debug\build	bytes	314940233	files	635	reason	sources and artefacts other crates include through OUT_DIR
+space-removed	<home>\Documents\shploingus-clean\target\debug\examples	bytes	0	files	0	cost	the examples rebuild, only when one is asked for
+space-removed	<home>\Documents\shploingus-clean\target\debug\incremental.kache-auto	bytes	2978859	files	5	cost	the next build of those crates is a full rebuild
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\retire_the_broken_rows-0cb1c5ed6c6269b3.pdb	bytes	37163008	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\round_trip-9c89eb77a0a17c6a.pdb	bytes	37171200	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\two_views-9630314e990ef9ad.pdb	bytes	37130240	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\voxel_mcp-021b7cfbb2a0f206.pdb	bytes	23891968	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\voxel_mcp-8bae6413b3b41b61.pdb	bytes	23900160	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\voxel_mcp.pdb	bytes	117231616	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
+space-removed	<home>\Documents\shploingus-clean\target\debug\deps\voxel_package-a658111639fcbc1a.pdb	bytes	48312320	files	1	cost	line numbers in a backtrace, until that unit is relinked; measured to cost no relink now
 space-freed	327779371
 space-floor-reached	no
 space-shortfall	852410368

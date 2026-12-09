@@ -10,7 +10,7 @@ warning: associated function `synthetic_for_test` is never used
     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
 warning: `voxel-shapers` (lib test) generated 1 warning
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-appearance)
+   Compiling voxel-appearance v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-appearance)
     Finished `test` profile [optimized + debuginfo] target(s) in 4.67s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_appearance-dbf84b44d78a8229.exe)
 

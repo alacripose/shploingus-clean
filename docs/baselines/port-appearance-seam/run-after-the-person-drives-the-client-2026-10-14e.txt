@@ -304,7 +304,7 @@ U6 policy: `reader` holds nothing — its three reads answer = true; its four ga
 U6 policy refusal, quoting the list: `reader` may not `append_event`: it requires a grant of the `record` scope and `reader` holds no scopes — the declared scopes are `record`, `content`, `world`
 U6 policy: an actor holding all 3 scopes still cannot `delete_content` [policy_denied] or `write_external` [policy_denied], and `persist_material` is a rejection rather than a permission [never_store] = true
 U6 still owed after this slice: the content gate's remainder — the document record and its compression, the calibrated structural judge, the ballot, the recipe format, the API document, the crate-by-axis census over the tree, and U10's own tree of declared rows; the bijection of the served table against the legacy action vocabulary (a witness check P7 forbids reading the legacy for); and the permission policy matrix's **remainder** — the self-describing protocol an autonomous actor would discover the verbs through, and the tool-surface narrowing over a mod-supplied tool list, neither of which this build has a caller for
-U9 save:          465 bytes at "C:\\Users\\ala\\AppData\\Local\\Temp\\shploingus-u9.save" (the file and the re-encoding are the bytes written = true)
+U9 save:          465 bytes at "<home>\\AppData\\Local\\Temp\\shploingus-u9.save" (the file and the re-encoding are the bytes written = true)
 U9 identity:      seed=1592639215 period=1s tick=3  ruleset 7 revision 3
 U9 stream seed:   terrain   110187191988996982 (= the world's own: true)
 U9 stream seed:   geology   85828532078282826 (= the world's own: true)

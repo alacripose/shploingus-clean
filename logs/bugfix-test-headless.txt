@@ -1,6 +1,6 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-package)
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libcpufeatures-db911beae73f1263.rmeta
+   Compiling voxel-package v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-package)
 error[E0463]: can't find crate for `voxel_package`
   --> crates\voxel-package\examples\ingest.rs:19:5
    |
@@ -16,7 +16,7 @@ error[E0786]: found invalid metadata files for crate `voxel_model`
 39 | use voxel_model::chain::{EventKind, Namespace, Season};
    |     ^^^^^^^^^^^
    |
-   = note: failed to mmap file '\\?\C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_model-06e46e018c68209d.rlib': The paging file is too small for this operation to complete. (os error 1455)
+   = note: failed to mmap file '\\?\<home>\Documents\shploingus-clean\target\debug\deps\libvoxel_model-06e46e018c68209d.rlib': The paging file is too small for this operation to complete. (os error 1455)
 
 For more information about this error, try `rustc --explain E0786`.
 error: could not compile `voxel-package` (test "file_reference_gaps") due to 1 previous error

@@ -1,4 +1,4 @@
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused import: `title_bar_dp`
   --> crates\voxel-client\src\shell\mount.rs:50:32
    |
@@ -14,7 +14,7 @@ warning: unused import: `MIN_EXTENT`
    |                                                              ^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 2 warnings (run `cargo fix --lib -p voxel-client` to apply 2 suggestions)
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
     Finished `test` profile [optimized + debuginfo] target(s) in 9.61s
      Running unittests src\main.rs (F:/shploingus-target\debug\deps\shploingus-4a4e9ad6ec95860b.exe)
 

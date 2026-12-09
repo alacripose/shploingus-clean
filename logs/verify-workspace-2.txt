@@ -1,5 +1,5 @@
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libversion_check-83b85b2dd80bcad7.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libversion_check-83b85b2dd80bcad7.rmeta
 warning: function `signed_area` is never used
    --> crates\voxel-mesh\src\mesh.rs:858:4
     |
@@ -22,7 +22,7 @@ warning: associated function `synthetic_for_test` is never used
 warning: `voxel-mesh` (lib) generated 1 warning
 warning: `voxel-shapers` (lib test) generated 1 warning
 kache: this volume (C:\) has no copy-on-write, so cache hits are restored by COPY — the cache and build tree do not share storage blocks, roughly doubling disk for cached content. For zero-copy dedup put the cache + build dir on a ReFS Dev Drive, or set `[cache] windows_hardlink = true` (only if your build never deletes or rewrites an object output). If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).
-         affected output: C:\Users\ala\Documents\shploingus-clean\target\debug\deps\libvoxel_model-9a369128f8379b65.rmeta
+         affected output: <home>\Documents\shploingus-clean\target\debug\deps\libvoxel_model-9a369128f8379b65.rmeta
 warning: unused import: `voxel_model::MaterialId`
   --> crates\voxel-client\src\scene.rs:37:5
    |

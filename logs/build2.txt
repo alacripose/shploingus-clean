@@ -14323,7 +14323,7 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib) generated 196 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
 warning: field `light_built_under` is never read
    --> crates\shploingus\src\main.rs:954:5
     |

@@ -5,8 +5,8 @@
 # product's own evidence (`cargo run --offline`), then restored from the byte-exact copy in
 # this directory and verified by digest. Nothing is left perturbed.
 set -u
-ROOM=/c/Users/ala/Documents/shploingus-clean/clean-room
-GUARD=/c/Users/ala/Documents/shploingus-clean/docs/baselines/u9-guards
+ROOM=/c<home>Documents/shploingus-clean/clean-room
+GUARD=/c<home>Documents/shploingus-clean/docs/baselines/u9-guards
 
 perturb() { # name, file, old, new, source-of-copy
   local name="$1" file="$2" old="$3" new="$4" copy="$5"

@@ -274,7 +274,7 @@ U6 intake:   [a declared row] acceptance unchecked — the row declares no accep
 U6 intake:   [a declared row] identity inactive — the bytes' digest is established and no signer is named: identity is not established, and the verdict says so rather than a `true` (checksum_only)
 U6 intake:   [a declared row] conformance inactive — the row requires nothing of the world, so nothing was asked and nothing is missing ((none))
 U6 still owed after this slice: the content gate's remainder — the document record and its compression, the calibrated structural judge, the ballot, the permission policy matrix, the recipe format, the API document, a row's conformance against the world's own declarations, the crate-by-axis census over the tree, and U10's own tree of declared rows; the bijection of the served table against the legacy action vocabulary (a witness check P7 forbids reading the legacy for); and `save`/`load` as rows of the table — this slice lands the request, the answer, the receipt and the two refusal classes every one of them is served through, serves them over stdio, and locks `admit`/`inspect -> Established` **and the row's own wire form, by reference**
-U9 save:          465 bytes at "C:\\Users\\ala\\AppData\\Local\\Temp\\shploingus-u9.save" (the file and the re-encoding are the bytes written = true)
+U9 save:          465 bytes at "<home>\\AppData\\Local\\Temp\\shploingus-u9.save" (the file and the re-encoding are the bytes written = true)
 U9 identity:      seed=1592639215 period=1s tick=3  ruleset 7 revision 3
 U9 stream seed:   terrain   110187191988996982 (= the world's own: true)
 U9 stream seed:   geology   85828532078282826 (= the world's own: true)

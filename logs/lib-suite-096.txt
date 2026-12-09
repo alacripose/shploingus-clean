@@ -13140,7 +13140,7 @@ warning: missing documentation for a method
 
 warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-work` (lib) generated 61 warnings
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: unused import: `address_at`
     --> crates\voxel-client\src\renderer.rs:1085:30
      |

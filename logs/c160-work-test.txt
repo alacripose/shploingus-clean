@@ -1,4 +1,4 @@
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-work)
+   Compiling voxel-work v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-work)
     Finished `test` profile [optimized + debuginfo] target(s) in 24.24s
      Running unittests src\lib.rs (F:/shploingus-target\debug\deps\voxel_work-0fa85130450b5280.exe)
 

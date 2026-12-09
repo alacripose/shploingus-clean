@@ -93,12 +93,12 @@ restored byte-exact: 61776235353b9a422c53e99498c7a8ced165f590f2df0d8a31c44333ede
 Every restored file was checked again after all six bites, in one `sha256sum -c`, against the digests recorded
 before the first bite. All six lines OK:
 
-5f21bd29f41e24a2e6e8a0e7c17414b0620d0f57fa29d946fcd13b02639ccee8 */c/Users/ala/Documents/shploingus-clean/clean-room/src/chunk.rs
-82cc2c54092b33b52f49b52a3c9be3500a948457533af73968c39d714a28fef9 */c/Users/ala/Documents/shploingus-clean/clean-room/src/mesh.rs
-61776235353b9a422c53e99498c7a8ced165f590f2df0d8a31c44333ede98365 */c/Users/ala/Documents/shploingus-clean/clean-room/src/surface.rs
-fd07eb0aecde022252fe1d1339529eb54215c1af188c26a0d2a08fa4817fc5da */c/Users/ala/Documents/shploingus-clean/clean-room/src/presentation.rs
-861cecab732183f0b15f1c1b44a95d1fd9ce9228b2b43b77e615a1937c3a65f3 */c/Users/ala/Documents/shploingus-clean/clean-room/tests/u1_surface.rs
-d0ba8e1e5e2652e42f5949e15bc9172227d8ef2fd33769f94522ad16efd1fede */c/Users/ala/Documents/shploingus-clean/clean-room/tests/u4_drawn.rs
+5f21bd29f41e24a2e6e8a0e7c17414b0620d0f57fa29d946fcd13b02639ccee8 */c<home>Documents/shploingus-clean/clean-room/src/chunk.rs
+82cc2c54092b33b52f49b52a3c9be3500a948457533af73968c39d714a28fef9 */c<home>Documents/shploingus-clean/clean-room/src/mesh.rs
+61776235353b9a422c53e99498c7a8ced165f590f2df0d8a31c44333ede98365 */c<home>Documents/shploingus-clean/clean-room/src/surface.rs
+fd07eb0aecde022252fe1d1339529eb54215c1af188c26a0d2a08fa4817fc5da */c<home>Documents/shploingus-clean/clean-room/src/presentation.rs
+861cecab732183f0b15f1c1b44a95d1fd9ce9228b2b43b77e615a1937c3a65f3 */c<home>Documents/shploingus-clean/clean-room/tests/u1_surface.rs
+d0ba8e1e5e2652e42f5949e15bc9172227d8ef2fd33769f94522ad16efd1fede */c<home>Documents/shploingus-clean/clean-room/tests/u4_drawn.rs
 
 `tests/u4_drawn.rs` carries the digest the file holds **now** (`d0ba8e1e…`): the tightening above is part of
 this pass's own bytes. The first f-2 run happened on the pre-tightening test file (`ab463e84…`), which is why

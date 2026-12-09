@@ -13135,8 +13135,8 @@ warning: `voxel-package` (lib) generated 340 warnings (340 duplicates)
 warning: `voxel-work` (lib) generated 61 warnings
 warning: `voxel-ui` (lib) generated 155 warnings
 warning: `voxel-light` (lib) generated 10 warnings
-   Compiling shploingus v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\shploingus)
-    Checking voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\crates\voxel-client)
+   Compiling shploingus v0.1.0 (<home>\Documents\shploingus-clean\crates\shploingus)
+    Checking voxel-client v0.1.0 (<home>\Documents\shploingus-clean\crates\voxel-client)
 warning: missing documentation for a struct field
    --> crates\voxel-client\src\lib.rs:150:17
     |

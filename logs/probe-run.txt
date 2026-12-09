@@ -40,10 +40,10 @@ model-oracle	established
 oracle-note	accuracy 1.0000 against a majority class of 0.5631
 oracle-note	inverted accuracy 0.0291
 oracle-note	103 of 103 known answers produced a reading
-oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
-oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
-oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxelctl/src/main.rs
-oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at C:\Users\ala\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
+oracle-refusal	signature_verification: the row names crates/voxel-envelope/src/lib.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-envelope/src/lib.rs
+oracle-refusal	sealed_container: the row names crates/voxel-package/src/envelope.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-package/src/envelope.rs
+oracle-refusal	command_line_tool: the row names crates/voxelctl/src/main.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxelctl/src/main.rs
+oracle-refusal	ticket_window: the row names crates/voxel-client/src/shell/tickets.rs as its witness, and nothing is at <home>\Documents\shploingus-clean\crates/voxel-client/src/shell/tickets.rs
 
 # the record
 document	docs/LEDGER.md	authority	3ed03dac1bc7143131e7f55a1888d631502fb598ac2c51468bc2fccbb0c7d6de
@@ -113,19 +113,19 @@ ledger-bloat-digest	7aea80984f7a31f00c1f8d09d51d6f6ffff07c0adc6e791d7efb24320d18
 
 # the build tree and the volume
 space-guard	ok
-space-target	C:\Users\ala\Documents\shploingus-clean\target
+space-target	<home>\Documents\shploingus-clean\target
 space-volume	C:	free-bytes	5826281472	floor-bytes	8589934592	measured-by	cmd /C dir
 space-trigger	volume-below-floor	the volume was below 8.00 GiB and the parts below were taken, cheapest first
 space-tree-bytes	0
 space-measured	found before this pass; the removals below are what changed it (0 B freed)
-space-part	doc	empty	searched	C:\Users\ala\Documents\shploingus-clean\target\doc
-space-part	examples	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-space-part	incremental	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-space-part	symbols	empty	searched	none: no profile directory under C:\Users\ala\Documents\shploingus-clean\target
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\deps	not-measured	nothing at this path
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\release	not-measured	nothing at this path
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\.fingerprint	not-measured	nothing at this path
-space-kept	C:\Users\ala\Documents\shploingus-clean\target\debug\build	not-measured	nothing at this path
+space-part	doc	empty	searched	<home>\Documents\shploingus-clean\target\doc
+space-part	examples	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+space-part	incremental	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+space-part	symbols	empty	searched	none: no profile directory under <home>\Documents\shploingus-clean\target
+space-kept	<home>\Documents\shploingus-clean\target\debug\deps	not-measured	nothing at this path
+space-kept	<home>\Documents\shploingus-clean\target\release	not-measured	nothing at this path
+space-kept	<home>\Documents\shploingus-clean\target\debug\.fingerprint	not-measured	nothing at this path
+space-kept	<home>\Documents\shploingus-clean\target\debug\build	not-measured	nothing at this path
 space-removed	nothing	the trigger fired but every measured part was already empty
 space-freed	0
 space-floor-reached	no
@@ -1718,9 +1718,9 @@ console	[EVENT] t81000 (board) CSE-0568 case [queued] — filed in world-2468 at
 console	[EVENT] t81000 (board) CSE-0569 case [queued] — filed in world-2468 at tick 0 — C-105 — the board-wide ticket evaluator: 473 open tickets compiled, the ledger's 314 cases to the agent
 console	[EVENT] t81000 (board) CSE-0570 case [queued] — filed in world-2468 at tick 0 — C-106 — the calibration is the tree's whole vocabulary: the judge at 104 readings over 52 domains, the package instrument at 103
 console	[EVENT] t81000 (board) the board holds 515 ticket(s): 18 filed in this console's world (shploingus), 497 filed in another world — every open ticket evaluated above, every one named here
-console	[EVENT] t81000 (laya) the game asked for this run's judgement at tick 81000: 328 decision(s) written to C:\Users\ala\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
+console	[EVENT] t81000 (laya) the game asked for this run's judgement at tick 81000: 328 decision(s) written to <home>\Documents\shploingus-clean\logs\laya-decisions, 0 cleared, the judge is quotable
 console	[WARN] t81001 (laya) laya-0000 refused crates/axis/artifact/src/lib.rs [not_belongs] at tick 81001: no proof of work on record: no claim, no evidence, no origin — the default is fail
-console	[EVENT] t81001 (reload) adopted C:\Users\ala\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s), drawing 1
+console	[EVENT] t81001 (reload) adopted <home>\Documents\shploingus-clean\packages\alpha-shell.shspec while running: 16 window(s), drawing 1
 horizon: coverage 0x0 at-eye Some(false) +1 Some(false) +3 Some(false) +8 Some(false)
 probe: eye [0.5, 19.62, -95.5] records 0 vertices 0 origins 1 faces [0, 0, 0, 0, 0, 0] near 0
 console	[EVENT] t81001 (shell) shell drawing: 10 surface(s), 67 ink, 1 with no host, 1 covered by a later surface; first unhosted: "a rule" at 0,48 1280x1

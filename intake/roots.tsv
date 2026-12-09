@@ -16,15 +16,15 @@
 #
 # What this file is NOT: an import list. Nothing here is consumed by being named — `ingest` reads
 # names and first pages, writes nothing, and a record only ever lands by a patch that says so.
-ours	this-tree	C:/Users/ala/Documents/shploingus-clean
-shploingus	sibling	C:/Users/ala/Documents/shploingus
-shploingus-game	sibling	C:/Users/ala/Documents/shploingus-game
+ours	this-tree	<home>/Documents/shploingus-clean
+shploingus	sibling	<home>/Documents/shploingus
+shploingus-game	sibling	<home>/Documents/shploingus-game
 planet-shploingus	upstream	F:/planet-shploingus
-hyperskill-prototype	other	C:/Users/ala/.agents/skills/hyperskill-semantic-diffusion-prototype
+hyperskill-prototype	other	<home>/.agents/skills/hyperskill-semantic-diffusion-prototype
 mod-sources	corpus	F:/shploingus-mod-sources
 awa3d	other	F:/Documents/AWA3D
 ala-system	other	F:/Documents/ala-system
 alacripose-landing	other	F:/Documents/alacripose-landing
 unstoppable-ref	other	F:/Documents/unstoppable-ref
-bonsai-demo	other	C:/Users/ala/Bonsai-demo
-llama-prism	other	C:/Users/ala/llama-prism
+bonsai-demo	other	<home>/Bonsai-demo
+llama-prism	other	<home>/llama-prism
