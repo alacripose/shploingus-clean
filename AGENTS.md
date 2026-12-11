@@ -151,3 +151,4 @@ outlining the security system allowing for supersession"*.
   `limit-stale`, and the work to close it is the ticket it already has.
 - **Reading the file is not reading the evidence.** The first read is the rules. The second read is
   the judge export, which states what is current, what is superseded and what is still open.
+**Register digest:** `blake3:52673eb29840092ba56178609c47017ef4fb451f9c6fe9f8098a62ee89e4eee3`
