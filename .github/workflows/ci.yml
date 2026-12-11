@@ -30,7 +30,7 @@ jobs:
       - name: Headless tests
         run: >-
           cargo test --release --workspace
-          --exclude shploingus --exclude voxel-client
+          --exclude shploingus
           --exclude voxel-von --exclude voxel-mcp
 
       - name: Release binary builds
