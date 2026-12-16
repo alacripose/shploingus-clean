@@ -16,31 +16,31 @@ public sealed partial class ShploingusMount
 
 		var registered = 0;
 
-		void Add( ResourceType type, string path, ResourceLoader loader )
+		void Add( MountContext mountContext, ResourceType type, string path, ResourceLoader loader )
 		{
 			if ( !FileSystem.FileExists( path ) )
 			{
-				context.AddError( $"shploingus-refused [missing-resource] {path}: the configured folder does not carry this file; nothing is registered for it" );
+				mountContext.AddError( $"shploingus-refused [missing-resource] {path}: the configured folder does not carry this file; nothing is registered for it" );
 				return;
 			}
 
-			context.Add( type, path, loader );
+			mountContext.Add( type, path, loader );
 			registered++;
 		}
 
 		// shploingus.recipe/3 sources (Read in crates/voxel-package/src/recipe.rs).
-		Add( ResourceType.Text, $"{DisplayPackages}/alpha-shell/package.shspec", new ShSpecLoader() );
-		Add( ResourceType.Text, $"{DisplayPackages}/biomes/package.shspec", new ShSpecLoader() );
-		Add( ResourceType.Text, $"{DisplayPackages}/horizon-lod/package.shspec", new ShSpecLoader() );
-		Add( ResourceType.Text, $"{DisplayPackages}/worldgen/package.shspec", new ShSpecLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/alpha-shell/package.shspec", new ShSpecLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/biomes/package.shspec", new ShSpecLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/horizon-lod/package.shspec", new ShSpecLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/worldgen/package.shspec", new ShSpecLoader() );
 
 		// shploingus.cells/1 declarations (crates/voxel-package/src/cells.rs).
-		Add( ResourceType.Text, $"{DisplayPackages}/alpha-shell/package.cells", new CellsLoader() );
-		Add( ResourceType.Text, $"{DisplayPackages}/biomes/package.cells", new CellsLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/alpha-shell/package.cells", new CellsLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/biomes/package.cells", new CellsLoader() );
 
 		// shploingus.layer/1 and its own WGSL shader (crates/voxel-package/src/layer.rs).
-		Add( ResourceType.Text, $"{DisplayPackages}/horizon-lod/layers/LOD-0001.layer", new LayerLoader() );
-		Add( ResourceType.Text, $"{DisplayPackages}/horizon-lod/src/LOD-0001.wgsl", new WgslLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/horizon-lod/layers/LOD-0001.layer", new LayerLoader() );
+		Add( context, ResourceType.Text, $"{DisplayPackages}/horizon-lod/src/LOD-0001.wgsl", new WgslLoader() );
 
 		// shploingus.cellframe/1 frames (crates/voxel-package/src/cellframe.rs). Enumerated so a
 		// frame added to the folder is registered without editing this list; ordinal sort keeps
@@ -50,7 +50,7 @@ public sealed partial class ShploingusMount
 			.ToArray();
 		foreach ( var frameName in frameNames )
 		{
-			Add( ResourceType.Text, $"{DisplayPackages}/alpha-shell/frames/{frameName}", new CellFrameLoader() );
+			Add( context, ResourceType.Text, $"{DisplayPackages}/alpha-shell/frames/{frameName}", new CellFrameLoader() );
 		}
 
 		if ( frameNames.Length == 0 )
