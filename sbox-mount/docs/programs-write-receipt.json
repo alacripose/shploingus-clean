@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "digest": "blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 3726,
+  "digest": "blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\scope\\programs.json",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\scope\\programs.json|blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645|T-MAREN-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\orchestration-devkit\\\\scope\\\\programs.json|blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645|T-MAREN-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager\",\"digest\":\"a1c2d02738a972888e6a9f58c6babaf4a9160cffd409f7275465abefd75003c6\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"c7db59c84645e468b1743cc7e4c1db064756fa52204a3fa8cbe8ce64092ce1f18523f165ec167657435282f8ca8ace82d57d3bdb5b9da663a0e3c6f78ee5b20b\",\"a9e1f5d78022895f01c54416a9f3a76ce47cee5eaf9f8375e61f5985f320167ba2b9e015a2b47a920c0ae5be6b7d72e4c80a3596f235d731ab0e807c310a140f\"]}",
+    "signers": 2,
+    "verified": "a1c2d02738a972888e6a9f58c6babaf4a9160cffd409f7275465abefd75003c6 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-MAREN-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\scope\\programs.json|blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645|T-MAREN-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "digest": "a1c2d02738a972888e6a9f58c6babaf4a9160cffd409f7275465abefd75003c6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c7db59c84645e468b1743cc7e4c1db064756fa52204a3fa8cbe8ce64092ce1f18523f165ec167657435282f8ca8ace82d57d3bdb5b9da663a0e3c6f78ee5b20b",
+    "a9e1f5d78022895f01c54416a9f3a76ce47cee5eaf9f8375e61f5985f320167ba2b9e015a2b47a920c0ae5be6b7d72e4c80a3596f235d731ab0e807c310a140f"
+  ]
+}

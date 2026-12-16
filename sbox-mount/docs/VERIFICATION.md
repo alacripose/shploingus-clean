@@ -74,3 +74,27 @@ resolves resources or what runtime object types it expects from Text/Binary load
 4. **Dedicated server Config.Path and ident keying** — verify the dedicated host reads
    `"shploingus": { "Enabled": true, "Path": ... }` into `mount.Config.Path` (MountHost.cs:93 and
    InitializeContext.cs:30) and that no Steam app id is required on that route. Not run.
+
+## Door run-route attempt, 2026-12-16 (ticket T-MAREN-0001)
+
+The two rows for `sbox-dev.exe` and `sbox-server.exe` were written through the door into
+`F:/Documents/systems_orchestration_manager/orchestration-devkit/scope/programs.json`
+(`blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645`, 3726 bytes).
+The active door binary (`blake3:86423ac68b93e0cea2ceabda1b153198ea8a577f7298b2b8e55010b66e5210a1`)
+was built from `lives/tamsin/door-routes-tree/orchestration-devkit`; its `program_row_file()`
+uses compile-time `env!("CARGO_MANIFEST_DIR")` and therefore reads that worktree's
+`scope/programs.json` (which has no sbox rows), not the office file named by the ticket.
+
+* Owed check 1 (editor compile and mount registration): **not run**; door `run` of
+  `sbox-dev.exe` refused `run-script-program-refused`; `program-refresh` refused
+  `program-row-absent`. Receipts: `run-route-editor.json`, `program-refresh-editor.json`.
+* Owed check 2 (dedicated-server live load and runtime `ResourceType.Text`/`Binary` types):
+  **not run**; door `run` of `sbox-server.exe` refused `run-script-program-refused`;
+  `program-refresh` refused `program-row-absent`. Receipts: `run-route-server.json`,
+  `program-refresh-server.json`.
+* Owed check 3 (client route before/after engine change): **not run**; same editor/server
+  launch block, refusal `run-script-program-refused`.
+* Owed check 4 (dedicated server `Config.Path` and ident keying live): **not run**; same
+  server launch block, refusal `run-script-program-refused`.
+
+See `door-2026-12-16.md` and `door-program-table-diagnosis.txt` for the measured evidence.
