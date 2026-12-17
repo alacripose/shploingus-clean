@@ -1,0 +1,19 @@
+{
+  "Title": "shploingus-clean",
+  "Type": "mount",
+  "Org": "local",
+  "OrgTitle": null,
+  "Ident": "shploingus",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PublishUsedAssetsOnly": false,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": [],
+  "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
+  "Metadata": {}
+}

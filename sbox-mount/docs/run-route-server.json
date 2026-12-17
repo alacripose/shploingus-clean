@@ -1,0 +1,5 @@
+{
+  "detail": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-server.exe is none of: an inspector ([\"git\", \"git.exe\", \"sha256sum\", \"sha256sum.exe\", \"where\", \"where.exe\", \"cargo\", \"cargo.exe\"]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office",
+  "held": false,
+  "refusal": "run-script-program-refused"
+}

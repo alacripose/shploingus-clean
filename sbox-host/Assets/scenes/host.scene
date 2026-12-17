@@ -1,0 +1,28 @@
+{
+  "__guid": "896f6e2d-5765-4f64-b21f-51c1d4a5f001",
+  "GameObjects": [
+    {
+      "__guid": "896f6e2d-5765-4f64-b21f-51c1d4a5f002",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "shploingus host",
+      "Enabled": true,
+      "Components": [],
+      "Children": []
+    }
+  ],
+  "SceneProperties": {
+    "FixedUpdateFrequency": 50,
+    "MaxFixedUpdates": 5,
+    "NetworkFrequency": 60,
+    "NetworkInterpolation": true,
+    "ThreadedAnimation": true,
+    "TimeScale": 1,
+    "UseFixedUpdate": true
+  },
+  "Title": "host",
+  "Description": "",
+  "ResourceVersion": 1,
+  "__references": [],
+  "__version": 1
+}

@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|C:\\Users\\ala\\Documents\\shploingus-clean\\.scratch\\buffy-sbox-mount\\probes\\probe_env.py|blake3:aa4e3dfd8e50c5b4302fd40951eae669e50147ce1a731e5af60c6e3b8fffe55d|T-BUFFY-0010@shploingus-clean",
+    "proof": "{\n  \"claim\": \"script|C:\\\\Users\\\\ala\\\\Documents\\\\shploingus-clean\\\\.scratch\\\\buffy-sbox-mount\\\\probes\\\\probe_env.py|blake3:aa4e3dfd8e50c5b4302fd40951eae669e50147ce1a731e5af60c6e3b8fffe55d|T-BUFFY-0010@shploingus-clean\",\n  \"digest\": \"c5327a1e90b0fbd9f15875f4ca9c6b0d6870873d32c9c768dc30a5be1c2e9c65\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"c94f5f451392e3760761b303ec548da632fb60ac22e7d03f8a90df82b11e0957ac464f24ce68895fbf4196aac70fb1e81d67d24324e911a30fdd2022f3d6780f\",\n    \"4b3a92b4c4905435e3cd61a0e1e8392e0bcdd34a1a27e9da9ec0a5e8ebf245740e922d8cf2544f86f02735b2477c61c9fa25c2b12226a833a185eb08e60b3a04\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "c5327a1e90b0fbd9f15875f4ca9c6b0d6870873d32c9c768dc30a5be1c2e9c65 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "C:\\Users\\ala\\Documents\\shploingus-clean\\.scratch\\buffy-sbox-mount\\probes\\probe_env.py",
+  "script_digest": "blake3:aa4e3dfd8e50c5b4302fd40951eae669e50147ce1a731e5af60c6e3b8fffe55d",
+  "seconds": 0.357,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "python 3.13.5\ncwd /mnt/f/Documents/systems_orchestration_manager\nplatform Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41\nsbox_exists True\nsbox_entries\n  .source2 dir\n  .version 64\n  _redist dir\n  addons dir\n  benchmark.exe 156656\n  bin dir\n  config dir\n  core dir\n  data dir\n  download dir\n  editor dir\n  logs dir\n  mounts dir\n  samples dir\n  sbox-dev.exe 181744\n  sbox-launcher.exe 243192\n  sbox-server.exe 188400\n  sbox.exe 179792\n  templates dir\n  thirdpartylegalnotices dir\nversion_file\n26.12.15b\n49636345402\nbuild-pr\nhandsomematt\n15/12/2026 20:13:21\n\nconfig_entries ['convar', 'game', 'input', 'menu.json', 'mounts.json', 'users.json', 'video.json', 'vr_fidelity_levels.csv', 'workshop-addons.json']\nmounts_json {\n  \"deadlock\": {\n    \"Enabled\": true\n  }\n}\nmounts_entries ['.source-sha', 'Doom', 'GoldSrc', 'IdTech3', 'NaturalSelection2', 'Overgrowth', 'Quake', 'SeriousEngine3', 'SourceEngine', 'SourceEngine2', 'UnrealEngine2']\n",
+  "stdout_digest": "blake3:820e4f553bcdf324b09038c21a1f0750a17576ab253d28c6153f8087a634db4f",
+  "ticket": "T-BUFFY-0010@shploingus-clean"
+}

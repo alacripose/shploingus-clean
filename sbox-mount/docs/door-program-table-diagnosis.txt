@@ -1,0 +1,39 @@
+Door program-table diagnosis, 2026-12-16
+
+Active door binary:
+  F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe
+  blake3:86423ac68b93e0cea2ceabda1b153198ea8a577f7298b2b8e55010b66e5210a1
+Office marker F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json:
+  emitted_at 2026-12-16T10:09:51Z, parent_commit 5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a,
+  door_digest blake3:86423ac68b93e0cea2ceabda1b153198ea8a577f7298b2b8e55010b66e5210a1.
+
+Dependency file target/release/devkit-example.d names the compiled sources under:
+  F:\Documents\systems_orchestration_manager\lives\tamsin\door-routes-tree\orchestration-devkit\src\act.rs
+  (and the other src files in that worktree).
+
+Source in lives/tamsin/door-routes-tree/orchestration-devkit/src/act.rs, lines 2223-2225:
+  fn program_row_file() -> PathBuf {
+      PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json")
+  }
+
+Consequence: the active binary reads
+  F:/Documents/systems_orchestration_manager/lives/tamsin/door-routes-tree/orchestration-devkit/scope/programs.json
+  2723 bytes, blake3:a58346d7786112b63bc77ba76af358a263bd614c57dab6c78aae925c7aee039a
+  grep sbox: none
+
+The office file named by the ticket,
+  F:/Documents/systems_orchestration_manager/orchestration-devkit/scope/programs.json
+  3726 bytes, blake3:73ab724e7e80fbcc059c7377a4bb55c50af9875e218a8e3fa58dec7a4c84d645
+has the two sbox rows, but the active binary does not read it.
+
+Observed door answers with ticket T-MAREN-0001:
+  run --program C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-dev.exe
+    held:false refusal:run-script-program-refused
+  run --program C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-server.exe
+    held:false refusal:run-script-program-refused
+  program-refresh --program .../sbox-dev.exe
+    held:false refusal:program-row-absent
+  program-refresh --program .../sbox-server.exe
+    held:false refusal:program-row-absent
+
+No write to the Tamsin worktree was attempted; that path was not authorized.
