@@ -90,6 +90,17 @@ run 2's six cadences averaging **25.8 s** (first cadence of each run 39.5 s / 45
 fps, frame-summary mean 70–78 ms. **The pinned noon sky as of `60fd3b8a` is not playable in real
 time on the Debian box**; the number decides that, not the pin.
 
+**The eye pin is not held from frame 0.** `SHPLOINGUS_EYE` is applied inside the walk branch
+(`crates/shploingus/src/main.rs:3739-3760`), which arms only once the window around the boot eye
+is settled (605/605 chunks). In both Debian runs the first frames are at the spawn eye
+`0.5, 19.62, -95.5` (chunk `[0,0,-3]`, pitch -4.58°) and the pin `5000,900,-700,12` (chunk
+`[156,28,-22]`) lands in one frame: run 1 f-0233→f-0234 (tick 108444→108446, wall 31.81→31.98 s),
+run 2 f-0227→f-0228 (tick 108436→108438, wall 32.41→32.59 s). That 5.11 km jump recentres the
+streamer and evicts all 605 chunks (`evicted 605` in run1.out:2392, run2.out:2462; map samples
+`284 resident`→`0 resident` at t108434→t108440 in run2.out); the window refills to 605/605 by
+tick ~108570 (wall 39.55 s). The cloud onset at tick 108690 is measured after the pin, at the
+pinned eye. Detail: `logs/cloud-cadence-debian-play-run.txt`, second addendum.
+
 **Exact Debian command:**
 
 ```sh

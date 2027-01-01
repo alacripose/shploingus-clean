@@ -95,3 +95,40 @@ Frames are capture2/f-0001..f-1167.ppm, 1280x720, wall clock in capture2/frames.
   run: the sky is empty for the first 45.5 s because the first tree is still being derived, and
   the cloud is visible (left of frame at this eye) for the rest of the run. The 25.6 s/cadence
   verdict in the body above is unchanged.
+
+## Addendum 2027-01-01 — the eye pin is not held from frame 0: the first ~32 s are at the spawn eye
+
+The env line and the addendum above describe the run at the pinned eye `5000,900,-700,12`.
+Measured from each run's own frame trace (`frames.tsv`: frame, wall ms, x, y, z, yaw, pitch,
+tick) that is true only **after the window has settled**: `SHPLOINGUS_EYE` is applied inside the
+walk branch of `App` (crates/shploingus/src/main.rs:3739-3760), which arms only once
+`settled` — `streamer.len() + streamer.stale_len() == window().count()` — i.e. 605/605 chunks
+resident around the eye the game booted at.
+
+| run | frames at spawn eye | last spawn frame | first pinned frame | jump |
+|---|---|---|---|---|
+| capture (run 1) | f-0000..f-0233 | f-0233, tick 108444, wall 31.81 s | f-0234, tick 108446, wall 31.98 s | 5.11 km |
+| capture2 (run 2) | f-0000..f-0227 | f-0227, tick 108436, wall 32.41 s | f-0228, tick 108438, wall 32.59 s | 5.11 km |
+
+* **Spawn eye** `0.50000, 19.62000, -95.50000` (chunk `[0, 0, -3]`, yaw 0, pitch -4.58°);
+  **pinned eye** `5000, 900, -700`, pitch 12° (chunk `[156, 28, -22]`). The trace columns switch
+  in one frame with no interpolation: the jump is 5 112.3 m.
+* **The jump evicts the whole window.** On the first pump after the centre moves, every chunk
+  outside the new window is released (`crates/voxel-work/src/stream.rs:860-905`, `evicted += 1`
+  per mesh outside `window.contains(centre, p)`), and the status line reports `evicted 605` at
+  `38.6 MB` scratch: run1.out:2392 (after the seam), run2.out:2462 (same). Coincident log lines:
+  run 2 map `284 resident` at t108434 → `0 resident` at t108440 (run2.out:2444→2450); the eye in
+  the status line was already walking to `x=5000 z=-700` (run2.out:2459).
+* **The window refills from zero and is full again within ~7 s**: run 2 reaches `605/605 chunks`
+  at run2.out:2669, tick ~108570, wall 39.55 s — 6.96 s after the jump. Between f-0228 and
+  f-0321 the world drawn is the new place refilling; `evicted 605` is the reading of that, not a
+  streaming defect.
+* **What this does not change.** The cloud onset (f-0464, tick 108690, wall 45.57 s) and the
+  luminance ramp (std 13.5 → 22.7 over f-0455..f-0476) were all measured at the pinned eye:
+  f-0228 onward. The std baseline 13.5 is the pinned-eye empty sky at f-0230/f-0455; the
+  spawn-eye frames f-0000..f-0227 have a different, terrain-filled sky (left-sky std 40.2 at
+  f-0227) and are not comparable with them. The 25.6 s/cadence verdict and the "not drawn until
+  45.5 s" finding are unchanged.
+* Also corrected: the frame traces start at tick 108000 (f-0000), not 108002; capture has 572
+  rows f-0000..f-0571 (ticks 108000..108919, 57.8 s) and capture2 has 1169 rows
+  f-0000..f-1168 (ticks 108000..109570, 103.4 s).
