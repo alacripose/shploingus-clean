@@ -6356,111 +6356,111 @@ warning: missing documentation for a variant
    |     ^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:458:5
+   --> crates\voxel-shapers\src\clouds.rs:469:5
     |
-458 |     pub const fn name(self) -> &'static str {
+469 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:710:5
+   --> crates\voxel-shapers\src\clouds.rs:721:5
     |
-710 |     Cirrus,
+721 |     Cirrus,
     |     ^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:711:5
+   --> crates\voxel-shapers\src\clouds.rs:722:5
     |
-711 |     Cirrostratus,
+722 |     Cirrostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:712:5
+   --> crates\voxel-shapers\src\clouds.rs:723:5
     |
-712 |     Cirrocumulus,
+723 |     Cirrocumulus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:713:5
+   --> crates\voxel-shapers\src\clouds.rs:724:5
     |
-713 |     Altocumulus,
+724 |     Altocumulus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:714:5
+   --> crates\voxel-shapers\src\clouds.rs:725:5
     |
-714 |     Altostratus,
+725 |     Altostratus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:715:5
+   --> crates\voxel-shapers\src\clouds.rs:726:5
     |
-715 |     Nimbostratus,
+726 |     Nimbostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:716:5
+   --> crates\voxel-shapers\src\clouds.rs:727:5
     |
-716 |     Stratus,
+727 |     Stratus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:717:5
+   --> crates\voxel-shapers\src\clouds.rs:728:5
     |
-717 |     Stratocumulus,
+728 |     Stratocumulus,
     |     ^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:718:5
+   --> crates\voxel-shapers\src\clouds.rs:729:5
     |
-718 |     Cumulus,
+729 |     Cumulus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:719:5
+   --> crates\voxel-shapers\src\clouds.rs:730:5
     |
-719 |     Cumulonimbus,
+730 |     Cumulonimbus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:905:5
+   --> crates\voxel-shapers\src\clouds.rs:916:5
     |
-905 |     pub const fn name(self) -> &'static str {
+916 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:934:5
+   --> crates\voxel-shapers\src\clouds.rs:945:5
     |
-934 |     pub kind: FrontKind,
+945 |     pub kind: FrontKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:967:5
+   --> crates\voxel-shapers\src\clouds.rs:978:5
     |
-967 |     pub kind: CloudKind,
+978 |     pub kind: CloudKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1126:1
+    --> crates\voxel-shapers\src\clouds.rs:1189:1
      |
-1126 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1189 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1171:5
+    --> crates\voxel-shapers\src\clouds.rs:1234:5
      |
-1171 |     pub kind: CloudKind,
+1234 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1174:5
+    --> crates\voxel-shapers\src\clouds.rs:1237:5
      |
-1174 |     pub base_m: f64,
+1237 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1175:5
+    --> crates\voxel-shapers\src\clouds.rs:1238:5
      |
-1175 |     pub top_m: f64,
+1238 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -11324,7 +11324,7 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-package` (lib test) generated 340 warnings
-    Finished `test` profile [optimized] target(s) in 16.93s
+    Finished `test` profile [optimized] target(s) in 17.25s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-package/534b3ad2325d5228\out\voxel_package-534b3ad2325d5228.exe)
 
 running 1 test
@@ -11360,5 +11360,5 @@ voxel-mcp	7	17	24
 shploingus	28	24	52
 test census::tests::the_prose_frame_prints_every_crates_share_so_the_numbers_are_a_reading ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 393 filtered out; finished in 2.20s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 393 filtered out; finished in 0.55s
 

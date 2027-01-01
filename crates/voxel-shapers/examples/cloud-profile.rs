@@ -99,6 +99,7 @@ fn main() {
         let mut top_sum = 0.0;
         let mut depth_max = f64::NEG_INFINITY;
         let mut cb_tower = 0usize;
+        let mut cb_deep = 0usize;
         let mut cb_anvil = 0usize;
         let mut tower_pts: Vec<(f64, f64)> = Vec::new();
         let mut anvil_pts: Vec<(f64, f64)> = Vec::new();
@@ -154,9 +155,11 @@ fn main() {
                             anvil_zmax = anvil_zmax.max(z);
                             anvil_top_max = anvil_top_max.max(column.top_m);
                             anvil_pts.push((x, z));
-                        } else {
+                        } else if clouds::is_storm_core(&spec, x, z, tick) {
                             cb_tower += 1;
                             tower_pts.push((x, z));
+                        } else {
+                            cb_deep += 1;
                         }
                     }
                     water_sum += column.water;
@@ -183,7 +186,7 @@ fn main() {
                 top_max * 8.0 / 1000.0
             );
             println!(
-                "  cumulonimbus: {cb_tower} tower column(s), {cb_anvil} anvil column(s) (base above {} m AGL above datum)",
+                "  cumulonimbus: {cb_tower} tower core(s), {cb_deep} deep column(s) without anvil, {cb_anvil} anvil column(s) (base above {} m AGL above datum)",
                 HIGH_BASE_AGL_M
             );
             if cb_tower > 0 && cb_anvil > 0 {
@@ -199,7 +202,7 @@ fn main() {
                     })
                     .fold(0.0f64, f64::max);
                 println!(
-                    "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower column(s) ({:.1}× the core), reaching {:.0} m ({:.1} km real) from the nearest tower",
+                    "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower core(s) ({:.1}× the core), reaching {:.0} m ({:.1} km real) from the nearest tower core on this grid",
                     cb_anvil as f64 / cb_tower as f64,
                     farthest,
                     farthest * 8.0 / 1000.0
@@ -217,8 +220,13 @@ fn main() {
             println!("  max onset over the square at {label}: {max_onset:.3}");
             println!("  genera: {genera:?}");
             println!("  fronts: {fronts:?}");
+            let anvil_note = if cb_anvil > 0 {
+                " — anvil columns sit outside the low cumulonimbus base band"
+            } else {
+                ""
+            };
             println!(
-                "  inside their genus's envelope: {inside} of {columns} ({} %)",
+                "  inside their genus's envelope: {inside} of {columns} ({} %){anvil_note}",
                 inside * 100 / columns
             );
         } else {

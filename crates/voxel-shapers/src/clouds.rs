@@ -238,6 +238,17 @@ const ANVIL_STORM_MIN: f64 = 0.25;
 /// The anvil layer's water relative to a surface-rooted convective column of the same
 /// humidity: a glaciated veil is thinner than a warm tower. Declared.
 const ANVIL_WATER_FRACTION: f64 = 0.6;
+
+/// **The anvil footprint's radius around a storm's tower core**, metres real: 30 km.
+/// Declared by the owner on 2027-01-01 when the measured anvil reached 82.5 km real from
+/// the nearest tower; an anvil column exists only when a tower core lies inside this
+/// radius, and a column with no core within it keeps its own shallower cloud instead.
+const ANVIL_RADIUS_M: f64 = scale::voxels(30_000.0);
+
+/// The lattice step of the search for a tower core within [`ANVIL_RADIUS_M`], metres real:
+/// 6 km. Declared so the search is a fixed finite set of samples and deterministic; a core
+/// between two samples is at most half a step from one.
+const ANVIL_SEARCH_STEP_M: f64 = scale::voxels(6_000.0);
 /// Stratus depth at full moisture, metres. Declared; layers are shallow.
 const STRATUS_DEPTH_M: f64 = scale::voxels(500.0);
 /// Fog depth at full moisture, metres. Declared.
@@ -1011,9 +1022,21 @@ struct ColumnState {
     floor_met: bool,
     /// Whether the parcel's lift reaches its own LCL.
     lifted: bool,
+    /// Whether this column's own updraft reaches the storm's anvil level — a tower core.
+    tower: bool,
 }
 
 fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
+    column_state_with(spec, x, z, tick, true)
+}
+
+fn column_state_with(
+    spec: &WorldSpec,
+    x: f64,
+    z: f64,
+    tick: u64,
+    allow_anvil: bool,
+) -> ColumnState {
     let air = surface_air(spec, x, z, tick);
     let heating = heating(spec, tick);
     let sample = weather::sample(spec, x, z, tick);
@@ -1077,9 +1100,12 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
     let ceiling = tropopause + STORM_OVERSHOOT_M * storm;
     let mut top_m = (base_m + depth_m).min(ceiling);
     let mut anvil = false;
+    let mut tower = false;
     if kind == CloudKind::Cumulus && storm >= ANVIL_STORM_MIN {
         let anvil_base_m = ceiling - ANVIL_DEPTH_M * (0.5 + 0.5 * storm);
-        if top_m < anvil_base_m {
+        if top_m >= anvil_base_m {
+            tower = true;
+        } else if !allow_anvil || near_storm_core(spec, x, z, tick) {
             base_m = anvil_base_m;
             top_m = ceiling;
             anvil = true;
@@ -1120,7 +1146,44 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
         witnessed: now.is_raining,
         floor_met: air.relative_humidity >= CLOUD_FLOOR_RH,
         lifted: air.lcl_m <= lift_m,
+        tower,
     }
+}
+
+/// **Whether a storm's tower core lies within [`ANVIL_RADIUS_M`] of this column.**
+///
+/// The anvil is tied to a tower, not to the onset field alone: a fixed lattice of samples
+/// at [`ANVIL_SEARCH_STEP_M`] inside the radius is asked whether that column is a tower
+/// core (`allow_anvil = false` gives its own pre-anvil state, so this cannot recurse).
+/// The loop returns at the first core it finds, so an anvil column within reach of several
+/// towers costs only the distance to the nearest sampled one.
+fn near_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
+    let steps = (ANVIL_RADIUS_M / ANVIL_SEARCH_STEP_M).floor() as i32;
+    let radius2 = ANVIL_RADIUS_M * ANVIL_RADIUS_M;
+    for iz in -steps..=steps {
+        for ix in -steps..=steps {
+            if ix == 0 && iz == 0 {
+                continue;
+            }
+            let dx = ix as f64 * ANVIL_SEARCH_STEP_M;
+            let dz = iz as f64 * ANVIL_SEARCH_STEP_M;
+            if dx * dx + dz * dz > radius2 {
+                continue;
+            }
+            if column_state_with(spec, x + dx, z + dz, tick, false).tower {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Whether this column's own updraft reaches its storm's anvil level — a tower core.
+///
+/// The anvil exists only within [`ANVIL_RADIUS_M`] of one of these, so a caller measuring
+/// the anvil's spread reads the core from here instead of guessing it from alt genus.
+pub fn is_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
+    column_state(spec, x, z, tick).tower
 }
 
 pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
@@ -1611,6 +1674,8 @@ mod tests {
         let mut anvils = 0usize;
         let mut highest = 0.0f64;
         let mut deepest = 0.0f64;
+        let mut tower_pts: Vec<(f64, f64)> = Vec::new();
+        let mut anvil_pts: Vec<(f64, f64)> = Vec::new();
         for i in 0..81 {
             for j in 0..81 {
                 let x = i as f64 * 250.0 - 10_000.0;
@@ -1625,22 +1690,36 @@ mod tests {
                 let base_agl = column.base_m - ground;
                 if base_agl >= HIGH_CLOUD_BASE_M {
                     anvils += 1;
+                    anvil_pts.push((x, z));
                     assert!(column.top_m > column.base_m);
                 } else {
-                    towers += 1;
-                    deepest = deepest.max(column.top_m - column.base_m);
-                    highest = highest.max(column.top_m);
                     let air = surface_air(&spec, x, z, noon());
                     assert!(
                         (base_agl - air.lcl_m).abs() < 1e-6,
                         "the storm moved the base: {base_agl} m against the LCL {} m",
                         air.lcl_m
                     );
+                    if column_state(&spec, x, z, noon()).tower {
+                        towers += 1;
+                        tower_pts.push((x, z));
+                        deepest = deepest.max(column.top_m - column.base_m);
+                        highest = highest.max(column.top_m);
+                    }
                 }
             }
         }
         assert!(towers > 0, "the world's biggest storm made no cumulonimbus tower");
         assert!(anvils > 0, "the storm made no anvil layer aloft");
+        for &(ax, az) in &anvil_pts {
+            let nearest = tower_pts
+                .iter()
+                .map(|&(tx, tz)| ((ax - tx).powi(2) + (az - tz).powi(2)).sqrt())
+                .fold(f64::INFINITY, f64::min);
+            assert!(
+                nearest <= ANVIL_RADIUS_M + 300.0,
+                "an anvil column at ({ax}, {az}) is {nearest} m from the nearest tower, outside the 30 km real radius"
+            );
+        }
         assert!(
             deepest > CUMULONIMBUS_TOP_M,
             "the deepest tower is {deepest} m, below the guide's 8 km band"

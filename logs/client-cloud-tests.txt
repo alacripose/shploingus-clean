@@ -6013,1277 +6013,6 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-model` (lib) generated 960 warnings (run `cargo fix --lib -p voxel-model` to apply 5 suggestions)
-   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-shapers)
-warning: unnecessary parentheses around function argument
-   --> crates\voxel-mesh\src\mesh.rs:453:60
-    |
-453 |         t.extend_from_slice(&voxel_model::endian::le_bytes((self.quads.len() as u64)));
-    |                                                            ^                       ^
-    |
-    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
-help: remove these parentheses
-    |
-453 -         t.extend_from_slice(&voxel_model::endian::le_bytes((self.quads.len() as u64)));
-453 +         t.extend_from_slice(&voxel_model::endian::le_bytes(self.quads.len() as u64));
-    |
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\chunk.rs:45:5
-   |
-45 |     pub fn tree(&self) -> &SparseVoxelOctree {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-note: the lint level is defined here
-  --> crates\voxel-mesh\src\lib.rs:52:9
-   |
-52 | #![warn(missing_docs)]
-   |         ^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\chunk.rs:69:5
-   |
-69 |     pub fn voxel(&self, local: LocalPos) -> VoxelShape {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\chunk.rs:73:5
-   |
-73 |     pub fn material_at(&self, local: LocalPos, at: SubvoxelIndex) -> MaterialId {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\chunk.rs:77:5
-   |
-77 |     pub fn solid_count(&self) -> u64 {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\chunk.rs:81:5
-   |
-81 |     pub fn leaf_count(&self) -> u64 {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\chunk.rs:101:5
-    |
-101 |     pub fn is_sparse(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\chunk.rs:105:5
-    |
-105 |     pub fn is_uniform(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\mesh.rs:172:5
-    |
-172 |     pub fn is_transparent(&self, material: MaterialId) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\mesh.rs:176:5
-    |
-176 |     pub fn is_opaque(&self, material: MaterialId) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:208:5
-    |
-208 |     pub face: Face,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:209:5
-    |
-209 |     pub slice: u16,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:214:5
-    |
-214 |     pub material: MaterialId,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:225:5
-    |
-225 |     pub cell: [i32; 3],
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:226:5
-    |
-226 |     pub face: Face,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:227:5
-    |
-227 |     pub plane: u16,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:228:5
-    |
-228 |     pub material: MaterialId,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:388:5
-    |
-388 |     pub chunk: ChunkPos,
-    |     ^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:396:5
-    |
-396 |     pub quads: Vec<Quad>,
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\mesh.rs:399:5
-    |
-399 |     pub stats: MeshStats,
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-mesh\src\mesh.rs:497:5
-    |
-497 |     pub fn new() -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-  --> crates\voxel-mesh\src\refine.rs:76:5
-   |
-76 |     pub fn new(samples_per_block: u16, max_triangles_per_quad: u32) -> Refused<Self> {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:108:5
-    |
-108 |     pub position: [f32; 3],
-    |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:109:5
-    |
-109 |     pub normal: [f32; 3],
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct
-   --> crates\voxel-mesh\src\refine.rs:113:1
-    |
-113 | pub struct Triangle {
-    | ^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:114:5
-    |
-114 |     pub material: MaterialId,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:115:5
-    |
-115 |     pub vertices: [Vertex; 3],
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:123:5
-    |
-123 |     pub triangles: u64,
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\refine.rs:143:5
-    |
-143 |     pub fn is_subdivided(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:151:5
-    |
-151 |     pub triangles: Vec<Triangle>,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-mesh\src\refine.rs:152:5
-    |
-152 |     pub stats: RefineStats,
-    |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-mesh\src\raycast.rs:40:5
-   |
-40 |     pub origin: [f64; 3],
-   |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-mesh\src\raycast.rs:41:5
-   |
-41 |     pub dir: [f64; 3],
-   |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-  --> crates\voxel-mesh\src\raycast.rs:45:5
-   |
-45 |     pub const fn new(origin: [f64; 3], dir: [f64; 3]) -> Self {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-mesh\src\raycast.rs:53:5
-   |
-53 |     pub local: LocalPos,
-   |     ^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-mesh\src\raycast.rs:91:5
-   |
-91 |     pub voxel: [i32; 3],
-   |     ^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-mesh\src\source.rs:61:5
-   |
-61 |     fn shape(&self, local: [i32; 3]) -> Refused<VoxelShape>;
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-mesh\src\source.rs:100:5
-    |
-100 |     pub fn new(chunk: ChunkPos) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\source.rs:123:5
-    |
-123 |     pub fn get(&self, local: [i32; 3]) -> VoxelShape {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\source.rs:127:5
-    |
-127 |     pub fn len(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-mesh\src\source.rs:131:5
-    |
-131 |     pub fn is_empty(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: `voxel-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p voxel-mesh` to apply 1 suggestion)
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:113:17
-    |
-113 |     NonFinite { what: &'static str, value: f64 },
-    |                 ^^^^^^^^^^^^^^^^^^
-    |
-note: the lint level is defined here
-   --> crates\voxel-light\src\lib.rs:2:9
-    |
-  2 | #![warn(missing_docs)]
-    |         ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:113:37
-    |
-113 |     NonFinite { what: &'static str, value: f64 },
-    |                                     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:115:16
-    |
-115 |     Negative { what: &'static str, value: f64 },
-    |                ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:115:36
-    |
-115 |     Negative { what: &'static str, value: f64 },
-    |                                    ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:81:18
-   |
-81 |     BadVersion { found: u16, expected: u16 },
-   |                  ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:81:30
-   |
-81 |     BadVersion { found: u16, expected: u16 },
-   |                              ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:83:16
-   |
-83 |     BadCount { found: u16, expected: u16 },
-   |                ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:83:28
-   |
-83 |     BadCount { found: u16, expected: u16 },
-   |                            ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:87:24
-   |
-87 |     UnknownTransport { index: usize, class: u8 },
-   |                        ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:87:38
-   |
-87 |     UnknownTransport { index: usize, class: u8 },
-   |                                      ^^^^^^^^^
-
-warning: missing documentation for an associated constant
-  --> crates\voxel-ui\src\lib.rs:68:5
-   |
-68 |     pub const ALL: [Bucket; 4] =
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-note: the lint level is defined here
-  --> crates\voxel-ui\src\lib.rs:2:9
-   |
- 2 | #![warn(missing_docs)]
-   |         ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-ui\src\lib.rs:76:5
-   |
-76 |     pub name: &'static str,
-   |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-ui\src\lib.rs:77:5
-   |
-77 |     pub value: f64,
-   |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-ui\src\lib.rs:78:5
-   |
-78 |     pub bucket: Bucket,
-   |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-ui\src\lib.rs:79:5
-   |
-79 |     pub source: &'static str,
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:310:5
-    |
-310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:310:26
-    |
-310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
-    |                          ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:310:46
-    |
-310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
-    |                                              ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:310:58
-    |
-310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
-    |                                                          ^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:311:5
-    |
-311 |     BelowMinimumGap { given: u32, minimum: u32 },
-    |     ^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:311:23
-    |
-311 |     BelowMinimumGap { given: u32, minimum: u32 },
-    |                       ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:311:35
-    |
-311 |     BelowMinimumGap { given: u32, minimum: u32 },
-    |                                   ^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:312:5
-    |
-312 |     EmptyViewWithoutNote { what: &'static str },
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:312:28
-    |
-312 |     EmptyViewWithoutNote { what: &'static str },
-    |                            ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:313:5
-    |
-313 |     TokenUnadmitted { role: Role },
-    |     ^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:313:23
-    |
-313 |     TokenUnadmitted { role: Role },
-    |                       ^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:314:5
-    |
-314 |     ContrastBelowFloor { measured: f64, floor: f64 },
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:314:26
-    |
-314 |     ContrastBelowFloor { measured: f64, floor: f64 },
-    |                          ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:314:41
-    |
-314 |     ContrastBelowFloor { measured: f64, floor: f64 },
-    |                                         ^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:315:5
-    |
-315 |     UnknownElevation { level: u8, maximum: u8 },
-    |     ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:315:24
-    |
-315 |     UnknownElevation { level: u8, maximum: u8 },
-    |                        ^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:315:35
-    |
-315 |     UnknownElevation { level: u8, maximum: u8 },
-    |                                   ^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:316:5
-    |
-316 |     MeaningfulMotionWithoutReducedAlternative { duration_ms: u32 },
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:316:49
-    |
-316 |     MeaningfulMotionWithoutReducedAlternative { duration_ms: u32 },
-    |                                                 ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:317:5
-    |
-317 |     NonFiniteValue { what: &'static str, value: f64 },
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:317:22
-    |
-317 |     NonFiniteValue { what: &'static str, value: f64 },
-    |                      ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:317:42
-    |
-317 |     NonFiniteValue { what: &'static str, value: f64 },
-    |                                          ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:334:23
-    |
-334 |     DuplicateWindow { window: String },
-    |                       ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:344:21
-    |
-344 |     UnknownWindow { window: String },
-    |                     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:353:22
-    |
-353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
-    |                      ^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:353:33
-    |
-353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
-    |                                 ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:353:45
-    |
-353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
-    |                                             ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:353:57
-    |
-353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
-    |                                                         ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:362:19
-    |
-362 |     UnknownSeam { seam: usize, seams: usize },
-    |                   ^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:362:32
-    |
-362 |     UnknownSeam { seam: usize, seams: usize },
-    |                                ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:371:19
-    |
-371 |     UnknownSlot { slot: Vec<usize> },
-    |                   ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:380:24
-    |
-380 |     UnknownThemeRole { theme_role: String },
-    |                        ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:388:23
-    |
-388 |     UnknownDropZone { zone: String },
-    |                       ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:397:26
-    |
-397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
-    |                          ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:397:42
-    |
-397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
-    |                                          ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:397:57
-    |
-397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
-    |                                                         ^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:419:5
-    |
-419 |     Width,
-    |     ^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:420:5
-    |
-420 |     Height,
-    |     ^^^^^^
-
-warning: missing documentation for an associated constant
-   --> crates\voxel-ui\src\lib.rs:424:5
-    |
-424 |     pub const ALL: [Axis; 2] = [Axis::Width, Axis::Height];
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-ui\src\lib.rs:426:5
-    |
-426 |     pub const fn name(self) -> &'static str {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a type alias
-   --> crates\voxel-ui\src\lib.rs:434:1
-    |
-434 | pub type UiResult<T> = Result<T, UiRefusal>;
-    | ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:542:5
-    |
-542 |     pub r: u8,
-    |     ^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:543:5
-    |
-543 |     pub g: u8,
-    |     ^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:544:5
-    |
-544 |     pub b: u8,
-    |     ^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-ui\src\lib.rs:548:5
-    |
-548 |     pub const fn new(r: u8, g: u8, b: u8) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-ui\src\lib.rs:581:5
-    |
-581 |     pub fn from_linear(linear: [f64; 3]) -> Rgb {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a function
-   --> crates\voxel-ui\src\lib.rs:689:1
-    |
-689 | pub fn max_elevation() -> u8 {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated constant
-   --> crates\voxel-ui\src\lib.rs:708:5
-    |
-708 |     pub const ALL: [Ink; 4] = [Ink::Full, Ink::Secondary, Ink::Tertiary, Ink::Divider];
-    |     ^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-ui\src\lib.rs:710:5
-    |
-710 |     pub fn opacity(self) -> f64 {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:770:5
-    |
-770 |     pub rgb: Rgb,
-    |     ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:771:5
-    |
-771 |     pub alpha: f64,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-ui\src\lib.rs:775:5
-    |
-775 |     pub fn opaque(rgb: Rgb) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:796:5
-    |
-796 |     Canvas,
-    |     ^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:797:5
-    |
-797 |     Surface,
-    |     ^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:798:5
-    |
-798 |     SurfaceAlt,
-    |     ^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:799:5
-    |
-799 |     Chrome,
-    |     ^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:800:5
-    |
-800 |     Primary,
-    |     ^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:801:5
-    |
-801 |     Secondary,
-    |     ^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:802:5
-    |
-802 |     Accent,
-    |     ^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:803:5
-    |
-803 |     Divider,
-    |     ^^^^^^^
-
-warning: missing documentation for an associated constant
-   --> crates\voxel-ui\src\lib.rs:807:5
-    |
-807 |     pub const ALL: [Role; 8] = [
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:854:5
-    |
-854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
-    |     ^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:854:16
-    |
-854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
-    |                ^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:854:26
-    |
-854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
-    |                          ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:854:42
-    |
-854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
-    |                                          ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:855:5
-    |
-855 |     Unadmitted { why: &'static str },
-    |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-ui\src\lib.rs:855:18
-    |
-855 |     Unadmitted { why: &'static str },
-    |                  ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-ui\src\lib.rs:913:5
-    |
-913 |     pub fn slot(&self, role: Role) -> Slot {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:955:5
-    |
-955 |     Metal,
-    |     ^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:956:5
-    |
-956 |     Glass,
-    |     ^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:957:5
-    |
-957 |     Ceramic,
-    |     ^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:958:5
-    |
-958 |     Polymer,
-    |     ^^^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:959:5
-    |
-959 |     Paper,
-    |     ^^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:960:5
-    |
-960 |     Road,
-    |     ^^^^
-
-warning: missing documentation for a variant
-   --> crates\voxel-ui\src\lib.rs:961:5
-    |
-961 |     Enamel,
-    |     ^^^^^^
-
-warning: missing documentation for an associated constant
-   --> crates\voxel-ui\src\lib.rs:965:5
-    |
-965 |     pub const ALL: [Material; 7] = [
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-ui\src\lib.rs:975:5
-    |
-975 |     pub const fn name(self) -> &'static str {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1035:5
-     |
-1035 |     Dark,
-     |     ^^^^
-
-warning: missing documentation for an associated constant
-    --> crates\voxel-ui\src\lib.rs:1039:5
-     |
-1039 |     pub const ONLY: Theme = Theme::Dark;
-     |     ^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1051:5
-     |
-1051 |     pub x: f64,
-     |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1052:5
-     |
-1052 |     pub y: f64,
-     |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1053:5
-     |
-1053 |     pub width_dp: f64,
-     |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1054:5
-     |
-1054 |     pub height_dp: f64,
-     |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1058:5
-     |
-1058 |     pub fn new(x: f64, y: f64, width_dp: f64, height_dp: f64) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1081:5
-     |
-1081 |     pub fn right(&self) -> f64 {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1085:5
-     |
-1085 |     pub fn bottom(&self) -> f64 {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1236:5
-     |
-1236 |     Normal,
-     |     ^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1237:5
-     |
-1237 |     Hover,
-     |     ^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1238:5
-     |
-1238 |     Pressed,
-     |     ^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1239:5
-     |
-1239 |     Disabled,
-     |     ^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1240:5
-     |
-1240 |     Empty,
-     |     ^^^^^
-
-warning: missing documentation for an associated constant
-    --> crates\voxel-ui\src\lib.rs:1244:5
-     |
-1244 |     pub const ALL: [State; 5] =
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1268:5
-     |
-1268 |     pub what: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1269:5
-     |
-1269 |     pub role: Role,
-     |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1270:5
-     |
-1270 |     pub state: State,
-     |     ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1271:5
-     |
-1271 |     pub bounds: Rect,
-     |     ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1294:5
-     |
-1294 |     pub fn normal(what: &'static str, role: Role, bounds: Rect) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1331:5
-     |
-1331 |     pub fn surface_tint(&self) -> f64 {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct
-    --> crates\voxel-ui\src\lib.rs:1362:1
-     |
-1362 | pub struct Motion {
-     | ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1363:5
-     |
-1363 |     pub kind: MotionKind,
-     |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1364:5
-     |
-1364 |     pub duration_ms: u32,
-     |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1365:5
-     |
-1365 |     pub reduced: Option<Reduced>,
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1369:5
-     |
-1369 |     pub fn decorative(duration_ms: u32) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1373:5
-     |
-1373 |     pub fn meaningful(duration_ms: u32, reduced: Reduced) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1377:5
-     |
-1377 |     pub fn validate(&self) -> Vec<UiRefusal> {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1492:5
-     |
-1492 |     Pin,
-     |     ^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1493:5
-     |
-1493 |     Minimize,
-     |     ^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1494:5
-     |
-1494 |     Maximize,
-     |     ^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1495:5
-     |
-1495 |     Close,
-     |     ^^^^^
-
-warning: missing documentation for an associated constant
-    --> crates\voxel-ui\src\lib.rs:1499:5
-     |
-1499 |     pub const ALL: [GlyphAction; 4] = [
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1512:5
-     |
-1512 |     pub const fn name(self) -> &'static str {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1553:5
-     |
-1553 |     pub action: GlyphAction,
-     |     ^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1554:5
-     |
-1554 |     pub text: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1555:5
-     |
-1555 |     pub source: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated constant
-    --> crates\voxel-ui\src\lib.rs:1612:5
-     |
-1612 |     pub const ALL: [PaneMark; 4] = [
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1619:5
-     |
-1619 |     pub const fn name(self) -> &'static str {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1631:5
-     |
-1631 |     pub action: PaneMark,
-     |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1632:5
-     |
-1632 |     pub text: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1633:5
-     |
-1633 |     pub source: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1700:5
-     |
-1700 |     Start,
-     |     ^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1701:5
-     |
-1701 |     End,
-     |     ^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1714:5
-     |
-1714 |     Surface { rect: Rect, paint: Paint },
-     |     ^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1714:15
-     |
-1714 |     Surface { rect: Rect, paint: Paint },
-     |               ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1714:27
-     |
-1714 |     Surface { rect: Rect, paint: Paint },
-     |                           ^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1715:5
-     |
-1715 |     Rule { rect: Rect, paint: Paint },
-     |     ^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1715:12
-     |
-1715 |     Rule { rect: Rect, paint: Paint },
-     |            ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1715:24
-     |
-1715 |     Rule { rect: Rect, paint: Paint },
-     |                        ^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1716:5
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |     ^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1716:12
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |            ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1716:24
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |                        ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1716:38
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |                                      ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1716:52
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |                                                    ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1716:66
-     |
-1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
-     |                                                                  ^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1720:5
-     |
-1720 |     pub fn rect(&self) -> Rect {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1728:5
-     |
-1728 |     pub fn text(&self) -> Option<&str> {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1739:5
-     |
-1739 |     pub label: String,
-     |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1740:5
-     |
-1740 |     pub value: String,
-     |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1741:5
-     |
-1741 |     pub state: State,
-     |     ^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1761:5
-     |
-1761 |     pub fn disabled(label: &str, value: String) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1777:5
-     |
-1777 |     pub what: &'static str,
-     |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1781:5
-     |
-1781 |     pub title: String,
-     |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-    --> crates\voxel-ui\src\lib.rs:1782:5
-     |
-1782 |     pub rows: Vec<Readout>,
-     |     ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-    --> crates\voxel-ui\src\lib.rs:1796:5
-     |
-1796 |     pub fn new(what: &'static str, role: Role, title: &str, rows: Vec<Readout>) -> Self {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1810:5
-     |
-1810 |     pub fn is_empty(&self) -> bool {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1814:5
-     |
-1814 |     pub fn validate(&self) -> Vec<UiRefusal> {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-    --> crates\voxel-ui\src\lib.rs:1835:5
-     |
-1835 |     pub fn height_dp(&self) -> f64 {
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1979:5
-     |
-1979 |     TopStart,
-     |     ^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1980:5
-     |
-1980 |     TopEnd,
-     |     ^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1981:5
-     |
-1981 |     BottomStart,
-     |     ^^^^^^^^^^^
-
-warning: missing documentation for a variant
-    --> crates\voxel-ui\src\lib.rs:1982:5
-     |
-1982 |     BottomEnd,
-     |     ^^^^^^^^^
-
-warning: missing documentation for an associated constant
-    --> crates\voxel-ui\src\lib.rs:1986:5
-     |
-1986 |     pub const ALL: [Corner; 4] = [Corner::TopStart, Corner::TopEnd, Corner::BottomStart, Corner::BottomEnd];
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: `voxel-light` (lib) generated 10 warnings
-warning: `voxel-ui` (lib) generated 156 warnings
 warning: missing documentation for a struct field
   --> crates\voxel-shapers\src\atmosphere.rs:64:5
    |
@@ -7627,111 +6356,111 @@ warning: missing documentation for a variant
    |     ^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:458:5
+   --> crates\voxel-shapers\src\clouds.rs:469:5
     |
-458 |     pub const fn name(self) -> &'static str {
+469 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:710:5
+   --> crates\voxel-shapers\src\clouds.rs:721:5
     |
-710 |     Cirrus,
+721 |     Cirrus,
     |     ^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:711:5
+   --> crates\voxel-shapers\src\clouds.rs:722:5
     |
-711 |     Cirrostratus,
+722 |     Cirrostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:712:5
+   --> crates\voxel-shapers\src\clouds.rs:723:5
     |
-712 |     Cirrocumulus,
+723 |     Cirrocumulus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:713:5
+   --> crates\voxel-shapers\src\clouds.rs:724:5
     |
-713 |     Altocumulus,
+724 |     Altocumulus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:714:5
+   --> crates\voxel-shapers\src\clouds.rs:725:5
     |
-714 |     Altostratus,
+725 |     Altostratus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:715:5
+   --> crates\voxel-shapers\src\clouds.rs:726:5
     |
-715 |     Nimbostratus,
+726 |     Nimbostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:716:5
+   --> crates\voxel-shapers\src\clouds.rs:727:5
     |
-716 |     Stratus,
+727 |     Stratus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:717:5
+   --> crates\voxel-shapers\src\clouds.rs:728:5
     |
-717 |     Stratocumulus,
+728 |     Stratocumulus,
     |     ^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:718:5
+   --> crates\voxel-shapers\src\clouds.rs:729:5
     |
-718 |     Cumulus,
+729 |     Cumulus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:719:5
+   --> crates\voxel-shapers\src\clouds.rs:730:5
     |
-719 |     Cumulonimbus,
+730 |     Cumulonimbus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:905:5
+   --> crates\voxel-shapers\src\clouds.rs:916:5
     |
-905 |     pub const fn name(self) -> &'static str {
+916 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:934:5
+   --> crates\voxel-shapers\src\clouds.rs:945:5
     |
-934 |     pub kind: FrontKind,
+945 |     pub kind: FrontKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:967:5
+   --> crates\voxel-shapers\src\clouds.rs:978:5
     |
-967 |     pub kind: CloudKind,
+978 |     pub kind: CloudKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1126:1
+    --> crates\voxel-shapers\src\clouds.rs:1189:1
      |
-1126 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1189 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1171:5
+    --> crates\voxel-shapers\src\clouds.rs:1234:5
      |
-1171 |     pub kind: CloudKind,
+1234 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1174:5
+    --> crates\voxel-shapers\src\clouds.rs:1237:5
      |
-1174 |     pub base_m: f64,
+1237 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1175:5
+    --> crates\voxel-shapers\src\clouds.rs:1238:5
      |
-1175 |     pub top_m: f64,
+1238 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -10543,10 +9272,405 @@ warning: missing documentation for a function
 145 | pub fn sample(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> WeatherSample {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-package v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-package)
-   Compiling voxel-stream v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-stream)
-   Compiling voxel-appearance v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-appearance)
+warning: unnecessary parentheses around function argument
+   --> crates\voxel-mesh\src\mesh.rs:453:60
+    |
+453 |         t.extend_from_slice(&voxel_model::endian::le_bytes((self.quads.len() as u64)));
+    |                                                            ^                       ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+453 -         t.extend_from_slice(&voxel_model::endian::le_bytes((self.quads.len() as u64)));
+453 +         t.extend_from_slice(&voxel_model::endian::le_bytes(self.quads.len() as u64));
+    |
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\chunk.rs:45:5
+   |
+45 |     pub fn tree(&self) -> &SparseVoxelOctree {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> crates\voxel-mesh\src\lib.rs:52:9
+   |
+52 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\chunk.rs:69:5
+   |
+69 |     pub fn voxel(&self, local: LocalPos) -> VoxelShape {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\chunk.rs:73:5
+   |
+73 |     pub fn material_at(&self, local: LocalPos, at: SubvoxelIndex) -> MaterialId {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\chunk.rs:77:5
+   |
+77 |     pub fn solid_count(&self) -> u64 {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\chunk.rs:81:5
+   |
+81 |     pub fn leaf_count(&self) -> u64 {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\chunk.rs:101:5
+    |
+101 |     pub fn is_sparse(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\chunk.rs:105:5
+    |
+105 |     pub fn is_uniform(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\mesh.rs:172:5
+    |
+172 |     pub fn is_transparent(&self, material: MaterialId) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\mesh.rs:176:5
+    |
+176 |     pub fn is_opaque(&self, material: MaterialId) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:208:5
+    |
+208 |     pub face: Face,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:209:5
+    |
+209 |     pub slice: u16,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:214:5
+    |
+214 |     pub material: MaterialId,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:225:5
+    |
+225 |     pub cell: [i32; 3],
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:226:5
+    |
+226 |     pub face: Face,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:227:5
+    |
+227 |     pub plane: u16,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:228:5
+    |
+228 |     pub material: MaterialId,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:388:5
+    |
+388 |     pub chunk: ChunkPos,
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:396:5
+    |
+396 |     pub quads: Vec<Quad>,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\mesh.rs:399:5
+    |
+399 |     pub stats: MeshStats,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-mesh\src\mesh.rs:497:5
+    |
+497 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+  --> crates\voxel-mesh\src\refine.rs:76:5
+   |
+76 |     pub fn new(samples_per_block: u16, max_triangles_per_quad: u32) -> Refused<Self> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:108:5
+    |
+108 |     pub position: [f32; 3],
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:109:5
+    |
+109 |     pub normal: [f32; 3],
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates\voxel-mesh\src\refine.rs:113:1
+    |
+113 | pub struct Triangle {
+    | ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:114:5
+    |
+114 |     pub material: MaterialId,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:115:5
+    |
+115 |     pub vertices: [Vertex; 3],
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:123:5
+    |
+123 |     pub triangles: u64,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\refine.rs:143:5
+    |
+143 |     pub fn is_subdivided(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:151:5
+    |
+151 |     pub triangles: Vec<Triangle>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-mesh\src\refine.rs:152:5
+    |
+152 |     pub stats: RefineStats,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-mesh\src\raycast.rs:40:5
+   |
+40 |     pub origin: [f64; 3],
+   |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-mesh\src\raycast.rs:41:5
+   |
+41 |     pub dir: [f64; 3],
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+  --> crates\voxel-mesh\src\raycast.rs:45:5
+   |
+45 |     pub const fn new(origin: [f64; 3], dir: [f64; 3]) -> Self {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-mesh\src\raycast.rs:53:5
+   |
+53 |     pub local: LocalPos,
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-mesh\src\raycast.rs:91:5
+   |
+91 |     pub voxel: [i32; 3],
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-mesh\src\source.rs:61:5
+   |
+61 |     fn shape(&self, local: [i32; 3]) -> Refused<VoxelShape>;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-mesh\src\source.rs:100:5
+    |
+100 |     pub fn new(chunk: ChunkPos) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\source.rs:123:5
+    |
+123 |     pub fn get(&self, local: [i32; 3]) -> VoxelShape {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\source.rs:127:5
+    |
+127 |     pub fn len(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-mesh\src\source.rs:131:5
+    |
+131 |     pub fn is_empty(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 warning: `voxel-shapers` (lib) generated 516 warnings
+warning: `voxel-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p voxel-mesh` to apply 1 suggestion)
+warning: missing documentation for a struct field
+  --> crates\voxel-stream\src\horizons.rs:84:5
+   |
+84 |     pub horizon: Horizon,
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> crates\voxel-stream\src\lib.rs:51:9
+   |
+51 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\horizons.rs:159:5
+    |
+159 |     pub fn rule(&self, horizon: Horizon) -> &HorizonRule {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\horizons.rs:170:5
+    |
+170 |     pub fn rules(&self) -> &[HorizonRule; 4] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-stream\src\light.rs:200:5
+    |
+200 |     pub beam: f64,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-stream\src\light.rs:201:5
+    |
+201 |     pub sky: f64,
+    |     ^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:133:5
+    |
+133 |     pub fn source(&self) -> &WorldSource {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:143:5
+    |
+143 |     pub fn spec(&self) -> WorldSpec {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:147:5
+    |
+147 |     pub fn horizons(&self) -> &Horizons {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:151:5
+    |
+151 |     pub fn mesh_config(&self) -> &MeshConfig {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:155:5
+    |
+155 |     pub fn len(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:159:5
+    |
+159 |     pub fn is_empty(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:163:5
+    |
+163 |     pub fn contains(&self, pos: ChunkPos) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:167:5
+    |
+167 |     pub fn chunk(&self, pos: ChunkPos) -> Option<&Chunk> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:171:5
+    |
+171 |     pub fn mesh(&self, pos: ChunkPos) -> Option<&Mesh> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:190:5
+    |
+190 |     pub fn positions(&self) -> impl Iterator<Item = ChunkPos> + '_ {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:194:5
+    |
+194 |     pub fn total_quads(&self) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\resident.rs:227:5
+    |
+227 |     pub fn total_visible_faces(&self) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-stream\src\world_source.rs:133:5
+    |
+133 |     pub fn new(spec: WorldSpec) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\world_source.rs:142:5
+    |
+142 |     pub fn with_hydro_radius(mut self, radius: usize) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\world_source.rs:147:5
+    |
+147 |     pub fn spec(&self) -> WorldSpec {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\world_source.rs:151:5
+    |
+151 |     pub fn earthworks(&self) -> &Earthworks {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-stream\src\world_source.rs:164:5
+    |
+164 |     pub fn hydro_radius(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 warning: missing documentation for a method
   --> crates\voxel-appearance\src\detail.rs:90:5
    |
@@ -10877,530 +10001,1018 @@ warning: missing documentation for a constant
 90 | pub const DEFAULT_OZONE_ATM_CM: f64 = 0.35;
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: `voxel-appearance` (lib) generated 54 warnings
 warning: missing documentation for a struct field
-  --> crates\voxel-stream\src\horizons.rs:84:5
+   --> crates\voxel-light\src\solver.rs:113:17
+    |
+113 |     NonFinite { what: &'static str, value: f64 },
+    |                 ^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> crates\voxel-light\src\lib.rs:2:9
+    |
+  2 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:113:37
+    |
+113 |     NonFinite { what: &'static str, value: f64 },
+    |                                     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:115:16
+    |
+115 |     Negative { what: &'static str, value: f64 },
+    |                ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:115:36
+    |
+115 |     Negative { what: &'static str, value: f64 },
+    |                                    ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:81:18
    |
-84 |     pub horizon: Horizon,
-   |     ^^^^^^^^^^^^^^^^^^^^
+81 |     BadVersion { found: u16, expected: u16 },
+   |                  ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:81:30
+   |
+81 |     BadVersion { found: u16, expected: u16 },
+   |                              ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:83:16
+   |
+83 |     BadCount { found: u16, expected: u16 },
+   |                ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:83:28
+   |
+83 |     BadCount { found: u16, expected: u16 },
+   |                            ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:87:24
+   |
+87 |     UnknownTransport { index: usize, class: u8 },
+   |                        ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:87:38
+   |
+87 |     UnknownTransport { index: usize, class: u8 },
+   |                                      ^^^^^^^^^
+
+warning: missing documentation for an associated constant
+  --> crates\voxel-ui\src\lib.rs:68:5
+   |
+68 |     pub const ALL: [Bucket; 4] =
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
    |
 note: the lint level is defined here
-  --> crates\voxel-stream\src\lib.rs:51:9
+  --> crates\voxel-ui\src\lib.rs:2:9
    |
-51 | #![warn(missing_docs)]
+ 2 | #![warn(missing_docs)]
    |         ^^^^^^^^^^^^
 
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\horizons.rs:159:5
-    |
-159 |     pub fn rule(&self, horizon: Horizon) -> &HorizonRule {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\horizons.rs:170:5
-    |
-170 |     pub fn rules(&self) -> &[HorizonRule; 4] {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
 warning: missing documentation for a struct field
-   --> crates\voxel-stream\src\light.rs:200:5
-    |
-200 |     pub beam: f64,
-    |     ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-stream\src\light.rs:201:5
-    |
-201 |     pub sky: f64,
-    |     ^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:133:5
-    |
-133 |     pub fn source(&self) -> &WorldSource {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:143:5
-    |
-143 |     pub fn spec(&self) -> WorldSpec {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:147:5
-    |
-147 |     pub fn horizons(&self) -> &Horizons {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:151:5
-    |
-151 |     pub fn mesh_config(&self) -> &MeshConfig {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:155:5
-    |
-155 |     pub fn len(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:159:5
-    |
-159 |     pub fn is_empty(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:163:5
-    |
-163 |     pub fn contains(&self, pos: ChunkPos) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:167:5
-    |
-167 |     pub fn chunk(&self, pos: ChunkPos) -> Option<&Chunk> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:171:5
-    |
-171 |     pub fn mesh(&self, pos: ChunkPos) -> Option<&Mesh> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:190:5
-    |
-190 |     pub fn positions(&self) -> impl Iterator<Item = ChunkPos> + '_ {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:194:5
-    |
-194 |     pub fn total_quads(&self) -> u64 {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\resident.rs:227:5
-    |
-227 |     pub fn total_visible_faces(&self) -> u64 {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-stream\src\world_source.rs:133:5
-    |
-133 |     pub fn new(spec: WorldSpec) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\world_source.rs:142:5
-    |
-142 |     pub fn with_hydro_radius(mut self, radius: usize) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\world_source.rs:147:5
-    |
-147 |     pub fn spec(&self) -> WorldSpec {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\world_source.rs:151:5
-    |
-151 |     pub fn earthworks(&self) -> &Earthworks {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-stream\src\world_source.rs:164:5
-    |
-164 |     pub fn hydro_radius(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-   Compiling voxel-work v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-work)
-warning: `voxel-stream` (lib) generated 22 warnings
-warning: missing documentation for a method
-  --> crates\voxel-work\src\budget.rs:47:5
+  --> crates\voxel-ui\src\lib.rs:76:5
    |
-47 |     pub const fn ceiling(&self) -> usize {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-note: the lint level is defined here
-  --> crates\voxel-work\src\lib.rs:44:9
-   |
-44 | #![warn(missing_docs)]
-   |         ^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-work\src\budget.rs:51:5
-   |
-51 |     pub const fn charged(&self) -> usize {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-work\src\budget.rs:55:5
-   |
-55 |     pub fn free(&self) -> usize {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-work\src\budget.rs:59:5
-   |
-59 |     pub fn fits(&self, bytes: usize) -> bool {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-  --> crates\voxel-work\src\objects.rs:63:5
-   |
-63 |     Sun,
-   |     ^^^
-
-warning: missing documentation for a variant
-  --> crates\voxel-work\src\objects.rs:64:5
-   |
-64 |     Moon,
-   |     ^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-work\src\pool.rs:61:5
-   |
-61 |     pub pos: ChunkPos,
-   |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a variant
-  --> crates\voxel-work\src\pool.rs:73:5
-   |
-73 |     Queued,
-   |     ^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-work\src\pool.rs:97:5
-   |
-97 |     pub generation: u64,
-   |     ^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:101:5
-    |
-101 |     pub mesh: Mesh,
-    |     ^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\pool.rs:128:5
-    |
-128 |     pub fn is_empty(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:281:5
-    |
-281 |     pub x: i32,
-    |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:282:5
-    |
-282 |     pub y: i32,
-    |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:283:5
-    |
-283 |     pub z: i32,
-    |     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:284:5
-    |
-284 |     pub to: MaterialId,
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:285:5
-    |
-285 |     pub reason: String,
-    |     ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:286:5
-    |
-286 |     pub actor: voxel_model::world::ActorId,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\pool.rs:287:5
-    |
-287 |     pub verb: voxel_model::world::PhysicalVerb,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-work\src\pool.rs:300:5
-    |
-300 | /     pub fn with_capacity(
-301 | |         workers: usize,
-302 | |         source: WorldSource,
-303 | |         config: MeshConfig,
-304 | |         capacity: usize,
-305 | |     ) -> Refused<Self> {
-    | |______________________^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\pool.rs:391:5
-    |
-391 |     pub fn workers(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\pool.rs:410:5
-    |
-410 |     pub fn queue_capacity(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-work\src\stream.rs:54:5
-   |
-54 |     pub radius_chunks: i32,
+76 |     pub name: &'static str,
    |     ^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-  --> crates\voxel-work\src\stream.rs:55:5
+  --> crates\voxel-ui\src\lib.rs:77:5
    |
-55 |     pub vertical_chunks: i32,
+77 |     pub value: f64,
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-ui\src\lib.rs:78:5
+   |
+78 |     pub bucket: Bucket,
+   |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-ui\src\lib.rs:79:5
+   |
+79 |     pub source: &'static str,
    |     ^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: missing documentation for a method
-  --> crates\voxel-work\src\stream.rs:75:5
-   |
-75 |     pub fn validate(&self) -> Refused<()> {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-  --> crates\voxel-work\src\stream.rs:88:5
-   |
-88 |     pub fn contains(&self, centre: ChunkPos, at: ChunkPos) -> bool {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:310:5
+    |
+310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
+    |     ^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:136:5
+   --> crates\voxel-ui\src\lib.rs:310:26
     |
-136 |     pub submitted: usize,
-    |     ^^^^^^^^^^^^^^^^^^^^
+310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
+    |                          ^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:141:5
+   --> crates\voxel-ui\src\lib.rs:310:46
     |
-141 |     pub completed: usize,
-    |     ^^^^^^^^^^^^^^^^^^^^
+310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
+    |                                              ^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:152:5
+   --> crates\voxel-ui\src\lib.rs:310:58
     |
-152 |     pub evicted: u64,
-    |     ^^^^^^^^^^^^^^^^
+310 |     BelowMinimumTarget { what: &'static str, given: u32, minimum: u32 },
+    |                                                          ^^^^^^^^^^^^
 
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:153:5
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:311:5
     |
-153 |     pub failed: u64,
+311 |     BelowMinimumGap { given: u32, minimum: u32 },
     |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:154:5
+   --> crates\voxel-ui\src\lib.rs:311:23
     |
-154 |     pub in_flight: usize,
+311 |     BelowMinimumGap { given: u32, minimum: u32 },
+    |                       ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:311:35
+    |
+311 |     BelowMinimumGap { given: u32, minimum: u32 },
+    |                                   ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:312:5
+    |
+312 |     EmptyViewWithoutNote { what: &'static str },
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:157:5
+   --> crates\voxel-ui\src\lib.rs:312:28
     |
-157 |     pub ceiling: usize,
+312 |     EmptyViewWithoutNote { what: &'static str },
+    |                            ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:313:5
+    |
+313 |     TokenUnadmitted { role: Role },
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:313:23
+    |
+313 |     TokenUnadmitted { role: Role },
+    |                       ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:314:5
+    |
+314 |     ContrastBelowFloor { measured: f64, floor: f64 },
     |     ^^^^^^^^^^^^^^^^^^
 
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:172:5
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:314:26
     |
-172 |     pub fn fill(&self) -> f64 {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+314 |     ContrastBelowFloor { measured: f64, floor: f64 },
+    |                          ^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:190:5
+   --> crates\voxel-ui\src\lib.rs:314:41
     |
-190 |     pub voxel: [i32; 3],
-    |     ^^^^^^^^^^^^^^^^^^^
+314 |     ContrastBelowFloor { measured: f64, floor: f64 },
+    |                                         ^^^^^^^^^^
 
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\stream.rs:193:5
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:315:5
     |
-193 |     pub material: MaterialId,
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-work\src\stream.rs:333:5
-    |
-333 | /     pub fn new(
-334 | |         source: WorldSource,
-335 | |         config: MeshConfig,
-336 | |         workers: usize,
-337 | |         ceiling_bytes: usize,
-338 | |     ) -> Refused<Self> {
-    | |______________________^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:361:5
-    |
-361 |     pub fn with_window(mut self, window: ChunkWindow) -> Refused<Self> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:367:5
-    |
-367 |     pub fn with_horizons(mut self, horizons: Horizons) -> Refused<Self> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:373:5
-    |
-373 |     pub fn set_centre(&mut self, centre: ChunkPos) {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:377:5
-    |
-377 |     pub fn centre(&self) -> ChunkPos {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:381:5
-    |
-381 |     pub fn window(&self) -> ChunkWindow {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:385:5
-    |
-385 |     pub fn budget(&self) -> &Budget {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:389:5
-    |
-389 |     pub fn len(&self) -> usize {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:393:5
-    |
-393 |     pub fn is_empty(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\stream.rs:499:5
-    |
-499 |     pub fn material_at(&self, x: i32, y: i32, z: i32) -> Refused<MaterialId> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-work\src\tick.rs:99:5
-   |
-99 |     pub min: [i64; 3],
-   |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\tick.rs:100:5
-    |
-100 |     pub max: [i64; 3],
-    |     ^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:104:5
-    |
-104 |     pub fn contains(&self, p: [i64; 3]) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for an associated function
-   --> crates\voxel-work\src\tick.rs:139:5
-    |
-139 |     pub const fn new(chunk: ChunkPos, origin: [i32; 3], level: u32) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:143:5
-    |
-143 |     pub const fn chunk(&self) -> ChunkPos {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:147:5
-    |
-147 |     pub const fn origin(&self) -> [i32; 3] {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:151:5
-    |
-151 |     pub const fn level(&self) -> u32 {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-work\src\tick.rs:259:5
-    |
-259 |     pub stage: Stage,
+315 |     UnknownElevation { level: u8, maximum: u8 },
     |     ^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\tick.rs:260:5
+   --> crates\voxel-ui\src\lib.rs:315:24
     |
-260 |     pub unit: UnitOfWork,
-    |     ^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:286:5
-    |
-286 |     pub fn declared(&self) -> &Declared {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:290:5
-    |
-290 |     pub fn horizons(&self) -> &Horizons {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+315 |     UnknownElevation { level: u8, maximum: u8 },
+    |                        ^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-work\src\tick.rs:378:5
+   --> crates\voxel-ui\src\lib.rs:315:35
     |
-378 |     pub tick: u64,
-    |     ^^^^^^^^^^^^^
+315 |     UnknownElevation { level: u8, maximum: u8 },
+    |                                   ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:316:5
+    |
+316 |     MeaningfulMotionWithoutReducedAlternative { duration_ms: u32 },
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:316:49
+    |
+316 |     MeaningfulMotionWithoutReducedAlternative { duration_ms: u32 },
+    |                                                 ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:317:5
+    |
+317 |     NonFiniteValue { what: &'static str, value: f64 },
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:317:22
+    |
+317 |     NonFiniteValue { what: &'static str, value: f64 },
+    |                      ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:317:42
+    |
+317 |     NonFiniteValue { what: &'static str, value: f64 },
+    |                                          ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:334:23
+    |
+334 |     DuplicateWindow { window: String },
+    |                       ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:344:21
+    |
+344 |     UnknownWindow { window: String },
+    |                     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:353:22
+    |
+353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
+    |                      ^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:353:33
+    |
+353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
+    |                                 ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:353:45
+    |
+353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
+    |                                             ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:353:57
+    |
+353 |     PaneBelowFloor { span: u32, count: u32, floor: u32, axis: Axis },
+    |                                                         ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:362:19
+    |
+362 |     UnknownSeam { seam: usize, seams: usize },
+    |                   ^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:362:32
+    |
+362 |     UnknownSeam { seam: usize, seams: usize },
+    |                                ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:371:19
+    |
+371 |     UnknownSlot { slot: Vec<usize> },
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:380:24
+    |
+380 |     UnknownThemeRole { theme_role: String },
+    |                        ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:388:23
+    |
+388 |     UnknownDropZone { zone: String },
+    |                       ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:397:26
+    |
+397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
+    |                          ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:397:42
+    |
+397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
+    |                                          ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:397:57
+    |
+397 |     ContentExceedsPane { window: String, panel_dp: f64, pane_dp: f64 },
+    |                                                         ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:419:5
+    |
+419 |     Width,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:420:5
+    |
+420 |     Height,
+    |     ^^^^^^
+
+warning: missing documentation for an associated constant
+   --> crates\voxel-ui\src\lib.rs:424:5
+    |
+424 |     pub const ALL: [Axis; 2] = [Axis::Width, Axis::Height];
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:388:5
+   --> crates\voxel-ui\src\lib.rs:426:5
     |
-388 |     pub fn is_empty(&self) -> bool {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+426 |     pub const fn name(self) -> &'static str {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:392:5
+warning: missing documentation for a type alias
+   --> crates\voxel-ui\src\lib.rs:434:1
     |
-392 |     pub fn stages(&self) -> impl Iterator<Item = Stage> + '_ {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+434 | pub type UiResult<T> = Result<T, UiRefusal>;
+    | ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:542:5
+    |
+542 |     pub r: u8,
+    |     ^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:543:5
+    |
+543 |     pub g: u8,
+    |     ^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:544:5
+    |
+544 |     pub b: u8,
+    |     ^^^^^^^^^
 
 warning: missing documentation for an associated function
-   --> crates\voxel-work\src\tick.rs:418:5
+   --> crates\voxel-ui\src\lib.rs:548:5
     |
-418 |     pub fn new(scheduler: Scheduler) -> Self {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+548 |     pub const fn new(r: u8, g: u8, b: u8) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-ui\src\lib.rs:581:5
+    |
+581 |     pub fn from_linear(linear: [f64; 3]) -> Rgb {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a function
+   --> crates\voxel-ui\src\lib.rs:689:1
+    |
+689 | pub fn max_elevation() -> u8 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated constant
+   --> crates\voxel-ui\src\lib.rs:708:5
+    |
+708 |     pub const ALL: [Ink; 4] = [Ink::Full, Ink::Secondary, Ink::Tertiary, Ink::Divider];
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:427:5
+   --> crates\voxel-ui\src\lib.rs:710:5
     |
-427 |     pub fn scheduler(&self) -> &Scheduler {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+710 |     pub fn opacity(self) -> f64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:770:5
+    |
+770 |     pub rgb: Rgb,
+    |     ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:771:5
+    |
+771 |     pub alpha: f64,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-ui\src\lib.rs:775:5
+    |
+775 |     pub fn opaque(rgb: Rgb) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:796:5
+    |
+796 |     Canvas,
+    |     ^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:797:5
+    |
+797 |     Surface,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:798:5
+    |
+798 |     SurfaceAlt,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:799:5
+    |
+799 |     Chrome,
+    |     ^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:800:5
+    |
+800 |     Primary,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:801:5
+    |
+801 |     Secondary,
+    |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:802:5
+    |
+802 |     Accent,
+    |     ^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:803:5
+    |
+803 |     Divider,
+    |     ^^^^^^^
+
+warning: missing documentation for an associated constant
+   --> crates\voxel-ui\src\lib.rs:807:5
+    |
+807 |     pub const ALL: [Role; 8] = [
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:854:5
+    |
+854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
+    |     ^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:854:16
+    |
+854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
+    |                ^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:854:26
+    |
+854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
+    |                          ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:854:42
+    |
+854 |     Declared { rgb: Rgb, bucket: Bucket, source: &'static str },
+    |                                          ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:855:5
+    |
+855 |     Unadmitted { why: &'static str },
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-ui\src\lib.rs:855:18
+    |
+855 |     Unadmitted { why: &'static str },
+    |                  ^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-work\src\tick.rs:431:5
+   --> crates\voxel-ui\src\lib.rs:913:5
     |
-431 |     pub const fn last_tick(&self) -> Option<u64> {
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+913 |     pub fn slot(&self, role: Role) -> Slot {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: `voxel-work` (lib) generated 61 warnings
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:955:5
+    |
+955 |     Metal,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:956:5
+    |
+956 |     Glass,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:957:5
+    |
+957 |     Ceramic,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:958:5
+    |
+958 |     Polymer,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:959:5
+    |
+959 |     Paper,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:960:5
+    |
+960 |     Road,
+    |     ^^^^
+
+warning: missing documentation for a variant
+   --> crates\voxel-ui\src\lib.rs:961:5
+    |
+961 |     Enamel,
+    |     ^^^^^^
+
+warning: missing documentation for an associated constant
+   --> crates\voxel-ui\src\lib.rs:965:5
+    |
+965 |     pub const ALL: [Material; 7] = [
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-ui\src\lib.rs:975:5
+    |
+975 |     pub const fn name(self) -> &'static str {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1035:5
+     |
+1035 |     Dark,
+     |     ^^^^
+
+warning: missing documentation for an associated constant
+    --> crates\voxel-ui\src\lib.rs:1039:5
+     |
+1039 |     pub const ONLY: Theme = Theme::Dark;
+     |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1051:5
+     |
+1051 |     pub x: f64,
+     |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1052:5
+     |
+1052 |     pub y: f64,
+     |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1053:5
+     |
+1053 |     pub width_dp: f64,
+     |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1054:5
+     |
+1054 |     pub height_dp: f64,
+     |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1058:5
+     |
+1058 |     pub fn new(x: f64, y: f64, width_dp: f64, height_dp: f64) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1081:5
+     |
+1081 |     pub fn right(&self) -> f64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1085:5
+     |
+1085 |     pub fn bottom(&self) -> f64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1236:5
+     |
+1236 |     Normal,
+     |     ^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1237:5
+     |
+1237 |     Hover,
+     |     ^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1238:5
+     |
+1238 |     Pressed,
+     |     ^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1239:5
+     |
+1239 |     Disabled,
+     |     ^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1240:5
+     |
+1240 |     Empty,
+     |     ^^^^^
+
+warning: missing documentation for an associated constant
+    --> crates\voxel-ui\src\lib.rs:1244:5
+     |
+1244 |     pub const ALL: [State; 5] =
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1268:5
+     |
+1268 |     pub what: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1269:5
+     |
+1269 |     pub role: Role,
+     |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1270:5
+     |
+1270 |     pub state: State,
+     |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1271:5
+     |
+1271 |     pub bounds: Rect,
+     |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1294:5
+     |
+1294 |     pub fn normal(what: &'static str, role: Role, bounds: Rect) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1331:5
+     |
+1331 |     pub fn surface_tint(&self) -> f64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+    --> crates\voxel-ui\src\lib.rs:1362:1
+     |
+1362 | pub struct Motion {
+     | ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1363:5
+     |
+1363 |     pub kind: MotionKind,
+     |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1364:5
+     |
+1364 |     pub duration_ms: u32,
+     |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1365:5
+     |
+1365 |     pub reduced: Option<Reduced>,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1369:5
+     |
+1369 |     pub fn decorative(duration_ms: u32) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1373:5
+     |
+1373 |     pub fn meaningful(duration_ms: u32, reduced: Reduced) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1377:5
+     |
+1377 |     pub fn validate(&self) -> Vec<UiRefusal> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1492:5
+     |
+1492 |     Pin,
+     |     ^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1493:5
+     |
+1493 |     Minimize,
+     |     ^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1494:5
+     |
+1494 |     Maximize,
+     |     ^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1495:5
+     |
+1495 |     Close,
+     |     ^^^^^
+
+warning: missing documentation for an associated constant
+    --> crates\voxel-ui\src\lib.rs:1499:5
+     |
+1499 |     pub const ALL: [GlyphAction; 4] = [
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1512:5
+     |
+1512 |     pub const fn name(self) -> &'static str {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1553:5
+     |
+1553 |     pub action: GlyphAction,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1554:5
+     |
+1554 |     pub text: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1555:5
+     |
+1555 |     pub source: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated constant
+    --> crates\voxel-ui\src\lib.rs:1612:5
+     |
+1612 |     pub const ALL: [PaneMark; 4] = [
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1619:5
+     |
+1619 |     pub const fn name(self) -> &'static str {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1631:5
+     |
+1631 |     pub action: PaneMark,
+     |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1632:5
+     |
+1632 |     pub text: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1633:5
+     |
+1633 |     pub source: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1700:5
+     |
+1700 |     Start,
+     |     ^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1701:5
+     |
+1701 |     End,
+     |     ^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1714:5
+     |
+1714 |     Surface { rect: Rect, paint: Paint },
+     |     ^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1714:15
+     |
+1714 |     Surface { rect: Rect, paint: Paint },
+     |               ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1714:27
+     |
+1714 |     Surface { rect: Rect, paint: Paint },
+     |                           ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1715:5
+     |
+1715 |     Rule { rect: Rect, paint: Paint },
+     |     ^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1715:12
+     |
+1715 |     Rule { rect: Rect, paint: Paint },
+     |            ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1715:24
+     |
+1715 |     Rule { rect: Rect, paint: Paint },
+     |                        ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1716:5
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |     ^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1716:12
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |            ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1716:24
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |                        ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1716:38
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |                                      ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1716:52
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |                                                    ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1716:66
+     |
+1716 |     Text { rect: Rect, text: String, paint: Paint, size_dp: f64, align: Align },
+     |                                                                  ^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1720:5
+     |
+1720 |     pub fn rect(&self) -> Rect {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1728:5
+     |
+1728 |     pub fn text(&self) -> Option<&str> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1739:5
+     |
+1739 |     pub label: String,
+     |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1740:5
+     |
+1740 |     pub value: String,
+     |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1741:5
+     |
+1741 |     pub state: State,
+     |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1761:5
+     |
+1761 |     pub fn disabled(label: &str, value: String) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1777:5
+     |
+1777 |     pub what: &'static str,
+     |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1781:5
+     |
+1781 |     pub title: String,
+     |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> crates\voxel-ui\src\lib.rs:1782:5
+     |
+1782 |     pub rows: Vec<Readout>,
+     |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+    --> crates\voxel-ui\src\lib.rs:1796:5
+     |
+1796 |     pub fn new(what: &'static str, role: Role, title: &str, rows: Vec<Readout>) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1810:5
+     |
+1810 |     pub fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1814:5
+     |
+1814 |     pub fn validate(&self) -> Vec<UiRefusal> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> crates\voxel-ui\src\lib.rs:1835:5
+     |
+1835 |     pub fn height_dp(&self) -> f64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1979:5
+     |
+1979 |     TopStart,
+     |     ^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1980:5
+     |
+1980 |     TopEnd,
+     |     ^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1981:5
+     |
+1981 |     BottomStart,
+     |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> crates\voxel-ui\src\lib.rs:1982:5
+     |
+1982 |     BottomEnd,
+     |     ^^^^^^^^^
+
+warning: missing documentation for an associated constant
+    --> crates\voxel-ui\src\lib.rs:1986:5
+     |
+1986 |     pub const ALL: [Corner; 4] = [Corner::TopStart, Corner::TopEnd, Corner::BottomStart, Corner::BottomEnd];
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `voxel-stream` (lib) generated 22 warnings
+warning: `voxel-appearance` (lib) generated 54 warnings
+warning: `voxel-light` (lib) generated 10 warnings
+warning: `voxel-ui` (lib) generated 156 warnings
 warning: missing documentation for a struct field
   --> crates\voxel-package\src\lib.rs:98:14
    |
@@ -13450,12 +13062,390 @@ warning: missing documentation for a struct field
 573 |     pub trigger: Trigger,
     |     ^^^^^^^^^^^^^^^^^^^^
 
-   Compiling voxel-axis-security v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\axis\security)
-   Compiling voxel-axis-verify v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\axis\verify)
-   Compiling voxel-axis-artifact v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\axis\artifact)
+warning: missing documentation for a method
+  --> crates\voxel-work\src\budget.rs:47:5
+   |
+47 |     pub const fn ceiling(&self) -> usize {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> crates\voxel-work\src\lib.rs:44:9
+   |
+44 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-work\src\budget.rs:51:5
+   |
+51 |     pub const fn charged(&self) -> usize {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-work\src\budget.rs:55:5
+   |
+55 |     pub fn free(&self) -> usize {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-work\src\budget.rs:59:5
+   |
+59 |     pub fn fits(&self, bytes: usize) -> bool {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates\voxel-work\src\objects.rs:63:5
+   |
+63 |     Sun,
+   |     ^^^
+
+warning: missing documentation for a variant
+  --> crates\voxel-work\src\objects.rs:64:5
+   |
+64 |     Moon,
+   |     ^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-work\src\pool.rs:61:5
+   |
+61 |     pub pos: ChunkPos,
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates\voxel-work\src\pool.rs:73:5
+   |
+73 |     Queued,
+   |     ^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-work\src\pool.rs:97:5
+   |
+97 |     pub generation: u64,
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:101:5
+    |
+101 |     pub mesh: Mesh,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\pool.rs:128:5
+    |
+128 |     pub fn is_empty(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:281:5
+    |
+281 |     pub x: i32,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:282:5
+    |
+282 |     pub y: i32,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:283:5
+    |
+283 |     pub z: i32,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:284:5
+    |
+284 |     pub to: MaterialId,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:285:5
+    |
+285 |     pub reason: String,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:286:5
+    |
+286 |     pub actor: voxel_model::world::ActorId,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\pool.rs:287:5
+    |
+287 |     pub verb: voxel_model::world::PhysicalVerb,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-work\src\pool.rs:300:5
+    |
+300 | /     pub fn with_capacity(
+301 | |         workers: usize,
+302 | |         source: WorldSource,
+303 | |         config: MeshConfig,
+304 | |         capacity: usize,
+305 | |     ) -> Refused<Self> {
+    | |______________________^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\pool.rs:391:5
+    |
+391 |     pub fn workers(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\pool.rs:410:5
+    |
+410 |     pub fn queue_capacity(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-work\src\stream.rs:54:5
+   |
+54 |     pub radius_chunks: i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-work\src\stream.rs:55:5
+   |
+55 |     pub vertical_chunks: i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-work\src\stream.rs:75:5
+   |
+75 |     pub fn validate(&self) -> Refused<()> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> crates\voxel-work\src\stream.rs:88:5
+   |
+88 |     pub fn contains(&self, centre: ChunkPos, at: ChunkPos) -> bool {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:136:5
+    |
+136 |     pub submitted: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:141:5
+    |
+141 |     pub completed: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:152:5
+    |
+152 |     pub evicted: u64,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:153:5
+    |
+153 |     pub failed: u64,
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:154:5
+    |
+154 |     pub in_flight: usize,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:157:5
+    |
+157 |     pub ceiling: usize,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:172:5
+    |
+172 |     pub fn fill(&self) -> f64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:190:5
+    |
+190 |     pub voxel: [i32; 3],
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\stream.rs:193:5
+    |
+193 |     pub material: MaterialId,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-work\src\stream.rs:333:5
+    |
+333 | /     pub fn new(
+334 | |         source: WorldSource,
+335 | |         config: MeshConfig,
+336 | |         workers: usize,
+337 | |         ceiling_bytes: usize,
+338 | |     ) -> Refused<Self> {
+    | |______________________^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:361:5
+    |
+361 |     pub fn with_window(mut self, window: ChunkWindow) -> Refused<Self> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:367:5
+    |
+367 |     pub fn with_horizons(mut self, horizons: Horizons) -> Refused<Self> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:373:5
+    |
+373 |     pub fn set_centre(&mut self, centre: ChunkPos) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:377:5
+    |
+377 |     pub fn centre(&self) -> ChunkPos {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:381:5
+    |
+381 |     pub fn window(&self) -> ChunkWindow {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:385:5
+    |
+385 |     pub fn budget(&self) -> &Budget {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:389:5
+    |
+389 |     pub fn len(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:393:5
+    |
+393 |     pub fn is_empty(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\stream.rs:499:5
+    |
+499 |     pub fn material_at(&self, x: i32, y: i32, z: i32) -> Refused<MaterialId> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-work\src\tick.rs:99:5
+   |
+99 |     pub min: [i64; 3],
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\tick.rs:100:5
+    |
+100 |     pub max: [i64; 3],
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:104:5
+    |
+104 |     pub fn contains(&self, p: [i64; 3]) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-work\src\tick.rs:139:5
+    |
+139 |     pub const fn new(chunk: ChunkPos, origin: [i32; 3], level: u32) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:143:5
+    |
+143 |     pub const fn chunk(&self) -> ChunkPos {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:147:5
+    |
+147 |     pub const fn origin(&self) -> [i32; 3] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:151:5
+    |
+151 |     pub const fn level(&self) -> u32 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\tick.rs:259:5
+    |
+259 |     pub stage: Stage,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\tick.rs:260:5
+    |
+260 |     pub unit: UnitOfWork,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:286:5
+    |
+286 |     pub fn declared(&self) -> &Declared {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:290:5
+    |
+290 |     pub fn horizons(&self) -> &Horizons {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-work\src\tick.rs:378:5
+    |
+378 |     pub tick: u64,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:388:5
+    |
+388 |     pub fn is_empty(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:392:5
+    |
+392 |     pub fn stages(&self) -> impl Iterator<Item = Stage> + '_ {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> crates\voxel-work\src\tick.rs:418:5
+    |
+418 |     pub fn new(scheduler: Scheduler) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:427:5
+    |
+427 |     pub fn scheduler(&self) -> &Scheduler {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> crates\voxel-work\src\tick.rs:431:5
+    |
+431 |     pub const fn last_tick(&self) -> Option<u64> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 warning: `voxel-package` (lib) generated 340 warnings
-   Compiling voxel-axis-mcp v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\axis\mcp)
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-client)
+warning: `voxel-work` (lib) generated 61 warnings
 warning: unused import: `address_at`
     --> crates\voxel-client\src\renderer.rs:1135:30
      |
@@ -15107,38 +15097,38 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib test) generated 269 warnings (run `cargo fix --lib -p voxel-client --tests` to apply 13 suggestions)
-    Finished `test` profile [optimized] target(s) in 56.98s
+    Finished `test` profile [optimized] target(s) in 0.98s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-client/d2f2d5b6718a912c\out\voxel_client-d2f2d5b6718a912c.exe)
 
 running 28 tests
-test cloud_cubes::tests::the_fade_is_phase_locked_to_the_cadence_that_derives_the_tree ... ok
-test cloud_cubes::tests::a_tree_that_shares_its_predecessors_cadence_tick_still_dissolves ... ok
 test cloud_cubes::tests::every_cloud_rung_is_the_surface_ladders_rung ... ok
+test cloud_cubes::tests::a_tree_that_shares_its_predecessors_cadence_tick_still_dissolves ... ok
+test cloud_cubes::tests::the_fade_is_phase_locked_to_the_cadence_that_derives_the_tree ... ok
 test cloud_cubes::tests::the_ladder_coarsens_with_distance_and_is_floored_and_capped ... ok
 test cloud_cubes::tests::the_side_rides_the_sign_and_the_fade_interpolates_opacity ... ok
 test cloud_field::tests::the_cloud_lattice_is_stated_in_chunks_and_is_not_the_chunk_lattice ... ok
-test cloud_cubes::tests::a_clear_field_draws_nothing ... ok
-test cloud_cubes::tests::the_cells_edge_is_fainter_than_its_core ... ok
-test cloud_cubes::tests::the_tree_spans_the_atmosphere_and_subdivides_only_where_the_water_crosses_the_cut ... ok
 test cloud_field::tests::the_field_can_be_asked_between_its_own_texels ... ok
 test cloud_field::tests::the_kind_encoding_is_injective_over_every_kind ... ok
 test cloud_cubes::tests::a_cloud_thinner_than_its_own_cells_is_still_drawn ... ok
+test cloud_cubes::tests::the_cells_edge_is_fainter_than_its_core ... ok
 test cloud_cubes::tests::the_geometry_is_the_surfaces_rectangles_and_not_the_cells_faces ... ok
 test cloud_field::tests::the_profile_is_zero_outside_the_layer ... ok
-test cloud_cubes::tests::a_wetter_column_is_drawn_as_a_taller_fatter_cloud ... ok
+test cloud_cubes::tests::the_tree_spans_the_atmosphere_and_subdivides_only_where_the_water_crosses_the_cut ... ok
+test cloud_cubes::tests::a_clear_field_draws_nothing ... ok
 test cloud_cubes::tests::the_same_field_and_eye_build_the_same_cubes ... ok
+test cloud_cubes::tests::a_wetter_column_is_drawn_as_a_taller_fatter_cloud ... ok
 test cloud_cubes::tests::the_atmosphere_baseline_is_this_ladder ... ok
 test cloud_field::tests::the_worlds_own_clouds_are_mostly_transparent ... ok
-test cloud_field::tests::the_medium_and_the_closed_form_are_one_law ... ok
-test cloud_field::tests::above_the_cloud_the_beam_is_clear_and_below_it_is_dimmed ... ok
 test cloud_field::tests::equality_ignores_the_measurement ... ok
+test cloud_field::tests::above_the_cloud_the_beam_is_clear_and_below_it_is_dimmed ... ok
+test cloud_field::tests::the_medium_and_the_closed_form_are_one_law ... ok
 test cloud_field::tests::the_field_is_deterministic_and_the_span_is_four_blocks ... ok
-test cloud_field::tests::the_model_is_asked_on_its_own_lattice_and_the_between_is_interpolated ... ok
-test cloud_field::tests::the_field_is_snapped_to_its_own_columns ... ok
-test cloud_cubes::tests::the_shipped_fields_clouds_are_reported_as_geometry ... ok
 test cloud_cubes::tests::the_drawn_planes_are_faces_of_the_tree_and_do_not_move_with_the_water ... ok
+test cloud_cubes::tests::the_shipped_fields_clouds_are_reported_as_geometry ... ok
+test cloud_field::tests::the_field_is_snapped_to_its_own_columns ... ok
 test cloud_field::tests::the_fill_reports_what_it_costs_the_cadence ... ok
+test cloud_field::tests::the_model_is_asked_on_its_own_lattice_and_the_between_is_interpolated ... ok
 test cloud_field::tests::the_stride_is_reported_against_the_full_rate_model ... ok
 
-test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.46s
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.74s
 
