@@ -78,6 +78,18 @@ Added in `crates/shploingus/src/main.rs`:
 **Noon pin:** `TICKS_PER_DAY / 2 = 108000` (the same noon tick `cloud-profile` measures:
 `logs/cloud-game-seed.txt` line "tick 108000 (noon)").
 
+**What the pinned clock measured on the Debian box — the cadence cost, 25.6 s.**
+`logs/cloud-cadence-debian-play-run.txt` (Marlowe, 2027-01-01, binary built 04:44 from HEAD
+`60fd3b8a`, GTX 1060 6GB Vulkan): the cloud worker's derivation (`field + tree`) is **25 652.7 ms
+and 25 633.9 ms** on the two middle cadences of run 1 — the **25.6 s per cadence** figure — with
+run 2's six cadences averaging **25.8 s** (first cadence of each run 39.5 s / 45.5 s; last 18.1 s /
+15.9 s). One cloud cadence is 20 ticks (`Cadence::Sediment`, `cloud_cubes::cadence_ticks()`) =
+1.0 s of game time at TICK_HZ 20, so the derivation runs **16–45x longer than its own period**
+(off the frame thread, `CloudWorker`). Frames during that: run 1 571 frames over 57.7 s
+(15.9 ticks/s), run 2 1168 frames over 103.4 s (15.2 ticks/s) against the 20 ticks/s clock; 12–16
+fps, frame-summary mean 70–78 ms. **The pinned noon sky as of `60fd3b8a` is not playable in real
+time on the Debian box**; the number decides that, not the pin.
+
 **Exact Debian command:**
 
 ```sh

@@ -1,0 +1,69 @@
+cloud cadence cost on the Debian box — the noon play run of branch tovah/cloud-towers at 60fd3b8a
+Recorded 2027-01-01 by Marlowe (Debian box, root shell on DISPLAY :0) from the two runs asked for in
+logs/collisions/2027-01-01-tovah-cloud-towers.jsonl item 14 (owed commons row, request-debian-desktop-run).
+Not a commons row: the Basement Chat commons route was not used; this file is the kept reading.
+
+## The question this number answers
+
+PATCH-097 §3 pins the clock with SHPLOINGUS_TICK=108000 (noon). That pin decides *when* the sky is
+drawn; it does not say whether the sky can be played. The number that decides that is the cloud
+worker's derivation time per cloud cadence, read from the game's own `cloud\t<tick>\t...` lines.
+
+## What was run
+
+Binary: /srv/scratch/cloud-towers-run/target/release/shploingus, 16,945,496 bytes, built 04:44 from
+HEAD 60fd3b8a (branch tovah/cloud-towers). Renderer line: "shploingus on NVIDIA GeForce GTX 1060 6GB
+(Vulkan) — 8 worker threads, window 605×11 chunks, 256 MB ceiling".
+Run 1: /srv/scratch/cloud-towers-run/run1.sh, output run1.out, frames capture/ (571 frames, ticks
+108002..108919). Run 2: run2.out, frames capture2/ (1168 frames, ticks 108002..109570). Both runs
+were ended by the harness after the game had run on (not a crash line): each run1.err/run2.err ends
+on the same refused judgement write (logs/laya-decisions/laya-0265.musli: Permission denied, refused
+rather than overwritten) — the game continued drawing frames after that refusal.
+Env: SHPLOINGUS_TICK=108000 SHPLOINGUS_EYE="5000,900,-700,12" SHPLOINGUS_WALK=1
+SHPLOINGUS_WALK_SECONDS=25 SHPLOINGUS_FRAMES=1 SHPLOINGUS_CAPTURE_DIR capture|capture2 DISPLAY=:0.
+
+## The cadence cost — the 25.6 s figure
+
+The cloud is derived on its own thread once per cloud cadence. `voxel_client::cloud_cubes::cadence_ticks()`
+is `Cadence::Sediment.period_ticks()` = **20 ticks** (crates/voxel-shapers/src/stages.rs:101), and at
+TICK_HZ = 20 that is **one cadence per 1.0 s of game time**. Each line is `field + tree = total` ms
+for the cloud field and its cube tree on the Debian box:
+
+run 1 (run1.out, 4 cadences; ticks 108000..108060):
+  t108000  field 38778.7 ms + tree 690.6 ms = 39469.3 ms  (42461 cells, 18418 records)
+  t108020  field 25485.5 ms + tree 167.3 ms = 25652.7 ms  (41867 cells, 17902 records)  <- 25.6 s
+  t108040  field 25435.5 ms + tree 198.5 ms = 25633.9 ms  (41840 cells, 18145 records)  <- 25.6 s
+  t108060  field 17928.8 ms + tree 149.1 ms = 18077.8 ms  (41838 cells, 18249 records)
+  mean of the four: 27.21 s; mean of the two middle cadences: 25.64 s
+
+run 2 (run2.out, 6 cadences; ticks 108000..108100):
+  t108000  field 45202.1 ms + tree 270.6 ms = 45472.7 ms  (42461 cells, 18418 records)
+  t108020  field 28946.9 ms + tree 388.5 ms = 29335.3 ms  (41867 cells, 17902 records)
+  t108040  field 24343.8 ms + tree 198.2 ms = 24542.0 ms  (41840 cells, 18145 records)
+  t108060  field 22848.0 ms + tree 206.0 ms = 23054.0 ms  (41838 cells, 18249 records)
+  t108080  field 16416.7 ms + tree 143.8 ms = 16560.5 ms  (42064 cells, 18049 records)
+  t108100  field 15704.2 ms + tree 147.2 ms = 15851.5 ms  (43481 cells, 17922 records)
+  mean of the six: **25.8 s**
+
+**The 25.6 s per cadence figure is the middle of run 1: 25 652.7 ms and 25 633.9 ms per 20-tick
+cadence (run 2's six mean 25.8 s; the first cadence of each run is the dearest, 39.5 s and 45.5 s).**
+The field is 16.4-28.9 s of it; the tree is 0.14-0.69 s. It runs **off the frame thread**
+(crates/shploingus/src/main.rs:1636 `CloudWorker`, :2094-2176), so it is not a single frame stall.
+
+## What it means for play on this box
+
+* A cadence is due every 20 ticks = **1.0 s of game time at TICK_HZ 20**, and takes **15.9-45.5 s**
+  of wall time (mean 25.8 s) — **16-45x longer than its own period**. The worker therefore lags
+  the clock: a new tree cannot arrive once per game-second.
+* The frame thread keeps drawing while the worker runs; frames are paced by their own cost, not by
+  the cadence. Measured over capture2/frames.tsv: 1168 frames, ticks 108002..109570 over 103.4 s
+  wall = **15.2 ticks/s** against the 20 ticks/s clock (run 1: 571 frames, 108002..108919 over
+  57.7 s = 15.9 ticks/s); frame-rate lines in run2.out read 12-16 fps, frame-summary mean 70-78 ms
+  (roster+judge+scene+shell+draw; e.g. `draw 50.0-54.1 ms` at 4x MSAA 2560x1440 class window).
+  So the clock is not held at 20 ticks/s, and the cloud picture is the cross-fade join of the two
+  most recent derivations (main.rs:4448-4464), which at a 25 s derivation against a 1 s cadence
+  means the picture shown is always a join of old derivations.
+* **Verdict for the record: the cloud sky as of 60fd3b8a is not playable in real time on the Debian
+  box.** On this box the cloud derivation costs 25.6 s (run 1 middle cadences; 25.8 s run 2 mean)
+  per 20-tick cadence against a 1.0 s cadence period, 16-45x over budget. This is a reading of this
+  binary on this box (GTX 1060 6GB, Vulkan, 8 worker threads); no other box was measured here.
