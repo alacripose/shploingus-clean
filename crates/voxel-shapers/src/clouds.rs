@@ -224,15 +224,13 @@ pub const STORM_OVERSHOOT_M: f64 = scale::voxels(2_000.0);
 /// metres. Declared: the guide's spreading top, shallower than the tower that feeds it.
 const ANVIL_DEPTH_M: f64 = scale::voxels(1_600.0);
 
-/// The least storm strength at which an anvil layer exists over a column, `[0, 1]`.
-/// Declared: the anvil spreads out over the strong onset around a deep core, wider than
-/// the core's own updraft — this is the horizontal spread the guide calls the anvil. Under
-/// the storm's strongest ascent the column's own updraft reaches the storm's ceiling and is
-/// the tower; around the core the same ascent is strong enough for an anvil but too weak to
-/// reach it, and the column carries the anvil layer instead: the storm's glaciated outflow
-/// aloft, thinner than the tower, its base at the equilibrium level less the anvil depth.
-/// The anvil therefore exists wherever the onset ramp is above this minimum, a wider
-/// footprint than the core whose top crosses [`CUMULONIMBUS_TOP_M`].
+/// The least storm strength at which a column's own updraft can be a tower core, `[0, 1]`.
+/// Declared: under the storm's strongest ascent the column's own updraft reaches the
+/// storm's ceiling and is the tower. It no longer gates the anvil sheet itself: the sheet
+/// now grows from the tower core outward through every cumulus column within
+/// [`ANVIL_RADIUS_M`] of a core and thins to nothing at the radius (owner ruling
+/// 2027-01-01), so a weak column beside a tower carries the storm's outflow aloft instead
+/// of a shallow cumulus.
 const ANVIL_STORM_MIN: f64 = 0.25;
 
 /// The anvil layer's water relative to a surface-rooted convective column of the same
@@ -243,12 +241,33 @@ const ANVIL_WATER_FRACTION: f64 = 0.6;
 /// Declared by the owner on 2027-01-01 when the measured anvil reached 82.5 km real from
 /// the nearest tower; an anvil column exists only when a tower core lies inside this
 /// radius, and a column with no core within it keeps its own shallower cloud instead.
+/// The sheet reaches out from the core itself and its thickness falls linearly with
+/// distance from the nearest core to zero at this radius, so it joins the spire and ends
+/// inside the declared footprint.
 const ANVIL_RADIUS_M: f64 = scale::voxels(30_000.0);
 
 /// The lattice step of the search for a tower core within [`ANVIL_RADIUS_M`], metres real:
 /// 6 km. Declared so the search is a fixed finite set of samples and deterministic; a core
 /// between two samples is at most half a step from one.
 const ANVIL_SEARCH_STEP_M: f64 = scale::voxels(6_000.0);
+
+/// The reach of the **dense local core search** around a column, metres: 6 km real (the
+/// same as one coarse step). It closes the gap between the tower and the coarse halo: a
+/// tower core is a cloud column or two wide, so the coarse 6 km real lattice can step over
+/// it; inside this reach the search tests a finer lattice, and the sheet is joined to the
+/// spire there.
+const ANVIL_LOCAL_REACH_M: f64 = ANVIL_SEARCH_STEP_M;
+
+/// The dense local core search's step, metres: 1 km real (128 engine m), half the coarse
+/// step, so the local lattice cannot step over a tower core the way the 6 km real one can.
+const ANVIL_LOCAL_STEP_M: f64 = 128.0;
+
+/// The reach of the **joint pass**, metres: 2 km real (256 engine m), and its step: one
+/// cloud column (64 engine m = 0.5 km real). Within this reach every cloud column is
+/// tested so an anvil column touches the tower core itself, and the sheet is joined to the
+/// spire rather than starting a lattice step away.
+const ANVIL_JOINT_REACH_M: f64 = 256.0;
+const ANVIL_JOINT_STEP_M: f64 = 64.0;
 /// Stratus depth at full moisture, metres. Declared; layers are shallow.
 const STRATUS_DEPTH_M: f64 = scale::voxels(500.0);
 /// Fog depth at full moisture, metres. Declared.
@@ -1101,14 +1120,28 @@ fn column_state_with(
     let mut top_m = (base_m + depth_m).min(ceiling);
     let mut anvil = false;
     let mut tower = false;
-    if kind == CloudKind::Cumulus && storm >= ANVIL_STORM_MIN {
-        let anvil_base_m = ceiling - ANVIL_DEPTH_M * (0.5 + 0.5 * storm);
-        if top_m >= anvil_base_m {
+    if kind == CloudKind::Cumulus {
+        let anvil_depth_m = ANVIL_DEPTH_M * (0.5 + 0.5 * storm);
+        if storm >= ANVIL_STORM_MIN && top_m >= ceiling - anvil_depth_m {
             tower = true;
-        } else if !allow_anvil || near_storm_core(spec, x, z, tick) {
-            base_m = anvil_base_m;
-            top_m = ceiling;
-            anvil = true;
+        } else if allow_anvil {
+            if let Some(distance) = nearest_storm_core_m(spec, x, z, tick) {
+                // **A sheet that grows from the core and thins outward.** Its top stays at
+                // the storm ceiling and its depth at the core is the declared depth scaled
+                // by storm strength; at distance `d` from the nearest core the depth is
+                // scaled by `1 - d / R`, so the sheet is full where it leaves the tower and
+                // fades to zero at the declared radius instead of starting as a far halo.
+                let reach = (1.0 - distance / ANVIL_RADIUS_M).clamp(0.0, 1.0);
+                let anvil_base_m = ceiling - anvil_depth_m * reach;
+                // A column outside the radius has `reach == 0` (the nearest sample can sit
+                // exactly on the boundary); it keeps its own cloud rather than a sheet of
+                // zero depth, so a raining column never becomes empty.
+                if reach > 0.0 && top_m < anvil_base_m {
+                    base_m = anvil_base_m;
+                    top_m = ceiling;
+                    anvil = true;
+                }
+            }
         }
     }
     // **The witness is a weight, not a switch.** It used to assign the full humidity the
@@ -1161,9 +1194,56 @@ fn column_state_with(
 /// coarser display grid, so an anvil column inside the declared radius always reads at
 /// most [`ANVIL_RADIUS_M`].
 fn nearest_storm_core_m(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<f64> {
-    let steps = (ANVIL_RADIUS_M / ANVIL_SEARCH_STEP_M).floor() as i32;
     let radius2 = ANVIL_RADIUS_M * ANVIL_RADIUS_M;
     let mut nearest: Option<f64> = None;
+    // Joint pass: every cloud column within 2 km real, so an anvil column touches the tower
+    // core and the sheet is joined to the spire.
+    let joint_steps = (ANVIL_JOINT_REACH_M / ANVIL_JOINT_STEP_M).floor() as i32;
+    let joint_reach2 = ANVIL_JOINT_REACH_M * ANVIL_JOINT_REACH_M;
+    for iz in -joint_steps..=joint_steps {
+        for ix in -joint_steps..=joint_steps {
+            if ix == 0 && iz == 0 {
+                continue;
+            }
+            let dx = ix as f64 * ANVIL_JOINT_STEP_M;
+            let dz = iz as f64 * ANVIL_JOINT_STEP_M;
+            let distance2 = dx * dx + dz * dz;
+            if distance2 > joint_reach2 {
+                continue;
+            }
+            if nearest.is_some_and(|best| best <= distance2.sqrt()) {
+                continue;
+            }
+            if column_state_with(spec, x + dx, z + dz, tick, false).tower {
+                nearest = Some(distance2.sqrt());
+            }
+        }
+    }
+    // Dense local pass: a finer lattice out to 6 km real, so a core beside the tower cannot
+    // fall between samples the way the coarse 6 km real lattice can.
+    let local_steps = (ANVIL_LOCAL_REACH_M / ANVIL_LOCAL_STEP_M).floor() as i32;
+    let local_reach2 = ANVIL_LOCAL_REACH_M * ANVIL_LOCAL_REACH_M;
+    for iz in -local_steps..=local_steps {
+        for ix in -local_steps..=local_steps {
+            if ix == 0 && iz == 0 {
+                continue;
+            }
+            let dx = ix as f64 * ANVIL_LOCAL_STEP_M;
+            let dz = iz as f64 * ANVIL_LOCAL_STEP_M;
+            let distance2 = dx * dx + dz * dz;
+            if distance2 > local_reach2 || distance2 <= joint_reach2 {
+                continue;
+            }
+            if nearest.is_some_and(|best| best <= distance2.sqrt()) {
+                continue;
+            }
+            if column_state_with(spec, x + dx, z + dz, tick, false).tower {
+                nearest = Some(distance2.sqrt());
+            }
+        }
+    }
+    // Coarse pass: the declared 6 km real lattice out to the 30 km real radius.
+    let steps = (ANVIL_RADIUS_M / ANVIL_SEARCH_STEP_M).floor() as i32;
     for iz in -steps..=steps {
         for ix in -steps..=steps {
             if ix == 0 && iz == 0 {
@@ -1184,11 +1264,6 @@ fn nearest_storm_core_m(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<f
         }
     }
     nearest
-}
-
-/// Whether a storm's tower core lies within [`ANVIL_RADIUS_M`] of this column.
-fn near_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
-    nearest_storm_core_m(spec, x, z, tick).is_some()
 }
 
 /// The distance from this column to the nearest storm tower core on the model's own
@@ -1691,6 +1766,7 @@ mod tests {
         let spec = spec();
         let tropopause = tropopause_m(&spec);
         let mut towers = 0usize;
+        let mut tower_at: Vec<(f64, f64)> = Vec::new();
         let mut anvils = 0usize;
         let mut highest = 0.0f64;
         let mut deepest = 0.0f64;
@@ -1723,6 +1799,7 @@ mod tests {
                     );
                     if column_state(&spec, x, z, noon()).tower {
                         towers += 1;
+                        tower_at.push((x, z));
                         deepest = deepest.max(column.top_m - column.base_m);
                         highest = highest.max(column.top_m);
                     }
@@ -1731,6 +1808,34 @@ mod tests {
         }
         assert!(towers > 0, "the world's biggest storm made no cumulonimbus tower");
         assert!(anvils > 0, "the storm made no anvil layer aloft");
+        // **The sheet is joined to the spire.** Owner ruling 2027-01-01: on the model's
+        // own cloud-column step (64 engine m), an anvil column must touch a tower core
+        // within the joint reach; a broken halo starting far out is not a storm anvil.
+        let mut nearest_joined: Option<f64> = None;
+        for &(cx, cz) in &tower_at {
+            for k in 1..=4 {
+                for (sx, sz) in [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)] {
+                    let ox = cx + sx * k as f64 * ANVIL_JOINT_STEP_M;
+                    let oz = cz + sz * k as f64 * ANVIL_JOINT_STEP_M;
+                    let Some(column) = cloud_column(&spec, ox, oz, noon()) else {
+                        continue;
+                    };
+                    if column.genus != CloudGenus::Cumulonimbus {
+                        continue;
+                    }
+                    let base_agl = column.base_m - terrain::elevation_m(&spec, ox, oz);
+                    if base_agl < HIGH_CLOUD_BASE_M {
+                        continue;
+                    }
+                    let distance = ((ox - cx).powi(2) + (oz - cz).powi(2)).sqrt();
+                    nearest_joined = Some(nearest_joined.map_or(distance, |d| d.min(distance)));
+                }
+            }
+        }
+        assert!(
+            nearest_joined.is_some_and(|d| d <= ANVIL_JOINT_REACH_M),
+            "no anvil column touches a tower core within the joint reach: {nearest_joined:?}"
+        );
         assert!(farthest_anvil_from_core <= ANVIL_RADIUS_M + 1e-9);
         assert!(
             deepest > CUMULONIMBUS_TOP_M,

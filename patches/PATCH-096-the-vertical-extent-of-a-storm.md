@@ -46,13 +46,26 @@ existed**. Midnight was the same, 914 engine m = 7.3 km real.
   search at `ANVIL_SEARCH_STEP_M = 6 km real`. A column with no core in that radius keeps its own
   shallower cloud (a deep column without anvil). Before this rule the anvil reached 82.5 km real
   from the nearest tower.
+* **The anvil is one continuous sheet growing from the tower outward and thinning as it goes**
+  (owner ruling 2027-01-01, the last change of the night). The top stays the storm ceiling and
+  the depth at the core stays `ANVIL_DEPTH_M × (0.5 + 0.5 × storm)`; at distance `d` from the
+  nearest tower core the depth is multiplied by `reach = 1 − d / ANVIL_RADIUS_M`, so the sheet
+  is full where it leaves the spire and fades to zero at the 30 km real radius. The anvil is no
+  longer gated by `storm ≥ ANVIL_STORM_MIN`: every cumulus column within reach of a core carries
+  the outflow layer, so weak columns beside a tower no longer make a broken halo. The core
+  search has a **joint pass** on the 64 engine m cloud-column step within `ANVIL_JOINT_REACH_M
+  = 256 engine m` (2 km real) so an anvil column touches the tower core itself, a **dense
+  local pass** at 128 engine m to 6 km real, and the coarse 6 km real lattice out to the
+  radius. `storm_core_distance_m` reads the same search and still reports every anvil column at
+  most 30 km real from a tower core.
 * The **base is unchanged**: a tower's base is still its own surface LCL (the storm raises the
   top, not the base).
 * **The anvil distance is measured on the model's own core lattice** (owner ruling 2027-01-01):
-  `nearest_storm_core_m` scans the fixed 6 km real-step lattice inside `ANVIL_RADIUS_M` and
-  returns the minimum engine-metre distance to a tower core; `storm_core_distance_m` exposes it,
-  the unit test and `cloud-profile` both read it instead of a display grid, so every anvil
-  column reads at most 30 km real.
+  `nearest_storm_core_m` scans the cloud-column joint pass (64 engine m to 2 km real), the dense
+  local pass (128 engine m to 6 km real) and the fixed 6 km real-step lattice inside
+  `ANVIL_RADIUS_M`, and returns the minimum engine-metre distance to a tower core;
+  `storm_core_distance_m` exposes it, the unit test and `cloud-profile` both read it instead of
+  a display grid, so every anvil column reads at most 30 km real.
 
 `crates/voxel-shapers/examples/cloud-profile.rs` now measures vertical extent, depth, Cb tower
 cores, deep columns without anvil, anvil columns, the anvil footprint against the core, and the
@@ -77,28 +90,35 @@ Seed 2468, `Config::default()`, 20 km square, 6 561 columns, measured by
 `cargo run --release -p voxel-shapers --example cloud-profile`. Before: `logs/cloud-before-vertical.txt`.
 After: `logs/cloud-after-vertical.txt`.
 
-| at noon | before | after (radius rule) |
-|---|---|---|
-| tallest cloud top | 970 engine m = **7.8 km real** | 1 533 engine m = **12.3 km real** |
-| deepest column | 562 engine m = **4.5 km real** | 1 434 engine m = **11.5 km real** |
-| cumulonimbus tower cores | 0 | 10 |
-| deep columns without anvil | 0 | 18 |
-| anvil columns (Cb base ≥ 6 km real AGL) | 0 | 4 |
-| anvil top | — | 1 482 engine m = 11.9 km real |
-| anvil footprint vs tower core | — | 0.4× the core |
-| farthest anvil column from a core (profile grid, superseded) | — | 3 824 engine m = 30.6 km real (the 2 km-real display grid misses off-grid cores) |
-| farthest anvil column from a core (model's own core lattice) | — | **3 750 engine m = 30.0 km real** (owner ruling 2027-01-01: measured on the model's own search lattice at 6 km real steps, not the profile grid; `clouds::storm_core_distance_m`) |
-| anvil footprint vs tower core at the field's own 64 m columns (tallest tower, renderer check) | — | 51 anvil columns within the 30 km real radius, nearest 741 engine m = 5.9 km real, farthest 3 534 engine m = 28.3 km real |
-| base range (engine m) | 66 … 824, mean 432 | 66 … 1 339, mean 436 |
-| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 |
-| inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band |
+| at noon | before | after (radius rule) | after (continuous anvil sheet) |
+|---|---|---|---|
+| tallest cloud top | 970 engine m = **7.8 km real** | 1 533 engine m = **12.3 km real** | 1 533 engine m = **12.3 km real** |
+| deepest column | 562 engine m = **4.5 km real** | 1 434 engine m = **11.5 km real** | 1 434 engine m = **11.5 km real** |
+| cumulonimbus tower cores | 0 | 10 | 10 |
+| deep columns without anvil | 0 | 18 | 5 (all outside the 30 km real radius; the rest gained the joined anvil) |
+| anvil columns (Cb base ≥ 6 km real AGL) | 0 | 4 | **92** |
+| anvil top | — | 1 482 engine m = 11.9 km real | 1 487 engine m = 11.9 km real (same ceiling formula) |
+| anvil footprint vs tower core | — | 0.4× the core | **9.2× the core** |
+| farthest anvil column from a core (profile grid, superseded) | — | 3 824 engine m = 30.6 km real | not read |
+| farthest anvil column from a core (model's own core lattice) | — | **3 750 engine m = 30.0 km real** | **3 354 engine m = 26.8 km real** (inside the 30 km real radius) |
+| anvil footprint at the field's own 64 m columns (tallest tower, renderer check) | — | 51 within the radius, nearest 741 engine m = 5.9 km real, farthest 3 534 engine m = 28.3 km real | 185 within the radius (218 in the field), **nearest 122 engine m = 1.0 km real**, farthest 3 741 engine m = 29.9 km real |
+| base range (engine m) | 66 … 824, mean 432 | 66 … 1 339, mean 436 | 66 … 1 437, mean 521 |
+| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 | `Cb` 107, `Cu` 152 (of 1 196 cloudy) |
+| inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band | 703 / 1 196 (58 %); same reason |
 
 For comparison, the same model **before** the 30 km real core radius made 39 anvil columns
 with a 3.9× footprint whose farthest column was 10 308 engine m = 82.5 km real from the nearest
 tower, with top max 1 533 engine m = 12.3 km real and 733/1 196 (61 %) inside envelope. The radius
-rule drops the anvil to the 4 columns that have a tower core within reach; the 18 columns that
-lose the anvil keep their own pre-anvil cloud instead and are counted as deep columns without
-anvil. The tallest top and deepest column do not change.
+rule dropped the anvil to the 4 columns that had a tower core within reach; the 18 columns that
+lost the anvil kept their own pre-anvil cloud instead and were counted as deep columns without
+anvil. The tallest top and deepest column did not change. The **continuous sheet** then grew the
+anvil from the tower core outward: 92 columns (9.2× the 10 tower cores), joined at the tower
+(nearest anvil column 122 engine m = 1.0 km real from the tallest core at 64 m field columns,
+against 741 engine m = 5.9 km real before), thinning linearly to zero at the radius (depth ×
+`1 − d / 30 km real`), farthest column 3 354 engine m = 26.8 km real on the profile lattice and
+3 741 engine m = 29.9 km real at the field's own columns — inside the 30 km real radius. Five
+deep columns still carry no anvil because no tower core is within the radius of them; they stay
+counted as cumulonimbus.
 
 The tower bases stay at their own LCL (asserted by the new test
 `a_huge_storm_makes_a_cumulonimbus_tower_and_an_anvil_layer_aloft`, which also requires a Cb tower
@@ -126,11 +146,14 @@ What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
    own projection the tower top lands at y = 50.1 px and the tropopause line at the tower axis at
    y = 97.5 px — the tower's tip is **47.4 px above the orange line**, and the picture shows the
    spire crossing the line. 10 cloudy columns rise above the tropopause.
-2. **The anvil spreads wider than the tower.** Around the tallest tower the 64 m cloud columns
-   carry 51 anvil columns inside the 30 km real radius (75 in the whole field, spanning
-   7 936 × 6 592 engine m), from 741 engine m = 5.9 km real at the nearest to 3 534 engine m =
-   28.3 km real at the farthest — a halo wider than the single-column tower core. The picture
-   shows the elevated anvil blocks flanking the narrow centre spire just below the orange line.
+2. **The anvil spreads wider than the tower, joined to the spire.** Around the tallest tower
+   the 64 m cloud columns carry 185 anvil columns inside the 30 km real radius (218 in the whole
+   field, spanning 7 936 × 6 912 engine m), from **122 engine m = 1.0 km real at the nearest**
+   to 3 741 engine m = 29.9 km real at the farthest — a sheet that starts at the spire, grows
+   outward and thins to zero at the radius (depth × `1 − d / 30 km real`), wider than the
+   single-column tower core. The picture shows the elevated anvil blocks attached to the centre
+   spire just below the orange line and thinning away to both sides; 86 columns rise above the
+   tropopause.
 3. **No cloud is cut off at an octree boundary.** `cubes.clipped = 0`; the octree domain corner
    is (−15 232, −7 424, −11 264) engine m with **7 406 engine m** of vertical margin above the
    tallest cloud and **4 096 / 4 160 engine m** of horizontal margin to the nearest domain face;
@@ -141,11 +164,12 @@ What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
 
 | check | result |
 |---|---|
-| `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed (`logs/clouds-tests.txt`) |
+| `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed (`logs/clouds-tests.txt`); the cumulonimbus test now also asserts an anvil column touches a tower core within the 2 km real joint reach |
 | `cargo test --offline -p voxel-client --lib -- cloud_cubes:: cloud_field::` | 28 passed, 0 failed (`logs/client-cloud-tests.txt`) |
 | `cargo test --offline -p voxel-package --lib -- census::tests::the_prose_frame_prints --nocapture` | pass; plain comment share `voxel-shapers` 12 (ceiling 12), `voxel-client` 14 (ceiling 16) (`logs/prose-frame-measure.txt`) |
 | radius rule measurement | `logs/cloud-after-radius.txt` (before radius: `logs/cloud-after-vertical.txt`; lattice measure: `logs/cloud-after-lattice.txt`) |
-| renderer check | `cargo run --offline -p voxel-client --example cloud-storm-shot` exit 0, wrote `docs/baselines/cloud-storm.png`; output in `logs/cloud-storm-shot.txt` |
+| continuous sheet measurement | `logs/cloud-after-continuous.txt` (after the anvil shape change, before `logs/cloud-after-lattice.txt`) |
+| renderer check | `cargo run --offline -p voxel-client --example cloud-storm-shot` exit 0, wrote `docs/baselines/cloud-storm.png`; output in `logs/cloud-storm-shot.txt` (same camera, 960 × 540, 4× MSAA, orthographic half-height 900 engine m, sun side) |
 
 Development contract: `F:/Documents/civilians/contracts/development_contract.md` rev 1.2,
 content identity `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` — measured

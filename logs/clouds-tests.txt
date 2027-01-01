@@ -6013,6 +6013,7 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-model` (lib) generated 960 warnings (run `cargo fix --lib -p voxel-model` to apply 5 suggestions)
+   Compiling voxel-shapers v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-shapers)
 warning: missing documentation for a struct field
   --> crates\voxel-shapers\src\atmosphere.rs:64:5
    |
@@ -6356,111 +6357,111 @@ warning: missing documentation for a variant
    |     ^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:469:5
+   --> crates\voxel-shapers\src\clouds.rs:488:5
     |
-469 |     pub const fn name(self) -> &'static str {
+488 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:721:5
+   --> crates\voxel-shapers\src\clouds.rs:740:5
     |
-721 |     Cirrus,
+740 |     Cirrus,
     |     ^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:722:5
+   --> crates\voxel-shapers\src\clouds.rs:741:5
     |
-722 |     Cirrostratus,
+741 |     Cirrostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:723:5
+   --> crates\voxel-shapers\src\clouds.rs:742:5
     |
-723 |     Cirrocumulus,
+742 |     Cirrocumulus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:724:5
+   --> crates\voxel-shapers\src\clouds.rs:743:5
     |
-724 |     Altocumulus,
+743 |     Altocumulus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:725:5
+   --> crates\voxel-shapers\src\clouds.rs:744:5
     |
-725 |     Altostratus,
+744 |     Altostratus,
     |     ^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:726:5
+   --> crates\voxel-shapers\src\clouds.rs:745:5
     |
-726 |     Nimbostratus,
+745 |     Nimbostratus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:727:5
+   --> crates\voxel-shapers\src\clouds.rs:746:5
     |
-727 |     Stratus,
+746 |     Stratus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:728:5
+   --> crates\voxel-shapers\src\clouds.rs:747:5
     |
-728 |     Stratocumulus,
+747 |     Stratocumulus,
     |     ^^^^^^^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:729:5
+   --> crates\voxel-shapers\src\clouds.rs:748:5
     |
-729 |     Cumulus,
+748 |     Cumulus,
     |     ^^^^^^^
 
 warning: missing documentation for a variant
-   --> crates\voxel-shapers\src\clouds.rs:730:5
+   --> crates\voxel-shapers\src\clouds.rs:749:5
     |
-730 |     Cumulonimbus,
+749 |     Cumulonimbus,
     |     ^^^^^^^^^^^^
 
 warning: missing documentation for a method
-   --> crates\voxel-shapers\src\clouds.rs:916:5
+   --> crates\voxel-shapers\src\clouds.rs:935:5
     |
-916 |     pub const fn name(self) -> &'static str {
+935 |     pub const fn name(self) -> &'static str {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:945:5
+   --> crates\voxel-shapers\src\clouds.rs:964:5
     |
-945 |     pub kind: FrontKind,
+964 |     pub kind: FrontKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-   --> crates\voxel-shapers\src\clouds.rs:978:5
+   --> crates\voxel-shapers\src\clouds.rs:997:5
     |
-978 |     pub kind: CloudKind,
+997 |     pub kind: CloudKind,
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1209:1
+    --> crates\voxel-shapers\src\clouds.rs:1284:1
      |
-1209 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1284 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1254:5
+    --> crates\voxel-shapers\src\clouds.rs:1329:5
      |
-1254 |     pub kind: CloudKind,
+1329 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1257:5
+    --> crates\voxel-shapers\src\clouds.rs:1332:5
      |
-1257 |     pub base_m: f64,
+1332 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1258:5
+    --> crates\voxel-shapers\src\clouds.rs:1333:5
      |
-1258 |     pub top_m: f64,
+1333 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -9279,25 +9280,25 @@ warning: missing documentation for a function
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-shapers` (lib test) generated 517 warnings
-    Finished `test` profile [optimized] target(s) in 0.56s
+    Finished `test` profile [optimized] target(s) in 8.81s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-shapers/be89b719fa3b8e35\out\voxel_shapers-be89b719fa3b8e35.exe)
 
 running 15 tests
-test clouds::tests::a_parcel_cools_to_its_dew_point_at_the_lcl ... ok
-test clouds::tests::the_ten_genera_are_the_guides_ten_and_carry_their_abbreviations ... ok
 test clouds::tests::the_envelopes_are_the_guides_own_altitudes ... ok
-test clouds::tests::the_kinds_follow_the_pdf_rules ... ok
-test clouds::tests::a_day_column_makes_cumulus_and_a_midnight_column_never_does ... ok
-test clouds::tests::the_saturation_relation_matches_the_published_values ... ok
-test clouds::tests::the_model_is_deterministic_and_stores_nothing ... ok
-test clouds::tests::the_tropopause_falls_from_the_tropics_to_the_poles ... ok
+test clouds::tests::a_parcel_cools_to_its_dew_point_at_the_lcl ... ok
 test clouds::tests::the_dew_point_inverts_the_saturation_relation ... ok
+test clouds::tests::the_kinds_follow_the_pdf_rules ... ok
+test clouds::tests::the_saturation_relation_matches_the_published_values ... ok
+test clouds::tests::the_ten_genera_are_the_guides_ten_and_carry_their_abbreviations ... ok
+test clouds::tests::the_tropopause_falls_from_the_tropics_to_the_poles ... ok
 test clouds::tests::the_rain_fill_is_bounded_by_the_lattice_and_lives_below_the_cloud ... ok
-test clouds::tests::cloud_at_agrees_with_the_column_it_was_built_from ... ok
+test clouds::tests::a_day_column_makes_cumulus_and_a_midnight_column_never_does ... ok
+test clouds::tests::the_model_is_deterministic_and_stores_nothing ... ok
 test clouds::tests::every_raining_column_is_cloudy ... ok
+test clouds::tests::cloud_at_agrees_with_the_column_it_was_built_from ... ok
 test clouds::tests::a_clouds_genus_is_its_own_base_and_top_band_and_never_the_shield_it_is_not ... ok
 test clouds::tests::a_huge_storm_makes_a_cumulonimbus_tower_and_an_anvil_layer_aloft ... ok
 test clouds::tests::a_fronts_shield_is_high_and_thin_far_ahead_and_deep_and_low_at_its_core ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.54s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 377 filtered out; finished in 13.19s
 

@@ -1,9 +1,9 @@
-storm on seed 2468 at noon: 10 tower core(s), 4 anvil column(s) on the 250 m scan; tallest tower core at (-7000, -3000), top 1533 engine m (12.3 km real)
-at the field's own 64 m columns: 75 anvil column(s) in the field, span 7936 x 6592 m; 51 within the 30 km real radius of the tallest tower core, farthest 3534 engine m (28.3 km real); 10 column(s) above the tropopause
-nearest anvil column to the tallest tower core: 741 engine m (5.9 km real) (64 m columns)
-field: 2856 cloudy column(s) of 16384, top max 1554 engine m (12.4 km real), 10 column(s) above the tropopause (1375 engine m = 11.0 km real), ceiling 1625 engine m (13.0 km real)
+storm on seed 2468 at noon: 10 tower core(s), 92 anvil column(s) on the 250 m scan; tallest tower core at (-7000, -3000), top 1533 engine m (12.3 km real)
+at the field's own 64 m columns: 218 anvil column(s) in the field, span 7936 x 6912 m; 185 within the 30 km real radius of the tallest tower core, farthest 3741 engine m (29.9 km real); 86 column(s) above the tropopause
+nearest anvil column to the tallest tower core: 122 engine m (1.0 km real) (64 m columns)
+field: 2856 cloudy column(s) of 16384, top max 1554 engine m (12.4 km real), 86 column(s) above the tropopause (1375 engine m = 11.0 km real), ceiling 1625 engine m (13.0 km real)
 adapter: NVIDIA GeForce RTX 2070 SUPER (Vulkan), target format Bgra8UnormSrgb, drawn at 4x samples
 camera orthographic, half-height 900 engine m (7.2 km real) on the sun's side; tower top projects to y = 50.1 px, the tropopause line at the tower axis to y = 97.5 px (47.4 px above the line)
-octree: 58939 cells, 15433 records, 15433 origins, rung 0.5 m, 0 clipped; domain corner [-15232.0, -7424.0, -11264.0]; vertical margin 7406 m, horizontal margins 4096 / 4160 m
+octree: 62491 cells, 15673 records, 15673 origins, rung 0.5 m, 0 clipped; domain corner [-15232.0, -7424.0, -11264.0]; vertical margin 7406 m, horizontal margins 4096 / 4160 m
 tropopause marker: 320 orange pixel(s) at 1375 engine m (11.0 km real)
 wrote docs/baselines/cloud-storm.png
