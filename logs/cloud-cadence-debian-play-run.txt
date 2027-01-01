@@ -67,3 +67,31 @@ The field is 16.4-28.9 s of it; the tree is 0.14-0.69 s. It runs **off the frame
   box.** On this box the cloud derivation costs 25.6 s (run 1 middle cadences; 25.8 s run 2 mean)
   per 20-tick cadence against a 1.0 s cadence period, 16-45x over budget. This is a reading of this
   binary on this box (GTX 1060 6GB, Vulkan, 8 worker threads); no other box was measured here.
+## Addendum 2027-01-01 — was the cloud drawn at all? Yes, from 45.5 s, and the worker never caught up
+
+Measured from run2.out (same binary, same env, SHPLOINGUS_TICK=108000, eye 5000,900,-700 pitch 12).
+Frames are capture2/f-0001..f-1167.ppm, 1280x720, wall clock in capture2/frames.tsv.
+
+* **First cloud on screen at tick 108690, wall 45.5 s.** The cloud worker's first derivation
+  (`t108000`, 45 472.7 ms) is logged at run2.out:2909 and the status line switches from
+  `0 cloud rect(s)` to `18418 cloud rect(s)` at run2.out:2924, at frame 464 (tick 108690).
+  Over the left-sky window (x 60..360, y 330..470, 4 px steps) the pixel luminance std goes
+  13.49 -> 13.83 (f-0455) -> 15.16 (f-0464) -> 22.59 (f-0476) and holds at 22.7 through f-1167.
+  That ramp is exactly one cadence of 20 ticks: `fade_weight` reaches 1 at 20 ticks
+  (cloud_cubes.rs:275, cadence_ticks = Cadence::Sediment.period_ticks() = 20). At the measured
+  15.2 ticks/s a cadence is 1.32 s wall, hence ticks 108690..108710 = frames 464..476.
+  Before f-0464 the sky is the smooth gradient (std 13.5, identical to f-0235/f-0519 centre).
+* **The later trees joined as new rect counts, not as a visible jump.** Status line: 18418 ->
+  36320 rect(s) at run2.out:3888 (near tick 109219) -> 36047 at run2.out:4341 (near tick 109490).
+  The left-sky std stays ~22.7 across both, so the second and third trees are a cross-fade of
+  nearly the same picture at this eye, not a pop.
+* **The worker never caught up, so the picture is always the first tree's sky.** Six derivations
+  were logged in 103 s of play: t108000 (45.5 s), t108020 (29.3 s), t108040 (24.5 s),
+  t108060 (23.1 s), t108080 (16.6 s), t108100 (15.9 s). By the end of the run the clock was at
+  109570, i.e. 73 cadences had fallen due while the worker had finished six of them (t108000
+  ..t108100, the last 1470 ticks = 73.5 cadences stale). A 20-tick cadence at 15.2 ticks/s is
+  1.32 s wall; the median derivation is 23.8 s, about 18x its period.
+* This addendum corrects any reading that took the early frames (f-0001..f-0463) as the whole
+  run: the sky is empty for the first 45.5 s because the first tree is still being derived, and
+  the cloud is visible (left of frame at this eye) for the rest of the run. The 25.6 s/cadence
+  verdict in the body above is unchanged.
