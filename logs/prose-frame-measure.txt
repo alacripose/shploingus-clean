@@ -6440,27 +6440,27 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1189:1
+    --> crates\voxel-shapers\src\clouds.rs:1209:1
      |
-1189 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1209 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1234:5
+    --> crates\voxel-shapers\src\clouds.rs:1254:5
      |
-1234 |     pub kind: CloudKind,
+1254 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1237:5
+    --> crates\voxel-shapers\src\clouds.rs:1257:5
      |
-1237 |     pub base_m: f64,
+1257 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1238:5
+    --> crates\voxel-shapers\src\clouds.rs:1258:5
      |
-1238 |     pub top_m: f64,
+1258 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -11324,7 +11324,7 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-package` (lib test) generated 340 warnings
-    Finished `test` profile [optimized] target(s) in 17.25s
+    Finished `test` profile [optimized] target(s) in 17.94s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-package/534b3ad2325d5228\out\voxel_package-534b3ad2325d5228.exe)
 
 running 1 test
@@ -11360,5 +11360,5 @@ voxel-mcp	7	17	24
 shploingus	28	24	52
 test census::tests::the_prose_frame_prints_every_crates_share_so_the_numbers_are_a_reading ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 393 filtered out; finished in 0.55s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 393 filtered out; finished in 0.57s
 

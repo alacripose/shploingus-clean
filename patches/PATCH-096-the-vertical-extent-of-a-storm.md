@@ -48,11 +48,19 @@ existed**. Midnight was the same, 914 engine m = 7.3 km real.
   from the nearest tower.
 * The **base is unchanged**: a tower's base is still its own surface LCL (the storm raises the
   top, not the base).
+* **The anvil distance is measured on the model's own core lattice** (owner ruling 2027-01-01):
+  `nearest_storm_core_m` scans the fixed 6 km real-step lattice inside `ANVIL_RADIUS_M` and
+  returns the minimum engine-metre distance to a tower core; `storm_core_distance_m` exposes it,
+  the unit test and `cloud-profile` both read it instead of a display grid, so every anvil
+  column reads at most 30 km real.
 
 `crates/voxel-shapers/examples/cloud-profile.rs` now measures vertical extent, depth, Cb tower
 cores, deep columns without anvil, anvil columns, the anvil footprint against the core, and the
 maximum onset. Its envelope line states the reason for the raised anvil columns in the same line:
-*anvil columns sit outside the low cumulonimbus base band* (owner accepted the reading).
+*anvil columns sit outside the low cumulonimbus base band* (owner accepted the reading). Beside
+the cumulonimbus count it also prints why the 18 deep columns carry no anvil (owner ruling
+2027-01-01): *the deep columns without anvil sit outside the 30 km real anvil radius*; they stay
+counted as cumulonimbus, because a deep tower that has not spread is a real cloud.
 `clouds::is_storm_core` exposes the tower-core predicate for that measurement.
 
 `crates/voxel-client/src/cloud_cubes.rs` brackets the ceiling at
@@ -78,7 +86,9 @@ After: `logs/cloud-after-vertical.txt`.
 | anvil columns (Cb base ≥ 6 km real AGL) | 0 | 4 |
 | anvil top | — | 1 482 engine m = 11.9 km real |
 | anvil footprint vs tower core | — | 0.4× the core |
-| farthest anvil column from a core (profile grid) | — | 3 824 engine m = 30.6 km real (within the 30 km real radius by construction; the 2 km-real profile grid misses off-grid cores) |
+| farthest anvil column from a core (profile grid, superseded) | — | 3 824 engine m = 30.6 km real (the 2 km-real display grid misses off-grid cores) |
+| farthest anvil column from a core (model's own core lattice) | — | **3 750 engine m = 30.0 km real** (owner ruling 2027-01-01: measured on the model's own search lattice at 6 km real steps, not the profile grid; `clouds::storm_core_distance_m`) |
+| anvil footprint vs tower core at the field's own 64 m columns (tallest tower, renderer check) | — | 51 anvil columns within the 30 km real radius, nearest 741 engine m = 5.9 km real, farthest 3 534 engine m = 28.3 km real |
 | base range (engine m) | 66 … 824, mean 432 | 66 … 1 339, mean 436 |
 | genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 |
 | inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band |
@@ -95,6 +105,38 @@ The tower bases stay at their own LCL (asserted by the new test
 deeper than 8 km real with a top above the tropopause and an anvil layer aloft). Midnight is a
 layered regime in this model and stays unchanged: 0 cumulus, 0 Cb, top 914 engine m = 7.3 km real.
 
+# The picture
+
+`crates/voxel-client/examples/cloud-storm-shot.rs` renders the same profile offscreen from the
+model's own data (`cargo run --offline -p voxel-client --example cloud-storm-shot`, no window) and
+writes **`docs/baselines/cloud-storm.png`**. Same seed 2468, `Config::default()`, noon
+(`TICKS_PER_DAY / 2`), same `CloudField::sample` and `CloudCubes::build` octree, drawn by the game's
+own `WorldPipeline` into a 960 × 540 BGRA8 render target at 4× MSAA on the RTX 2070 SUPER
+(Vulkan), then read back and saved as PNG. The camera is the map's own orthographic kind, a side
+elevation from the sun's side at half-height 900 engine m = 7.2 km real, so a cloud's width on the
+picture is its real width. The **dashed orange line** is drawn over the pixels at the model's own
+`TROPOPAUSE_M` (1 375 engine m = 11.0 km real) in the tallest tower core's plane; it is a reference
+marker derived from the model constant and the camera projection, not cloud data.
+
+What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
+
+1. **The storm top stands above the flat tropopause layer.** The tallest tower core sits at
+   (−7 000, −3 000) with its top at 1 533 engine m = 12.3 km real; the tallest cloud in the field
+   is 1 554 engine m = 12.4 km real; the ceiling is 1 625 engine m = 13.0 km real. In the frame's
+   own projection the tower top lands at y = 50.1 px and the tropopause line at the tower axis at
+   y = 97.5 px — the tower's tip is **47.4 px above the orange line**, and the picture shows the
+   spire crossing the line. 10 cloudy columns rise above the tropopause.
+2. **The anvil spreads wider than the tower.** Around the tallest tower the 64 m cloud columns
+   carry 51 anvil columns inside the 30 km real radius (75 in the whole field, spanning
+   7 936 × 6 592 engine m), from 741 engine m = 5.9 km real at the nearest to 3 534 engine m =
+   28.3 km real at the farthest — a halo wider than the single-column tower core. The picture
+   shows the elevated anvil blocks flanking the narrow centre spire just below the orange line.
+3. **No cloud is cut off at an octree boundary.** `cubes.clipped = 0`; the octree domain corner
+   is (−15 232, −7 424, −11 264) engine m with **7 406 engine m** of vertical margin above the
+   tallest cloud and **4 096 / 4 160 engine m** of horizontal margin to the nearest domain face;
+   the picture shows every cloud closed inside the frame of the sky, with no cloud touching any
+   octree face.
+
 # Checks
 
 | check | result |
@@ -102,7 +144,8 @@ layered regime in this model and stays unchanged: 0 cumulus, 0 Cb, top 914 engin
 | `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed (`logs/clouds-tests.txt`) |
 | `cargo test --offline -p voxel-client --lib -- cloud_cubes:: cloud_field::` | 28 passed, 0 failed (`logs/client-cloud-tests.txt`) |
 | `cargo test --offline -p voxel-package --lib -- census::tests::the_prose_frame_prints --nocapture` | pass; plain comment share `voxel-shapers` 12 (ceiling 12), `voxel-client` 14 (ceiling 16) (`logs/prose-frame-measure.txt`) |
-| radius rule measurement | `logs/cloud-after-radius.txt` (before radius: `logs/cloud-after-vertical.txt`) |
+| radius rule measurement | `logs/cloud-after-radius.txt` (before radius: `logs/cloud-after-vertical.txt`; lattice measure: `logs/cloud-after-lattice.txt`) |
+| renderer check | `cargo run --offline -p voxel-client --example cloud-storm-shot` exit 0, wrote `docs/baselines/cloud-storm.png`; output in `logs/cloud-storm-shot.txt` |
 
 Development contract: `F:/Documents/civilians/contracts/development_contract.md` rev 1.2,
 content identity `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` — measured

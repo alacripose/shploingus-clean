@@ -6440,27 +6440,27 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1189:1
+    --> crates\voxel-shapers\src\clouds.rs:1209:1
      |
-1189 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1209 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1234:5
+    --> crates\voxel-shapers\src\clouds.rs:1254:5
      |
-1234 |     pub kind: CloudKind,
+1254 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1237:5
+    --> crates\voxel-shapers\src\clouds.rs:1257:5
      |
-1237 |     pub base_m: f64,
+1257 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1238:5
+    --> crates\voxel-shapers\src\clouds.rs:1258:5
      |
-1238 |     pub top_m: f64,
+1258 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -9279,19 +9279,19 @@ warning: missing documentation for a function
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-shapers` (lib test) generated 517 warnings
-    Finished `test` profile [optimized] target(s) in 0.58s
+    Finished `test` profile [optimized] target(s) in 0.56s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-shapers/be89b719fa3b8e35\out\voxel_shapers-be89b719fa3b8e35.exe)
 
 running 15 tests
 test clouds::tests::a_parcel_cools_to_its_dew_point_at_the_lcl ... ok
+test clouds::tests::the_ten_genera_are_the_guides_ten_and_carry_their_abbreviations ... ok
+test clouds::tests::the_envelopes_are_the_guides_own_altitudes ... ok
 test clouds::tests::the_kinds_follow_the_pdf_rules ... ok
 test clouds::tests::a_day_column_makes_cumulus_and_a_midnight_column_never_does ... ok
 test clouds::tests::the_saturation_relation_matches_the_published_values ... ok
-test clouds::tests::the_envelopes_are_the_guides_own_altitudes ... ok
 test clouds::tests::the_model_is_deterministic_and_stores_nothing ... ok
-test clouds::tests::the_dew_point_inverts_the_saturation_relation ... ok
-test clouds::tests::the_ten_genera_are_the_guides_ten_and_carry_their_abbreviations ... ok
 test clouds::tests::the_tropopause_falls_from_the_tropics_to_the_poles ... ok
+test clouds::tests::the_dew_point_inverts_the_saturation_relation ... ok
 test clouds::tests::the_rain_fill_is_bounded_by_the_lattice_and_lives_below_the_cloud ... ok
 test clouds::tests::cloud_at_agrees_with_the_column_it_was_built_from ... ok
 test clouds::tests::every_raining_column_is_cloudy ... ok
@@ -9299,5 +9299,5 @@ test clouds::tests::a_clouds_genus_is_its_own_base_and_top_band_and_never_the_sh
 test clouds::tests::a_huge_storm_makes_a_cumulonimbus_tower_and_an_anvil_layer_aloft ... ok
 test clouds::tests::a_fronts_shield_is_high_and_thin_far_ahead_and_deep_and_low_at_its_core ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.56s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.54s
 

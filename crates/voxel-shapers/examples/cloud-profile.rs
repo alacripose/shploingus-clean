@@ -101,8 +101,7 @@ fn main() {
         let mut cb_tower = 0usize;
         let mut cb_deep = 0usize;
         let mut cb_anvil = 0usize;
-        let mut tower_pts: Vec<(f64, f64)> = Vec::new();
-        let mut anvil_pts: Vec<(f64, f64)> = Vec::new();
+        let mut anvil_core_far = 0.0f64;
         let mut anvil_xmin = f64::INFINITY;
         let mut anvil_xmax = f64::NEG_INFINITY;
         let mut anvil_zmin = f64::INFINITY;
@@ -154,10 +153,11 @@ fn main() {
                             anvil_zmin = anvil_zmin.min(z);
                             anvil_zmax = anvil_zmax.max(z);
                             anvil_top_max = anvil_top_max.max(column.top_m);
-                            anvil_pts.push((x, z));
+                            if let Some(distance) = clouds::storm_core_distance_m(&spec, x, z, tick) {
+                                anvil_core_far = anvil_core_far.max(distance);
+                            }
                         } else if clouds::is_storm_core(&spec, x, z, tick) {
                             cb_tower += 1;
-                            tower_pts.push((x, z));
                         } else {
                             cb_deep += 1;
                         }
@@ -185,27 +185,21 @@ fn main() {
                 top_max,
                 top_max * 8.0 / 1000.0
             );
+            let deep_note = if cb_deep > 0 {
+                " — the deep columns without anvil sit outside the 30 km real anvil radius"
+            } else {
+                ""
+            };
             println!(
-                "  cumulonimbus: {cb_tower} tower core(s), {cb_deep} deep column(s) without anvil, {cb_anvil} anvil column(s) (base above {} m AGL above datum)",
+                "  cumulonimbus: {cb_tower} tower core(s), {cb_deep} deep column(s) without anvil, {cb_anvil} anvil column(s) (base above {} m AGL above datum){deep_note}",
                 HIGH_BASE_AGL_M
             );
             if cb_tower > 0 && cb_anvil > 0 {
-                // How far the anvil reaches beyond the tower core: the footprint ratio, and the
-                // largest distance from an anvil column to the nearest tower column.
-                let farthest = anvil_pts
-                    .iter()
-                    .map(|&(ax, az)| {
-                        tower_pts
-                            .iter()
-                            .map(|&(tx, tz)| ((ax - tx).powi(2) + (az - tz).powi(2)).sqrt())
-                            .fold(f64::INFINITY, f64::min)
-                    })
-                    .fold(0.0f64, f64::max);
                 println!(
-                    "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower core(s) ({:.1}× the core), reaching {:.0} m ({:.1} km real) from the nearest tower core on this grid",
+                    "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower core(s) ({:.1}× the core); farthest anvil column {:.0} m ({:.1} km real) from a tower core on the model's core lattice (radius 30 km real)",
                     cb_anvil as f64 / cb_tower as f64,
-                    farthest,
-                    farthest * 8.0 / 1000.0
+                    anvil_core_far,
+                    anvil_core_far * 8.0 / 1000.0
                 );
             }
             if cb_anvil > 0 {

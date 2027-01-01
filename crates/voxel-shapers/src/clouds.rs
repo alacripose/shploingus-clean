@@ -1150,16 +1150,20 @@ fn column_state_with(
     }
 }
 
-/// **Whether a storm's tower core lies within [`ANVIL_RADIUS_M`] of this column.**
+/// **The distance from this column to the nearest storm tower core on the anvil search
+/// lattice, in engine metres** (×8 = real metres), or `None` when no sampled core lies
+/// within [`ANVIL_RADIUS_M`].
 ///
 /// The anvil is tied to a tower, not to the onset field alone: a fixed lattice of samples
 /// at [`ANVIL_SEARCH_STEP_M`] inside the radius is asked whether that column is a tower
 /// core (`allow_anvil = false` gives its own pre-anvil state, so this cannot recurse).
-/// The loop returns at the first core it finds, so an anvil column within reach of several
-/// towers costs only the distance to the nearest sampled one.
-fn near_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
+/// The measurement every anvil column's spread is reported against is this number, not a
+/// coarser display grid, so an anvil column inside the declared radius always reads at
+/// most [`ANVIL_RADIUS_M`].
+fn nearest_storm_core_m(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<f64> {
     let steps = (ANVIL_RADIUS_M / ANVIL_SEARCH_STEP_M).floor() as i32;
     let radius2 = ANVIL_RADIUS_M * ANVIL_RADIUS_M;
+    let mut nearest: Option<f64> = None;
     for iz in -steps..=steps {
         for ix in -steps..=steps {
             if ix == 0 && iz == 0 {
@@ -1167,15 +1171,31 @@ fn near_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
             }
             let dx = ix as f64 * ANVIL_SEARCH_STEP_M;
             let dz = iz as f64 * ANVIL_SEARCH_STEP_M;
-            if dx * dx + dz * dz > radius2 {
+            let distance2 = dx * dx + dz * dz;
+            if distance2 > radius2 {
+                continue;
+            }
+            if nearest.is_some_and(|best| best <= distance2.sqrt()) {
                 continue;
             }
             if column_state_with(spec, x + dx, z + dz, tick, false).tower {
-                return true;
+                nearest = Some(distance2.sqrt());
             }
         }
     }
-    false
+    nearest
+}
+
+/// Whether a storm's tower core lies within [`ANVIL_RADIUS_M`] of this column.
+fn near_storm_core(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> bool {
+    nearest_storm_core_m(spec, x, z, tick).is_some()
+}
+
+/// The distance from this column to the nearest storm tower core on the model's own
+/// anvil search lattice, in engine metres (×8 = real metres), if one lies within
+/// [`ANVIL_RADIUS_M`].
+pub fn storm_core_distance_m(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<f64> {
+    nearest_storm_core_m(spec, x, z, tick)
 }
 
 /// Whether this column's own updraft reaches its storm's anvil level — a tower core.
@@ -1674,8 +1694,7 @@ mod tests {
         let mut anvils = 0usize;
         let mut highest = 0.0f64;
         let mut deepest = 0.0f64;
-        let mut tower_pts: Vec<(f64, f64)> = Vec::new();
-        let mut anvil_pts: Vec<(f64, f64)> = Vec::new();
+        let mut farthest_anvil_from_core = 0.0f64;
         for i in 0..81 {
             for j in 0..81 {
                 let x = i as f64 * 250.0 - 10_000.0;
@@ -1690,8 +1709,11 @@ mod tests {
                 let base_agl = column.base_m - ground;
                 if base_agl >= HIGH_CLOUD_BASE_M {
                     anvils += 1;
-                    anvil_pts.push((x, z));
                     assert!(column.top_m > column.base_m);
+                    let distance = storm_core_distance_m(&spec, x, z, noon())
+                        .expect("an anvil column has a tower core within the radius");
+                    assert!(distance <= ANVIL_RADIUS_M + 1e-9);
+                    farthest_anvil_from_core = farthest_anvil_from_core.max(distance);
                 } else {
                     let air = surface_air(&spec, x, z, noon());
                     assert!(
@@ -1701,7 +1723,6 @@ mod tests {
                     );
                     if column_state(&spec, x, z, noon()).tower {
                         towers += 1;
-                        tower_pts.push((x, z));
                         deepest = deepest.max(column.top_m - column.base_m);
                         highest = highest.max(column.top_m);
                     }
@@ -1710,16 +1731,7 @@ mod tests {
         }
         assert!(towers > 0, "the world's biggest storm made no cumulonimbus tower");
         assert!(anvils > 0, "the storm made no anvil layer aloft");
-        for &(ax, az) in &anvil_pts {
-            let nearest = tower_pts
-                .iter()
-                .map(|&(tx, tz)| ((ax - tx).powi(2) + (az - tz).powi(2)).sqrt())
-                .fold(f64::INFINITY, f64::min);
-            assert!(
-                nearest <= ANVIL_RADIUS_M + 300.0,
-                "an anvil column at ({ax}, {az}) is {nearest} m from the nearest tower, outside the 30 km real radius"
-            );
-        }
+        assert!(farthest_anvil_from_core <= ANVIL_RADIUS_M + 1e-9);
         assert!(
             deepest > CUMULONIMBUS_TOP_M,
             "the deepest tower is {deepest} m, below the guide's 8 km band"
