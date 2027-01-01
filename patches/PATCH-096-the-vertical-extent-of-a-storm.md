@@ -83,6 +83,28 @@ ceiling.
 
 `docs/baselines/atmosphere.json`: the deepest cloud transmittance row moved **0.516 → 0.264**
 with its reason, because the deepest column is now a cumulonimbus tower with a deeper water path.
+The median row moved **0.978 → 0.968** with its reason when the midnight regime was corrected and
+the anvil was allowed over stratus columns (below).
+
+* **Night storms stay possible** (owner ruling 2027-01-01, correcting answer 5). Storm strength is
+  now computed with the **same formula and the same sourced inputs as noon** (onset ramp from
+  `COLD_FRONT_ONSET` to `STORM_ONSET` × near-surface relative humidity) for every column; at
+  night (`heating < CUMULUS_HEATING`) a column with `storm ≥ ANVIL_STORM_MIN = 0.25` becomes
+  convective cloud, and its lift uses the same `STORM_LIFT_M` term. The night keeps its own
+  cooling and stability: the cooled surface parcel from `surface_air` gives the night LCL, the
+  thermal term is zero (no sun), and orographic and synoptic lift are unchanged. **Source recorded
+  beside the numbers:** Geerts et al. 2017, *The 2015 Plains Elevated Convection at Night Field
+  Project*, Bull. Amer. Meteor. Soc. 98(4), doi:10.1175/BAMS-D-15-00257.1 (central Great Plains
+  nocturnal precipitation maximum from MCSs, elevated convection above a stable boundary layer);
+  NOAA, *Noaa scientists tackle mystery of nighttime thunderstorms*, 2015-05-20; Squitieri et al.,
+  SPC derecho climatology (derechos peak late afternoon/evening and dissipate overnight).
+* **The anvil passes over low stratus columns** (owner ruling 2027-01-01): a stratus column within
+  the anvil's reach keeps its own low stratus base and is not lifted to the anvil; the anvil layer
+  is added over it at anvil height by raising its top to the storm ceiling (same taper and radius).
+  This model carries one cloud layer per column, so the column spans stratus base to anvil top and
+  does not draw two separated layers with clear air between. Noon tower, anvil-column and deep
+  counts do not change; columns above the tropopause in the field's 64 m grid move from 86 to
+  176 because stratus columns now reach the storm ceiling as well.
 
 # The numbers
 
@@ -103,8 +125,32 @@ After: `logs/cloud-after-vertical.txt`.
 | farthest anvil column from a core (model's own core lattice) | — | **3 750 engine m = 30.0 km real** | **3 354 engine m = 26.8 km real** (inside the 30 km real radius) |
 | anvil footprint at the field's own 64 m columns (tallest tower, renderer check) | — | 51 within the radius, nearest 741 engine m = 5.9 km real, farthest 3 534 engine m = 28.3 km real | 185 within the radius (218 in the field), **nearest 122 engine m = 1.0 km real**, farthest 3 741 engine m = 29.9 km real |
 | base range (engine m) | 66 … 824, mean 432 | 66 … 1 339, mean 436 | 66 … 1 437, mean 521 |
-| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 | `Cb` 107, `Cu` 152 (of 1 196 cloudy) |
-| inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band | 703 / 1 196 (58 %); same reason |
+| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 | `Cb` 107, `Cu` 152 (of 1 196 cloudy) | `Cb` 107, `Cu` 152 after the night/stratus change; `Cc` 17, `Cs` 21 |
+| inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band | 627 / 1 196 (52 %) after stratus tops reach the anvil ceiling; same reason |
+
+## Midnight, before and after (seed 2468, `Config::default()`, 20 km square, `logs/cloud-night.txt`)
+
+| at midnight | before (layered only) | now (night storms allowed) |
+|---|---|---|
+| cumulus columns | 0 | 42 |
+| cumulonimbus tower cores | 0 | 10 |
+| deep columns without anvil | 0 | 7 (all outside the 30 km real radius) |
+| anvil columns (Cb base ≥ 6 km real AGL) | 0 | 14 |
+| anvil footprint vs tower core | — | 1.4× the core |
+| farthest anvil column from a core (core lattice) | — | 572 engine m = 4.6 km real |
+| tallest cloud top | 914 engine m = **7.3 km real** | 1 528 engine m = **12.2 km real** |
+| deepest column | 562 engine m = 4.5 km real | 1 474 engine m = **11.8 km real** |
+| anvil top | — | 1 486 engine m = 11.9 km real |
+| genera | `Cu` 0, no `Cb` | `Cb` 31, `Cu` 11, `Ns` 655 |
+
+Source for the night regime, recorded here beside these numbers: Geerts et al. 2017, *The 2015 Plains
+Elevated Convection at Night Field Project*, Bull. Amer. Meteor. Soc. 98(4),
+doi:10.1175/BAMS-D-15-00257.1 (abstract: central Great Plains nocturnal precipitation maximum
+from organized MCSs, elevated convection above a stable boundary layer); NOAA, *Noaa scientists
+tackle mystery of nighttime thunderstorms*, 2015-05-20; Squitieri et al., SPC derecho climatology
+(most derechos peak late afternoon or early evening and dissipate overnight). The noon regime and
+the guide's frontal shield rule by day are unchanged; at night an elevated storm may sit above a
+warm-front shield, so the shield test asserts its no-Cb rule by day only.
 
 For comparison, the same model **before** the 30 km real core radius made 39 anvil columns
 with a 3.9× footprint whose farthest column was 10 308 engine m = 82.5 km real from the nearest
@@ -152,8 +198,10 @@ What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
    to 3 741 engine m = 29.9 km real at the farthest — a sheet that starts at the spire, grows
    outward and thins to zero at the radius (depth × `1 − d / 30 km real`), wider than the
    single-column tower core. The picture shows the elevated anvil blocks attached to the centre
-   spire just below the orange line and thinning away to both sides; 86 columns rise above the
-   tropopause.
+   spire just below the orange line and thinning away to both sides, and now covering the low
+   stratus columns too so the storm's high cloud has no gaps; 176 columns rise above the
+   tropopause (was 86 before the stratus pass-over; stratus keeps its low base and gains the
+   anvil as its top).
 3. **No cloud is cut off at an octree boundary.** `cubes.clipped = 0`; the octree domain corner
    is (−15 232, −7 424, −11 264) engine m with **7 406 engine m** of vertical margin above the
    tallest cloud and **4 096 / 4 160 engine m** of horizontal margin to the nearest domain face;
@@ -164,11 +212,12 @@ What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
 
 | check | result |
 |---|---|
-| `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed (`logs/clouds-tests.txt`); the cumulonimbus test now also asserts an anvil column touches a tower core within the 2 km real joint reach |
-| `cargo test --offline -p voxel-client --lib -- cloud_cubes:: cloud_field::` | 28 passed, 0 failed (`logs/client-cloud-tests.txt`) |
+| `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed (`logs/clouds-tests.txt`); the cumulonimbus test asserts an anvil column touches a tower core within the 2 km real joint reach, and the night test now asserts a midnight storm cloud exists instead of forbidding one |
+| `cargo test --offline -p voxel-client --lib -- cloud_cubes:: cloud_field::` | 28 passed, 0 failed (`logs/client-cloud-tests.txt`); the first run failed on the old median atmosphere row 0.978, the row moved to 0.968 with its reason, and the full suite passed on re-run (`logs/client-cloud-tests-baseline.txt` is the isolated pass) |
 | `cargo test --offline -p voxel-package --lib -- census::tests::the_prose_frame_prints --nocapture` | pass; plain comment share `voxel-shapers` 12 (ceiling 12), `voxel-client` 14 (ceiling 16) (`logs/prose-frame-measure.txt`) |
 | radius rule measurement | `logs/cloud-after-radius.txt` (before radius: `logs/cloud-after-vertical.txt`; lattice measure: `logs/cloud-after-lattice.txt`) |
 | continuous sheet measurement | `logs/cloud-after-continuous.txt` (after the anvil shape change, before `logs/cloud-after-lattice.txt`) |
+| night regime and stratus pass-over measurement | `logs/cloud-night.txt` (noon and midnight after this change) |
 | renderer check | `cargo run --offline -p voxel-client --example cloud-storm-shot` exit 0, wrote `docs/baselines/cloud-storm.png`; output in `logs/cloud-storm-shot.txt` (same camera, 960 × 540, 4× MSAA, orthographic half-height 900 engine m, sun side) |
 
 Development contract: `F:/Documents/civilians/contracts/development_contract.md` rev 1.2,

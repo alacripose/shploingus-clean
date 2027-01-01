@@ -6440,27 +6440,27 @@ warning: missing documentation for a struct field
     |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a function
-    --> crates\voxel-shapers\src\clouds.rs:1284:1
+    --> crates\voxel-shapers\src\clouds.rs:1316:1
      |
-1284 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
+1316 | pub fn cloud_column(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> Option<CloudColumn> {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1329:5
+    --> crates\voxel-shapers\src\clouds.rs:1361:5
      |
-1329 |     pub kind: CloudKind,
+1361 |     pub kind: CloudKind,
      |     ^^^^^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1332:5
+    --> crates\voxel-shapers\src\clouds.rs:1364:5
      |
-1332 |     pub base_m: f64,
+1364 |     pub base_m: f64,
      |     ^^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
-    --> crates\voxel-shapers\src\clouds.rs:1333:5
+    --> crates\voxel-shapers\src\clouds.rs:1365:5
      |
-1333 |     pub top_m: f64,
+1365 |     pub top_m: f64,
      |     ^^^^^^^^^^^^^^
 
 warning: missing documentation for a struct field
@@ -10001,6 +10001,72 @@ warning: missing documentation for a constant
 90 | pub const DEFAULT_OZONE_ATM_CM: f64 = 0.35;
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:113:17
+    |
+113 |     NonFinite { what: &'static str, value: f64 },
+    |                 ^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> crates\voxel-light\src\lib.rs:2:9
+    |
+  2 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:113:37
+    |
+113 |     NonFinite { what: &'static str, value: f64 },
+    |                                     ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:115:16
+    |
+115 |     Negative { what: &'static str, value: f64 },
+    |                ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates\voxel-light\src\solver.rs:115:36
+    |
+115 |     Negative { what: &'static str, value: f64 },
+    |                                    ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:81:18
+   |
+81 |     BadVersion { found: u16, expected: u16 },
+   |                  ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:81:30
+   |
+81 |     BadVersion { found: u16, expected: u16 },
+   |                              ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:83:16
+   |
+83 |     BadCount { found: u16, expected: u16 },
+   |                ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:83:28
+   |
+83 |     BadCount { found: u16, expected: u16 },
+   |                            ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:87:24
+   |
+87 |     UnknownTransport { index: usize, class: u8 },
+   |                        ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates\voxel-light\src\spectra.rs:87:38
+   |
+87 |     UnknownTransport { index: usize, class: u8 },
+   |                                      ^^^^^^^^^
+
 warning: missing documentation for an associated constant
   --> crates\voxel-ui\src\lib.rs:68:5
    |
@@ -10943,76 +11009,10 @@ warning: missing documentation for an associated constant
 1986 |     pub const ALL: [Corner; 4] = [Corner::TopStart, Corner::TopEnd, Corner::BottomStart, Corner::BottomEnd];
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:113:17
-    |
-113 |     NonFinite { what: &'static str, value: f64 },
-    |                 ^^^^^^^^^^^^^^^^^^
-    |
-note: the lint level is defined here
-   --> crates\voxel-light\src\lib.rs:2:9
-    |
-  2 | #![warn(missing_docs)]
-    |         ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:113:37
-    |
-113 |     NonFinite { what: &'static str, value: f64 },
-    |                                     ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:115:16
-    |
-115 |     Negative { what: &'static str, value: f64 },
-    |                ^^^^^^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-   --> crates\voxel-light\src\solver.rs:115:36
-    |
-115 |     Negative { what: &'static str, value: f64 },
-    |                                    ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:81:18
-   |
-81 |     BadVersion { found: u16, expected: u16 },
-   |                  ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:81:30
-   |
-81 |     BadVersion { found: u16, expected: u16 },
-   |                              ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:83:16
-   |
-83 |     BadCount { found: u16, expected: u16 },
-   |                ^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:83:28
-   |
-83 |     BadCount { found: u16, expected: u16 },
-   |                            ^^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:87:24
-   |
-87 |     UnknownTransport { index: usize, class: u8 },
-   |                        ^^^^^^^^^^^^
-
-warning: missing documentation for a struct field
-  --> crates\voxel-light\src\spectra.rs:87:38
-   |
-87 |     UnknownTransport { index: usize, class: u8 },
-   |                                      ^^^^^^^^^
-
 warning: `voxel-stream` (lib) generated 22 warnings
 warning: `voxel-appearance` (lib) generated 54 warnings
-warning: `voxel-ui` (lib) generated 156 warnings
 warning: `voxel-light` (lib) generated 10 warnings
+warning: `voxel-ui` (lib) generated 156 warnings
 warning: missing documentation for a struct field
   --> crates\voxel-package\src\lib.rs:98:14
    |
@@ -13446,7 +13446,6 @@ warning: missing documentation for a method
 
 warning: `voxel-package` (lib) generated 340 warnings
 warning: `voxel-work` (lib) generated 61 warnings
-   Compiling voxel-client v0.1.0 (C:\Users\ala\Documents\shploingus-clean\lives\tovah-cloud-towers\crates\voxel-client)
 warning: unused import: `address_at`
     --> crates\voxel-client\src\renderer.rs:1135:30
      |
@@ -15098,38 +15097,40 @@ warning: missing documentation for a method
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: `voxel-client` (lib test) generated 269 warnings (run `cargo fix --lib -p voxel-client --tests` to apply 13 suggestions)
-    Finished `test` profile [optimized] target(s) in 24.33s
+    Finished `test` profile [optimized] target(s) in 0.69s
      Running unittests src\lib.rs (F:/shploingus-target\debug\build\voxel-client/d2f2d5b6718a912c\out\voxel_client-d2f2d5b6718a912c.exe)
 
 running 28 tests
-test cloud_cubes::tests::a_tree_that_shares_its_predecessors_cadence_tick_still_dissolves ... ok
 test cloud_cubes::tests::the_fade_is_phase_locked_to_the_cadence_that_derives_the_tree ... ok
-test cloud_cubes::tests::the_ladder_coarsens_with_distance_and_is_floored_and_capped ... ok
 test cloud_cubes::tests::every_cloud_rung_is_the_surface_ladders_rung ... ok
+test cloud_cubes::tests::a_tree_that_shares_its_predecessors_cadence_tick_still_dissolves ... ok
+test cloud_cubes::tests::the_ladder_coarsens_with_distance_and_is_floored_and_capped ... ok
 test cloud_cubes::tests::the_side_rides_the_sign_and_the_fade_interpolates_opacity ... ok
 test cloud_field::tests::the_cloud_lattice_is_stated_in_chunks_and_is_not_the_chunk_lattice ... ok
 test cloud_field::tests::the_field_can_be_asked_between_its_own_texels ... ok
 test cloud_field::tests::the_kind_encoding_is_injective_over_every_kind ... ok
 test cloud_cubes::tests::a_clear_field_draws_nothing ... ok
 test cloud_cubes::tests::the_cells_edge_is_fainter_than_its_core ... ok
-test cloud_cubes::tests::the_tree_spans_the_atmosphere_and_subdivides_only_where_the_water_crosses_the_cut ... ok
 test cloud_field::tests::the_profile_is_zero_outside_the_layer ... ok
+test cloud_cubes::tests::the_tree_spans_the_atmosphere_and_subdivides_only_where_the_water_crosses_the_cut ... ok
 test cloud_cubes::tests::a_cloud_thinner_than_its_own_cells_is_still_drawn ... ok
 test cloud_cubes::tests::the_geometry_is_the_surfaces_rectangles_and_not_the_cells_faces ... ok
 test cloud_cubes::tests::a_wetter_column_is_drawn_as_a_taller_fatter_cloud ... ok
 test cloud_cubes::tests::the_same_field_and_eye_build_the_same_cubes ... ok
 test cloud_cubes::tests::the_drawn_planes_are_faces_of_the_tree_and_do_not_move_with_the_water ... ok
-test cloud_field::tests::the_worlds_own_clouds_are_mostly_transparent ... ok
 test cloud_cubes::tests::the_atmosphere_baseline_is_this_ladder ... ok
+test cloud_field::tests::the_worlds_own_clouds_are_mostly_transparent ... ok
+test cloud_field::tests::the_medium_and_the_closed_form_are_one_law ... ok
 test cloud_field::tests::above_the_cloud_the_beam_is_clear_and_below_it_is_dimmed ... ok
 test cloud_field::tests::equality_ignores_the_measurement ... ok
-test cloud_field::tests::the_medium_and_the_closed_form_are_one_law ... ok
 test cloud_cubes::tests::the_shipped_fields_clouds_are_reported_as_geometry ... ok
 test cloud_field::tests::the_field_is_deterministic_and_the_span_is_four_blocks ... ok
 test cloud_field::tests::the_model_is_asked_on_its_own_lattice_and_the_between_is_interpolated ... ok
 test cloud_field::tests::the_field_is_snapped_to_its_own_columns ... ok
+test cloud_field::tests::the_fill_reports_what_it_costs_the_cadence has been running for over 60 seconds
+test cloud_field::tests::the_stride_is_reported_against_the_full_rate_model has been running for over 60 seconds
 test cloud_field::tests::the_fill_reports_what_it_costs_the_cadence ... ok
 test cloud_field::tests::the_stride_is_reported_against_the_full_rate_model ... ok
 
-test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 636 filtered out; finished in 28.84s
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 636 filtered out; finished in 83.78s
 

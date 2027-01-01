@@ -1061,14 +1061,28 @@ fn column_state_with(
     let sample = weather::sample(spec, x, z, tick);
     let now = weather::precipitation_now(spec, x, z, tick);
     let front = front_at(spec, x, z, tick);
-    let kind = kind_for_column(air.lcl_m, heating, front);
-    let storm = if kind == CloudKind::Cumulus {
+    let mut kind = kind_for_column(air.lcl_m, heating, front);
+    // **Storm strength is the same at night as at noon** (owner ruling 2027-01-01, correcting
+    // answer 5): the same onset ramp from [`COLD_FRONT_ONSET`] to [`STORM_ONSET`] times the
+    // same near-surface relative humidity. Night storms are real: the Great Plains have a
+    // warm-season nocturnal precipitation maximum from mesoscale convective systems and
+    // derechos that build or keep going after dark, and the convection is often elevated over
+    // a stable nocturnal boundary layer (Geerts et al. 2017, *The 2015 Plains Elevated
+    // Convection at Night Field Project*, Bull. Amer. Meteor. Soc. 98(4), doi:10.1175/BAMS-D-15-00257.1;
+    // NOAA, *Noaa scientists tackle mystery of nighttime thunderstorms*, 2015-05-20;
+    // Squitieri et al., SPC derecho climatology). The night's own cooling and stability are
+    // kept: the cooled surface parcel gives the night LCL, the thermal term is zero (no sun),
+    // and an elevated storm needs the same storm strength [`ANVIL_STORM_MIN`] to become
+    // convective cloud above the stable layer.
+    let raw_storm = {
         let ramp = ((now.onset - COLD_FRONT_ONSET) / (STORM_ONSET - COLD_FRONT_ONSET))
             .clamp(0.0, 1.0);
         (ramp * air.relative_humidity.clamp(0.0, 1.0)).clamp(0.0, 1.0)
-    } else {
-        0.0
     };
+    if heating < CUMULUS_HEATING && kind != CloudKind::Fog && raw_storm >= ANVIL_STORM_MIN {
+        kind = CloudKind::Cumulus;
+    }
+    let storm = if kind == CloudKind::Cumulus { raw_storm } else { 0.0 };
     // The synoptic term applies in both regimes: a front lifts air by day and by night.
     let synoptic_m = SYNOPTIC_LIFT_M * now.onset;
     let thermal_m = THERMAL_LIFT_M * heating * air.relative_humidity;
@@ -1076,7 +1090,9 @@ fn column_state_with(
     let lift_m = if air.lcl_m <= FOG_LCL_M {
         // Already saturated at the ground: it is a cloud, and no lift is owed.
         air.lcl_m
-    } else if heating >= CUMULUS_HEATING {
+    } else if heating >= CUMULUS_HEATING || kind == CloudKind::Cumulus {
+        // **Night storms rise on the synoptic ascent and the storm's own lift**, with no
+        // thermal term (the sun is down) and the cooled night LCL from `surface_air`.
         thermal_m + orographic_m + synoptic_m + STORM_LIFT_M * storm
     } else {
         STRATUS_LIFT_M * air.relative_humidity + synoptic_m
@@ -1141,6 +1157,22 @@ fn column_state_with(
                     top_m = ceiling;
                     anvil = true;
                 }
+            }
+        }
+    } else if kind == CloudKind::Stratus && allow_anvil {
+        // **The anvil passes over low stratus** (owner ruling 2027-01-01): the stratus
+        // column keeps its own low base and is not lifted to the anvil; the anvil layer is
+        // added over it at anvil height by raising its top to the storm ceiling. This model
+        // carries one cloud layer per column, so the column spans stratus base to anvil top
+        // rather than drawing two separated layers. The same taper and radius apply.
+        if let Some(distance) = nearest_storm_core_m(spec, x, z, tick) {
+            let reach = (1.0 - distance / ANVIL_RADIUS_M).clamp(0.0, 1.0);
+            let anvil_step = ANVIL_DEPTH_M * (0.5 + 0.5 * raw_storm);
+            let anvil_top_m = tropopause + STORM_OVERSHOOT_M * raw_storm;
+            let anvil_base_m = anvil_top_m - anvil_step * reach;
+            if reach > 0.0 && top_m < anvil_base_m {
+                top_m = anvil_top_m;
+                anvil = true;
             }
         }
     }
@@ -1676,11 +1708,15 @@ mod tests {
                         // ascent is gentle, so no column under one may be a tower. A
                         // stationary front is only a motion description (§11), so what it
                         // makes depends on its lifting strength and is not asserted here.
-                        if front.kind == FrontKind::Warm {
+                        // **At night a warm-front column may carry an elevated storm**
+                        // (owner ruling 2027-01-01, correcting the midnight regime):
+                        // nocturnal convection can sit above the stable layer and the
+                        // warm-front shield, so the shield rule is asserted by day only.
+                        if front.kind == FrontKind::Warm && heating(&spec, tick) >= CUMULUS_HEATING {
                             assert_ne!(
                                 column.genus,
                                 CloudGenus::Cumulonimbus,
-                                "a warm front at ({x}, {z}) made a cumulonimbus"
+                                "a warm front at ({x}, {z}) made a cumulonimbus by day"
                             );
                         }
                     }
@@ -1706,29 +1742,32 @@ mod tests {
     }
 
     #[test]
-    fn a_day_column_makes_cumulus_and_a_midnight_column_never_does() {
+    fn a_night_can_make_a_storm_as_well_as_a_day() {
+        // Owner ruling 2027-01-01 correcting answer 5: night storms stay possible. The
+        // Great Plains have a nocturnal MCS and derecho maximum, and elevated convection
+        // continues over the stable night layer (Geerts et al. 2017, PECAN, BAMS 98(4)).
+        // The same storm strength inputs are used; the night keeps its own cooling and
+        // stability. This test finds at least one midnight convective storm column.
         let spec = spec();
-        // Find a column with a noon cloud by scanning the client's own region; the test
-        // fails if none exists, because then it would be testing nothing.
-        let mut found = None;
-        'scan: for i in 0..40 {
-            for j in 0..40 {
-                let x = i as f64 * 200.0;
-                let z = j as f64 * 200.0;
-                if let Some(column) = cloud_column(&spec, x, z, noon()) {
+        let mut night_storm = None;
+        'scan: for i in 0..81 {
+            for j in 0..81 {
+                let x = i as f64 * 250.0 - 10_000.0;
+                let z = j as f64 * 250.0 - 10_000.0;
+                if let Some(column) = cloud_column(&spec, x, z, midnight()) {
                     if column.kind == CloudKind::Cumulus {
-                        found = Some((x, z));
+                        night_storm = Some(column);
                         break 'scan;
                     }
                 }
             }
         }
-        let (x, z) = found.expect("some column has a convective noon cloud");
-        // At midnight the same column is never convective: any cloud it keeps is fog or
-        // stratus, which is the PDF's stability selection.
-        if let Some(night) = cloud_column(&spec, x, z, midnight()) {
-            assert_ne!(night.kind, CloudKind::Cumulus);
-        }
+        let storm = night_storm.expect("midnight made no convective storm cloud");
+        assert!(storm.top_m > storm.base_m);
+        assert!(
+            storm.top_m <= tropopause_m(&spec) + STORM_OVERSHOOT_M + 1e-6,
+            "a night storm rose above the storm ceiling"
+        );
     }
 
     #[test]
