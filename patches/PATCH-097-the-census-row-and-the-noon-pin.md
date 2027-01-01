@@ -115,7 +115,7 @@ returns. What is needed from them:
 
 | gate | result | evidence |
 |---|---|---|
-| mandatory build gate — `cargo build --offline -p shploingus` | **PASS, exit 0**; binary `F:/shploingus-target/debug/shploingus.exe` (16,366,080 bytes, built 2027-01-01 02:13) | `logs/game-build.txt`, `Finished dev profile ... in 12m 56s` |
+| mandatory build gate — `cargo build --offline -p shploingus` | **PASS, exit 0**; binary `F:/shploingus-target/debug/shploingus.exe` (16,366,080 bytes, built 2027-01-01 02:42, final rebuild after the test-only edits; first pass at 02:13) | `logs/game-build.txt`, `Finished dev profile ... in 15m 17s` |
 | `cargo check --offline -p voxel-far-wasm` | **PASS, exit 0** (0 missing-doc warnings in the crate) | `logs/missing-docs-far-wasm.txt` |
 | `cargo test --offline -p voxel-package` | **392 passed, 1 failed, 1 ignored** (exit 101): the one failure is the pre-existing `census::folders::tests::the_real_working_directory_has_no_unclassified_folder` (a worktree has no `.git`/`target` directories). The tests that failed before this fix all pass now: `every_workspace_member_is_in_the_table`, `the_dependency_disciplines_second_rule…`, `the_subject_vocabulary_is_closed_and_counted`, `the_patches_directory_reads_and_every_dependency_resolves` | `logs/gate-voxel-package.txt` |
 | `cargo clippy --offline -p voxel-package -p shploingus --all-targets -- -D warnings` | **FAIL (pre-existing, not fixed)**: `voxel-noise` missing documentation — `crates/voxel-noise/src/fractal.rs:35,41,51` and `crates/voxel-noise/src/point.rs:12-58` (15 errors, exit 101). `voxel-ui` carries the same pre-existing missing-doc debt (156 items, e.g. `crates/voxel-ui/src/lib.rs:1035,1039,1051`); clippy stops at `voxel-noise` before reaching it | `logs/gate-clippy.txt` |
