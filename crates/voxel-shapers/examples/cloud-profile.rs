@@ -99,6 +99,8 @@ fn main() {
         let mut top_sum = 0.0;
         let mut depth_max = f64::NEG_INFINITY;
         let mut cb_tower = 0usize;
+        let mut tower_top_max = 0.0f64;
+        let mut tower_at = (0.0f64, 0.0f64);
         let mut cb_deep = 0usize;
         let mut cb_anvil = 0usize;
         let mut anvil_core_far = 0.0f64;
@@ -158,6 +160,10 @@ fn main() {
                             }
                         } else if clouds::is_storm_core(&spec, x, z, tick) {
                             cb_tower += 1;
+                            if column.top_m > tower_top_max {
+                                tower_top_max = column.top_m;
+                                tower_at = (x, z);
+                            }
                         } else {
                             cb_deep += 1;
                         }
@@ -194,6 +200,15 @@ fn main() {
                 "  cumulonimbus: {cb_tower} tower core(s), {cb_deep} deep column(s) without anvil, {cb_anvil} anvil column(s) (base above {} m AGL above datum){deep_note}",
                 HIGH_BASE_AGL_M
             );
+            if cb_tower > 0 {
+                println!(
+                    "  tallest tower core at ({:.0}, {:.0}) engine m, top {:.0} engine m ({:.1} km real)",
+                    tower_at.0,
+                    tower_at.1,
+                    tower_top_max,
+                    tower_top_max * 8.0 / 1000.0
+                );
+            }
             if cb_tower > 0 && cb_anvil > 0 {
                 println!(
                     "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower core(s) ({:.1}× the core); farthest anvil column {:.0} m ({:.1} km real) from a tower core on the model's core lattice (radius 30 km real)",

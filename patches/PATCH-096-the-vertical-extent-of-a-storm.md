@@ -169,7 +169,101 @@ counted as cumulonimbus.
 The tower bases stay at their own LCL (asserted by the new test
 `a_huge_storm_makes_a_cumulonimbus_tower_and_an_anvil_layer_aloft`, which also requires a Cb tower
 deeper than 8 km real with a top above the tropopause and an anvil layer aloft). Midnight is a
-layered regime in this model and stays unchanged: 0 cumulus, 0 Cb, top 914 engine m = 7.3 km real.
+layered regime in this model and stays unchanged: 0 cumulus, 0 Cb, top 914 engine m = 7.3 km real
+*(superseded below: the night regime was corrected on the owner's ruling and midnight now has
+storms, see the Midnight table and `logs/cloud-night.txt`)*.
+
+# Verification, 2027-01-01 (the owner's rule: built, played, measured, gates)
+
+This turn is verification, not shaping. Status: **not verified** — the game did not build through
+the project's own mandatory build gate (a pre-existing workspace/census gap, below), and the play
+run has not happened (waiting on Marlowe and Oriel with the Debian box off the LAN).
+
+## Build the game
+
+`cargo build --offline -p shploingus` (small Rust profile: `CARGO_INCREMENTAL=0`,
+`CARGO_PROFILE_DEV_DEBUG=0`, `CARGO_PROFILE_DEV_STRIP=symbols`, shared target `F:/shploingus-target`):
+**exit 101, refused in `crates/shploingus/build.rs:186`** before the binary linked. The mandatory
+build gate compares `Cargo.toml` with the census table and refuses:
+`uncalibrated_oracle: these workspace members are declared in Cargo.toml and in no census table, so
+nothing measures them: ["voxel-far-wasm"]`. `voxel-far-wasm` was added to the workspace by
+pre-existing commit `52ed003` (not this branch's change) and is not in
+`crates/voxel-package/src/census.rs`. **No `shploingus.exe` was produced.** Log: `logs/game-build.txt`.
+
+## The project's gates
+
+| gate | result | why / log |
+|---|---|---|
+| mandatory build gate (`crates/shploingus/build.rs`, writes `alpha-shell.gate`) | **refused, did not run** | census table disagrees with `Cargo.toml`: `voxel-far-wasm` untracked; `logs/game-build.txt` |
+| `cargo test --offline -p voxel-package` | **failed: 390 passed, 3 failed, 1 ignored** | `census::tests::every_workspace_member_is_in_the_table` (`voxel-far-wasm`); `the_dependency_disciplines_second_rule...` (orphan list now includes `voxel-far-wasm`); `census::folders::tests::the_real_working_directory_has_no_unclassified_folder` (worktree has no `.git`/`target` directories). The prose-frame test passed. `logs/gate-voxel-package.txt` |
+| `cargo clippy --offline -p voxel-package -p shploingus --all-targets -- -D warnings` | **failed** | pre-existing missing-documentation errors in `voxel-noise`, `voxel-ui` and other crates; `logs/gate-clippy.txt` |
+| `cargo check --offline --workspace` | **failed** | same `shploingus` build-gate refusal; `logs/gate-check-workspace.txt` |
+| `cargo test --offline -p voxel-shapers --lib -- clouds::` | 15 passed, 0 failed | `logs/clouds-tests.txt` (cloud model unchanged this turn) |
+| `cargo test --offline -p voxel-client --lib -- cloud_cubes:: cloud_field::` | 28 passed, 0 failed | `logs/client-cloud-tests.txt` (cloud client unchanged this turn) |
+| `cargo run --offline --release -p voxel-shapers --example cloud-profile -- 9418646105956113635` | exit 0 | shipped game seed measured: noon 7 tower cores / 89 anvil columns, top 1 527 engine m = 12.2 km real, tallest core at (5 000, 1 500); midnight 8 tower cores / 24 anvil columns, top 1 537 engine m = 12.3 km real, tallest core at (−500, 1 250); `logs/cloud-game-seed.txt` |
+| `SHPLOINGUS_CLOUD_FRAME_COST=1 cargo run --offline -p voxel-client --example cloud-storm-shot` | exit 0 | offscreen renderer + frame-cost measurement; `logs/cloud-frame-cost.txt` |
+
+## Frame time with the storm
+
+The measurement runs offscreen with no window, on the same seed (2468), same orthographic camera
+(half-height 900 engine m, sun side) and same 960 × 540 BGRA8 render target at 4× MSAA, on the
+NVIDIA GeForce RTX 2070 SUPER (Vulkan). Every frame is drawn by the game's own `WorldPipeline` and
+read back, so it is the whole frame including readback. Eight warm-up frames, then three batches
+of thirty frames; the table is the median of the three medians. The **no-storm baseline** is the
+same field and camera with every column whose top is above `TROPOPAUSE_M` removed — ordinary
+clouds kept, storm towers and anvils removed (176 storm columns removed at noon).
+
+| sky (seed 2468, same camera) | frame median | fps | cloudy columns | octree cells | records |
+|---|---|---|---|---|---|
+| noon, storm | **1.70 ms** | 588.2 | 2 856 | 60 927 | 15 318 |
+| noon, no-storm baseline | **1.22 ms** | 817.0 | 2 680 | 54 702 | 13 380 |
+| midnight, storm | **2.16 ms** | 462.1 | 4 793 | 71 433 | 17 887 |
+| midnight, no-storm baseline | **2.34 ms** | 426.8 | 4 503 | 67 428 | 16 312 |
+
+The **frame budget is 16.67 ms (60 fps)** — the project's clock and movement law run at 60 fps. All
+four cloud frames are well under it. These are cloud-only frames over empty terrain, so they are the
+cloud draw cost, not the whole game frame; the game's documented settled frame before this change is
+7.9–8.2 ms (123 fps, `docs/STATUS.md`), and the whole-game frame with this storm could not be
+measured because the game binary was refused at the build gate above. The midnight no-storm baseline
+reads slightly slower than midnight storm; that is run noise in the 2 ms range, not a claim that
+removing the storm costs time.
+
+## Play run — staged, waiting on Marlowe and Oriel
+
+The play run belongs on the **Debian box's desktop**, shown through the family Skydive cursor, never
+on Ala's Windows tower. The Debian box is off the LAN tonight, so this is staged only; the game has
+**not** been played and is **not** verified. Waiting on **Marlowe** (Debian desktop / Skydive cursor)
+and **Oriel** (the box on the LAN and the run).
+
+* **Seed:** the shipped game's fixed seed `GAME_SEED = 9418646105956113635` (`voxel-client::game`).
+  No seed-override env exists. On this seed the profile measures, at the profile's noon and midnight,
+  7 tower cores / 89 anvil columns (top 12.2 km real, tallest at 5 000, 1 500) at noon and 8 tower
+  cores / 24 anvil columns (top 12.3 km real, tallest at −500, 1 250) at midnight.
+* **Camera:** the shipped camera opens in the morning (`GAME_TICK = 3/8 day`, sun 10.57°); the storm
+  listed above is a noon/midnight measurement. Pin the camera on the noon storm with
+  `SHPLOINGUS_EYE="5000,900,-700,12"` — metres, default yaw 0 faces +Z, so the tower at (5 000, 1 500)
+  is 2 200 m straight ahead, eye 900 m up, pitch 12° up. If the eye pin is not used, fly/look to that
+  bearing and use the map to confirm the time of day.
+* **Exact command on the Debian desktop** (once the build gate above is repaired):
+  `cd shploingus-clean && SHPLOINGUS_EYE="5000,900,-700,12" cargo run --offline --release -p shploingus`
+  (no `SHPLOINGUS_FRAMES`, so the window stays open for a person to play).
+* **What a person should see in the sky:** ahead of the camera at (5 000, 1 500), a tall cumulonimbus
+  tower with its top about 12.2 km real — above the 11.0 km real tropopause (1 375 engine m) — and a
+  continuous anvil sheet joined to the tower and thinning outward to the 30 km real radius, lying
+  over the low stratus columns with no gaps in the high cloud. The noon storm has 89 anvil columns
+  around 7 tower cores; midnight (if the play reaches it) has 8 tower cores and 24 anvil columns
+  around the tallest core at (−500, 1 250), top 12.3 km real, over low stratus. Record what was seen,
+  the tick, the frame line and whether any cloud is cut off; this patch is only verified after that
+  play run and a passing build gate.
+
+## Next piece, after the play run (do not start now)
+
+Owner ruling 2027-01-01: **low stratus and the high anvil must be two layers with clear air between
+them.** Today a stratus column under an anvil keeps its low base and its top is raised to the storm
+ceiling, so one column spans low base to anvil top with cloud in between; that is a one-layer
+workaround, not two layers. The next piece after the play run is a true second cloud layer: low
+stratus stays its own thin layer at its low base, the anvil is its own high layer, and clear air is
+between them. Not started in this turn.
 
 # The picture
 

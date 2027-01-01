@@ -303,6 +303,192 @@ fn main() {
     println!("tropopause marker: {marks} orange pixel(s) at {TROPOPAUSE_M:.0} engine m ({:.1} km real)", TROPOPAUSE_M * 8.0 / 1000.0);
     write_png(OUT, &pixels);
     println!("wrote {OUT}");
+
+    if std::env::var_os("SHPLOINGUS_CLOUD_FRAME_COST").is_some() {
+        measure_frame_cost(
+            &spec, &device, &queue, &mut world, &colour, &depth_view, target, resolve, &bare,
+            &field, &camera, pixel_angle, eye, centre, tick,
+        );
+    }
+}
+
+/// **What the cloud costs in a frame** — offscreen, no window, same seed and camera.
+///
+/// Four skies at the picture's own camera: noon storm, noon with the storm columns removed,
+/// midnight storm, midnight with the storm columns removed. Every frame is drawn by the game's
+/// [`WorldPipeline`] and read back, so the time is the whole frame and not a submission. Three
+/// batches of thirty frames are timed after eight warm-up frames, and the median of the three
+/// medians is the number. A storm column is one whose top is above the model's tropopause; the
+/// no-storm baseline keeps every ordinary cloud column on the same field and camera.
+#[allow(clippy::too_many_arguments)]
+fn measure_frame_cost(
+    spec: &WorldSpec,
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    world: &mut WorldPipeline,
+    colour: &wgpu::Texture,
+    depth_view: &wgpu::TextureView,
+    target: &wgpu::TextureView,
+    resolve: Option<&wgpu::TextureView>,
+    bare: &Scene,
+    field: &CloudField,
+    camera: &Camera,
+    pixel_angle: f32,
+    eye: [f64; 3],
+    centre: (f64, f64),
+    noon_tick: u64,
+) {
+    use std::time::Instant;
+    const BATCHES: usize = 3;
+    const FRAMES: usize = 30;
+    const WARMUP: usize = 8;
+
+    let midnight_tick = 0u64;
+    let midnight_field = CloudField::sample(spec, midnight_tick, [centre.0, centre.1]);
+    let conditions: [(&str, u64, CloudField); 4] = [
+        ("noon storm", noon_tick, clone_field(field)),
+        ("noon no-storm", noon_tick, without_storm(field)),
+        ("midnight storm", midnight_tick, clone_field(&midnight_field)),
+        ("midnight no-storm", midnight_tick, without_storm(&midnight_field)),
+    ];
+    let inputs = SkyInputs::default();
+    let peak = skylight::peak_sun_luminance(spec, inputs);
+    let readback = device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("cloud-frame-cost readback"),
+        size: (WIDTH * 4 * HEIGHT) as u64,
+        usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+        mapped_at_creation: false,
+    });
+    let mut sky_models: [Option<skylight::SkyModel>; 2] = [None, None];
+    for (tick, slot) in [(noon_tick, 0usize), (midnight_tick, 1usize)] {
+        let daylight = skylight::daylight_of(spec, tick, inputs, 0).expect("an atmosphere");
+        let air = voxel_client::sun::air_at(spec, 0.0, 0.0, tick);
+        sky_models[slot] = Some(skylight::SkyModel::of(
+            &daylight.sky,
+            &air,
+            peak,
+            &voxel_shapers::sky::moon_position(spec, tick, 0),
+        ));
+    }
+    for (label, tick, condition_field) in &conditions {
+        let cubes = CloudCubes::build(condition_field, eye, pixel_angle as f64);
+        let storm_cells = field
+            .columns
+            .iter()
+            .filter(|c| c[0] > 0.0 && f64::from(c[2]) > TROPOPAUSE_M + 1.0)
+            .count();
+        let column_count = condition_field
+            .columns
+            .iter()
+            .filter(|c| c[0] > 0.0)
+            .count();
+        let scene = bare.clone().with_clouds(&cubes);
+        let slot = if *tick == noon_tick { 0 } else { 1 };
+        if let Some(model) = &sky_models[slot] {
+            world.write_sky_model(model);
+        }
+        let mut draw_one = |timed: bool| -> f64 {
+            let started = Instant::now();
+            let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("cloud-frame-cost"),
+            });
+            world.draw(&mut encoder, target, depth_view, resolve, &scene, camera, pixel_angle);
+            encoder.copy_texture_to_buffer(
+                wgpu::TexelCopyTextureInfo {
+                    texture: colour,
+                    mip_level: 0,
+                    origin: wgpu::Origin3d::ZERO,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                wgpu::TexelCopyBufferInfo {
+                    buffer: &readback,
+                    layout: wgpu::TexelCopyBufferLayout {
+                        offset: 0,
+                        bytes_per_row: Some(WIDTH * 4),
+                        rows_per_image: Some(HEIGHT),
+                    },
+                },
+                wgpu::Extent3d {
+                    width: WIDTH,
+                    height: HEIGHT,
+                    depth_or_array_layers: 1,
+                },
+            );
+            queue.submit(Some(encoder.finish()));
+            let slice = readback.slice(..);
+            let (sender, receiver) = std::sync::mpsc::channel();
+            slice.map_async(wgpu::MapMode::Read, move |result| {
+                let _ = sender.send(result);
+            });
+            device
+                .poll(wgpu::PollType::Wait {
+                    submission_index: None,
+                    timeout: None,
+                })
+                .expect("the readback poll");
+            receiver.recv().expect("the map callback").expect("the map");
+            readback.unmap();
+            if timed {
+                started.elapsed().as_secs_f64() * 1000.0
+            } else {
+                0.0
+            }
+        };
+        for _ in 0..WARMUP {
+            draw_one(false);
+        }
+        let mut medians = Vec::with_capacity(BATCHES);
+        for _ in 0..BATCHES {
+            let mut ms: Vec<f64> = (0..FRAMES).map(|_| draw_one(true)).collect();
+            medians.push(median(&mut ms));
+        }
+        let frame_ms = median(&mut medians);
+        println!(
+            "frame cost — {label}: {frame_ms:.2} ms median ({:.1} fps) at {WIDTH}x{HEIGHT}; {column_count} cloudy column(s), {storm_cells} storm column(s) in the source field, {} octree cells, {} records",
+            1000.0 / frame_ms,
+            cubes.cells,
+            cubes.records.len()
+        );
+    }
+}
+
+/// Copy the field's texel columns and slab for a baseline built from the same seed and tick.
+fn clone_field(field: &CloudField) -> CloudField {
+    CloudField {
+        origin_m: field.origin_m,
+        columns: field.columns.clone(),
+        slab_base_m: field.slab_base_m,
+        slab_top_m: field.slab_top_m,
+        cloudy: field.cloudy,
+        filled_micros: field.filled_micros,
+    }
+}
+
+/// The same field with every column whose top rises above the tropopause removed — the ordinary
+/// cloud sky at the same seed, tick, camera and lattice, with no storm towers or anvils.
+fn without_storm(field: &CloudField) -> CloudField {
+    let mut out = clone_field(field);
+    let mut cloudy = 0usize;
+    for c in &mut out.columns {
+        if c[0] > 0.0 && f64::from(c[2]) > TROPOPAUSE_M + 1.0 {
+            *c = [0.0, 0.0, 0.0, c[3]];
+        }
+        if c[0] > 0.0 {
+            cloudy += 1;
+        }
+    }
+    out.cloudy = cloudy;
+    out
+}
+
+fn median(values: &mut [f64]) -> f64 {
+    values.sort_by(|a, b| a.partial_cmp(b).expect("finite milliseconds"));
+    let middle = values.len() / 2;
+    if values.len() % 2 == 0 {
+        (values[middle - 1] + values[middle]) / 2.0
+    } else {
+        values[middle]
+    }
 }
 
 /// Project a world point through the frame's own camera to a pixel centre, or `None` behind it.
