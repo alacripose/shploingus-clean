@@ -1344,6 +1344,6 @@ mod tests {
         assert_eq!(a.columns.len(), (CLOUD_COLUMNS * CLOUD_COLUMNS) as usize);
         assert_eq!(CLOUD_SPAN_M / CLOUD_BLOCK_M, CLOUD_BLOCKS_PER_AXIS as f64);
         assert!(a.slab_top_m >= a.slab_base_m, "the slab is ordered");
-        assert!(a.slab_top_m <= clouds::TROPOPAUSE_M + 1e-9);
+        assert!(a.slab_top_m <= clouds::TROPOPAUSE_M + clouds::STORM_OVERSHOOT_M + 1e-9);
     }
 }

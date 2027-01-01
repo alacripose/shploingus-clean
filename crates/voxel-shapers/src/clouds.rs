@@ -195,6 +195,49 @@ const CUMULUS_HEATING: f64 = 0.05;
 
 /// Convective cloud depth at full moisture, metres. Declared.
 const CUMULUS_DEPTH_M: f64 = scale::voxels(1_800.0);
+
+/// The onset at which convection is a **storm** rather than an ordinary thermal, `[0, 1]`
+/// of the field's range. Declared against the field's own distribution: the onset peaks at
+/// about 0.55, so a ramp ending at 0.36 reaches full strength only in the top part of a
+/// rainy column's day, which is what a supercell is. The ramp starts at
+/// [`COLD_FRONT_ONSET`], so no convective column's lift steps when a storm begins.
+const STORM_ONSET: f64 = 0.36;
+
+/// **The deep convective lift a full storm adds**, metres. Declared: a supercell's updraft
+/// carries saturated air through the whole depth of the troposphere, so this is larger
+/// than the thermal, orographic and synoptic terms together — it is what takes a cumulus
+/// column from a kilometre to the guide's 8–16 km cumulonimbus band. Scaled by the storm
+/// strength (the onset ramp above times relative humidity), so a dry or weak column gets
+/// little of it. A ramp from the cold-front onset to [`STORM_ONSET`], weighted by moisture,
+/// continuous in both so no column steps into a storm.
+const STORM_LIFT_M: f64 = scale::voxels(20_000.0);
+
+/// **How far a full storm's top may overshoot the tropopause**, metres. Declared: the
+/// guide's overshooting top, and the reason a cumulonimbus can stand a little above the
+/// stable lid instead of flattening exactly at it. A public constant because the cloud
+/// octree brackets the same ceiling ([`TROPOPAUSE_M`] plus this; see
+/// `voxel_client::cloud_cubes`), so the drawn cloud and the model cannot disagree about
+/// how high the sky reaches.
+pub const STORM_OVERSHOOT_M: f64 = scale::voxels(2_000.0);
+
+/// The depth of an **anvil** — the storm's glaciated outflow layer — at full strength,
+/// metres. Declared: the guide's spreading top, shallower than the tower that feeds it.
+const ANVIL_DEPTH_M: f64 = scale::voxels(1_600.0);
+
+/// The least storm strength at which an anvil layer exists over a column, `[0, 1]`.
+/// Declared: the anvil spreads out over the strong onset around a deep core, wider than
+/// the core's own updraft — this is the horizontal spread the guide calls the anvil. Under
+/// the storm's strongest ascent the column's own updraft reaches the storm's ceiling and is
+/// the tower; around the core the same ascent is strong enough for an anvil but too weak to
+/// reach it, and the column carries the anvil layer instead: the storm's glaciated outflow
+/// aloft, thinner than the tower, its base at the equilibrium level less the anvil depth.
+/// The anvil therefore exists wherever the onset ramp is above this minimum, a wider
+/// footprint than the core whose top crosses [`CUMULONIMBUS_TOP_M`].
+const ANVIL_STORM_MIN: f64 = 0.25;
+
+/// The anvil layer's water relative to a surface-rooted convective column of the same
+/// humidity: a glaciated veil is thinner than a warm tower. Declared.
+const ANVIL_WATER_FRACTION: f64 = 0.6;
 /// Stratus depth at full moisture, metres. Declared; layers are shallow.
 const STRATUS_DEPTH_M: f64 = scale::voxels(500.0);
 /// Fog depth at full moisture, metres. Declared.
@@ -975,6 +1018,15 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
     let heating = heating(spec, tick);
     let sample = weather::sample(spec, x, z, tick);
     let now = weather::precipitation_now(spec, x, z, tick);
+    let front = front_at(spec, x, z, tick);
+    let kind = kind_for_column(air.lcl_m, heating, front);
+    let storm = if kind == CloudKind::Cumulus {
+        let ramp = ((now.onset - COLD_FRONT_ONSET) / (STORM_ONSET - COLD_FRONT_ONSET))
+            .clamp(0.0, 1.0);
+        (ramp * air.relative_humidity.clamp(0.0, 1.0)).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
     // The synoptic term applies in both regimes: a front lifts air by day and by night.
     let synoptic_m = SYNOPTIC_LIFT_M * now.onset;
     let thermal_m = THERMAL_LIFT_M * heating * air.relative_humidity;
@@ -983,12 +1035,10 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
         // Already saturated at the ground: it is a cloud, and no lift is owed.
         air.lcl_m
     } else if heating >= CUMULUS_HEATING {
-        thermal_m + orographic_m + synoptic_m
+        thermal_m + orographic_m + synoptic_m + STORM_LIFT_M * storm
     } else {
         STRATUS_LIFT_M * air.relative_humidity + synoptic_m
     };
-    let front = front_at(spec, x, z, tick);
-    let kind = kind_for_column(air.lcl_m, heating, front);
     // **The shield's own depth at this column**, the guide's §9 sequence read as a
     // function of how far into the organized ascent the column stands: at the leading
     // edge only the high thin part is overhead, and at the core the deck has thickened
@@ -996,7 +1046,7 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
     let shield = ((now.onset - weather::SILENT_ONSET)
         / (SHIELD_CORE_ONSET - weather::SILENT_ONSET))
         .clamp(0.0, 1.0);
-    let (base_m, depth_m) = match kind {
+    let (mut base_m, depth_m) = match kind {
         CloudKind::Fog => (
             air.elevation_m + air.lcl_m,
             FOG_DEPTH_M * air.relative_humidity,
@@ -1023,6 +1073,18 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
             (base, depth)
         }
     };
+    let tropopause = tropopause_m(spec);
+    let ceiling = tropopause + STORM_OVERSHOOT_M * storm;
+    let mut top_m = (base_m + depth_m).min(ceiling);
+    let mut anvil = false;
+    if kind == CloudKind::Cumulus && storm >= ANVIL_STORM_MIN {
+        let anvil_base_m = ceiling - ANVIL_DEPTH_M * (0.5 + 0.5 * storm);
+        if top_m < anvil_base_m {
+            base_m = anvil_base_m;
+            top_m = ceiling;
+            anvil = true;
+        }
+    }
     // **The witness is a weight, not a switch.** It used to assign the full humidity the
     // moment `onset` crossed `WET_ONSET`, which made `water` — and so the light a column
     // scatters — a step function: `examples/aerosol-column.rs` measures **166.00 m in one
@@ -1036,7 +1098,9 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
         CloudKind::Fog => 1.0,
         _ => (1.0 - air.lcl_m / lift_m).clamp(0.0, 1.0),
     };
-    let top_m = (base_m + depth_m).min(tropopause_m(spec));
+    let water = air.relative_humidity
+        * ramp.max(onset_weight)
+        * if anvil { ANVIL_WATER_FRACTION } else { 1.0 };
     let genus = genus_for(
         kind,
         base_m - air.elevation_m,
@@ -1052,7 +1116,7 @@ fn column_state(spec: &WorldSpec, x: f64, z: f64, tick: u64) -> ColumnState {
         front,
         base_m,
         top_m,
-        water: air.relative_humidity * ramp.max(onset_weight),
+        water,
         witnessed: now.is_raining,
         floor_met: air.relative_humidity >= CLOUD_FLOOR_RH,
         lifted: air.lcl_m <= lift_m,
@@ -1399,8 +1463,12 @@ mod tests {
                             CloudGenus::Cumulus | CloudGenus::Cumulonimbus
                         )),
                     }
-                    // Every top is inside the tropopause, whatever the genus.
-                    assert!(column.top_m <= tropopause + 1e-6, "{}", column.top_m);
+                    // Every top is inside the tropopause or its storm overshoot.
+                    assert!(
+                        column.top_m <= tropopause + STORM_OVERSHOOT_M + 1e-6,
+                        "{}",
+                        column.top_m
+                    );
                     // A cumulonimbus is what the guide says it is: a top in the 8–16 km band
                     // and a base in the low band, which is what makes it vertical.
                     if column.genus == CloudGenus::Cumulonimbus {
@@ -1519,7 +1587,7 @@ mod tests {
                 checked += 1;
                 assert!(column.base_m >= terrain::elevation_m(&spec, x, z) - 1e-9);
                 assert!(column.top_m > column.base_m);
-                assert!(column.top_m <= TROPOPAUSE_M + 1e-9);
+                assert!(column.top_m <= TROPOPAUSE_M + STORM_OVERSHOOT_M + 1e-9);
                 assert!((0.0..=1.0).contains(&column.water));
 
                 // Inside the layer, and only inside it.
@@ -1533,6 +1601,55 @@ mod tests {
             }
         }
         assert!(checked > 0, "the scan found no clouds at all");
+    }
+
+    #[test]
+    fn a_huge_storm_makes_a_cumulonimbus_tower_and_an_anvil_layer_aloft() {
+        let spec = spec();
+        let tropopause = tropopause_m(&spec);
+        let mut towers = 0usize;
+        let mut anvils = 0usize;
+        let mut highest = 0.0f64;
+        let mut deepest = 0.0f64;
+        for i in 0..81 {
+            for j in 0..81 {
+                let x = i as f64 * 250.0 - 10_000.0;
+                let z = j as f64 * 250.0 - 10_000.0;
+                let Some(column) = cloud_column(&spec, x, z, noon()) else {
+                    continue;
+                };
+                if column.genus != CloudGenus::Cumulonimbus {
+                    continue;
+                }
+                let ground = terrain::elevation_m(&spec, x, z);
+                let base_agl = column.base_m - ground;
+                if base_agl >= HIGH_CLOUD_BASE_M {
+                    anvils += 1;
+                    assert!(column.top_m > column.base_m);
+                } else {
+                    towers += 1;
+                    deepest = deepest.max(column.top_m - column.base_m);
+                    highest = highest.max(column.top_m);
+                    let air = surface_air(&spec, x, z, noon());
+                    assert!(
+                        (base_agl - air.lcl_m).abs() < 1e-6,
+                        "the storm moved the base: {base_agl} m against the LCL {} m",
+                        air.lcl_m
+                    );
+                }
+            }
+        }
+        assert!(towers > 0, "the world's biggest storm made no cumulonimbus tower");
+        assert!(anvils > 0, "the storm made no anvil layer aloft");
+        assert!(
+            deepest > CUMULONIMBUS_TOP_M,
+            "the deepest tower is {deepest} m, below the guide's 8 km band"
+        );
+        assert!(
+            highest > tropopause,
+            "the storm did not stand above the tropopause ({highest} m)"
+        );
+        assert!(highest <= tropopause + STORM_OVERSHOOT_M + 1e-6);
     }
 
     #[test]
