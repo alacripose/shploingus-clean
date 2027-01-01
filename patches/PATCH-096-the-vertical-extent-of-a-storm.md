@@ -125,7 +125,7 @@ After: `logs/cloud-after-vertical.txt`.
 | farthest anvil column from a core (model's own core lattice) | — | **3 750 engine m = 30.0 km real** | **3 354 engine m = 26.8 km real** (inside the 30 km real radius) |
 | anvil footprint at the field's own 64 m columns (tallest tower, renderer check) | — | 51 within the radius, nearest 741 engine m = 5.9 km real, farthest 3 534 engine m = 28.3 km real | 185 within the radius (218 in the field), **nearest 122 engine m = 1.0 km real**, farthest 3 741 engine m = 29.9 km real |
 | base range (engine m) | 66 … 824, mean 432 | 66 … 1 339, mean 436 | 66 … 1 437, mean 521 |
-| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 | `Cb` 107, `Cu` 152 (of 1 196 cloudy) | `Cb` 107, `Cu` 152 after the night/stratus change; `Cc` 17, `Cs` 21 |
+| genera | `Cu` 259, no `Cb` | `Cu` 227, `Cb` 32 | `Cb` 107, `Cu` 152 (of 1 196 cloudy); after the night/stratus change `Cb` 107, `Cu` 152, `Cc` 17, `Cs` 21 |
 | inside genus envelope | 836 / 1 196 (69 %) | 751 / 1 196 (62 %); the anvil columns sit outside the low cumulonimbus base band | 627 / 1 196 (52 %) after stratus tops reach the anvil ceiling; same reason |
 
 ## Midnight, before and after (seed 2468, `Config::default()`, 20 km square, `logs/cloud-night.txt`)
@@ -244,8 +244,9 @@ and **Oriel** (the box on the LAN and the run).
   `SHPLOINGUS_EYE="5000,900,-700,12"` — metres, default yaw 0 faces +Z, so the tower at (5 000, 1 500)
   is 2 200 m straight ahead, eye 900 m up, pitch 12° up. If the eye pin is not used, fly/look to that
   bearing and use the map to confirm the time of day.
-* **Exact command on the Debian desktop** (once the build gate above is repaired):
-  `cd shploingus-clean && SHPLOINGUS_EYE="5000,900,-700,12" cargo run --offline --release -p shploingus`
+* **Exact command on the Debian desktop** (once the build gate above is repaired). The clock is
+  pinned to noon with `SHPLOINGUS_TICK=108000` (`TICKS_PER_DAY / 2`; see PATCH-097):
+  `cd shploingus-clean && SHPLOINGUS_TICK=108000 SHPLOINGUS_EYE="5000,900,-700,12" cargo run --offline --release -p shploingus`
   (no `SHPLOINGUS_FRAMES`, so the window stays open for a person to play).
 * **What a person should see in the sky:** ahead of the camera at (5 000, 1 500), a tall cumulonimbus
   tower with its top about 12.2 km real — above the 11.0 km real tropopause (1 375 engine m) — and a
@@ -285,7 +286,7 @@ What the picture showed (viewed, `logs/cloud-storm-shot.txt`):
    is 1 554 engine m = 12.4 km real; the ceiling is 1 625 engine m = 13.0 km real. In the frame's
    own projection the tower top lands at y = 50.1 px and the tropopause line at the tower axis at
    y = 97.5 px — the tower's tip is **47.4 px above the orange line**, and the picture shows the
-   spire crossing the line. 10 cloudy columns rise above the tropopause.
+   spire crossing the line. 176 cloudy columns rise above the tropopause.
 2. **The anvil spreads wider than the tower, joined to the spire.** Around the tallest tower
    the 64 m cloud columns carry 185 anvil columns inside the 30 km real radius (218 in the whole
    field, spanning 7 936 × 6 912 engine m), from **122 engine m = 1.0 km real at the nearest**

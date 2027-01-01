@@ -118,6 +118,44 @@ pub extern "C" fn far_buffer_len() -> u32 {
     OUT.with(|cell| cell.borrow().len() as u32)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The exported cell and cell-count answers are the ladder's own numbers, not a second table.
+    #[test]
+    fn the_exported_ladder_answers_are_lods_own_numbers() {
+        for tier in 0..=9u32 {
+            assert_eq!(
+                far_cell_m(tier),
+                lod::cell_m(tier) as f32,
+                "far_cell_m({tier}) disagrees with the ladder"
+            );
+            assert_eq!(
+                far_cells_per_chunk(tier),
+                lod::cells_per_chunk(tier).unwrap_or(0),
+                "far_cells_per_chunk({tier}) disagrees with the ladder"
+            );
+        }
+        assert!(far_cell_m(5) > 0.0, "the far field's tier has a real cell size");
+    }
+
+    /// Every face has one float index and no face is missing from the buffer layout.
+    #[test]
+    fn every_face_has_its_own_buffer_index() {
+        let faces = [
+            Face::NegX,
+            Face::PosX,
+            Face::NegY,
+            Face::PosY,
+            Face::NegZ,
+            Face::PosZ,
+        ];
+        let indices: Vec<f32> = faces.iter().map(|face| face_index(*face)).collect();
+        assert_eq!(indices, vec![0.0, 1.0, 2.0, 3.0, 4.0, 5.0]);
+    }
+}
+
 thread_local! {
     /// `0` when the last call built a chunk, else the refusal code the stream returned.
     static REFUSAL: RefCell<u32> = const { RefCell::new(0) };
