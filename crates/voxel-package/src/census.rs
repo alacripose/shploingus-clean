@@ -83,7 +83,7 @@ use crate::record::read_document;
 
 /// How many crates the workspace holds. **A literal**, for the reason
 /// [`crate::features::FEATURE_COUNT`] is one.
-pub const CRATE_COUNT: usize = 29;
+pub const CRATE_COUNT: usize = 30;
 
 /// Every crate in the workspace, in dependency order.
 ///
@@ -128,6 +128,7 @@ pub const CRATES: [Crate; CRATE_COUNT] = [
     Crate::Work,
     Crate::Ui,
     Crate::Client,
+    Crate::FarWasm,
     Crate::Package,
     Crate::Von,
     Crate::Mcp,
@@ -187,6 +188,9 @@ pub enum Crate {
     Work,
     Ui,
     Client,
+    /// `crates/voxel-far-wasm` — the far terrain mesher compiled for `wasm32-unknown-unknown` so a
+    /// browser draws the far field without `wgpu` or a window (commit `52ed003`).
+    FarWasm,
     Package,
     Von,
     Mcp,
@@ -225,6 +229,7 @@ impl Crate {
             Crate::Work => "voxel-work",
             Crate::Ui => "voxel-ui",
             Crate::Client => "voxel-client",
+            Crate::FarWasm => "voxel-far-wasm",
             Crate::Package => "voxel-package",
             Crate::Von => "voxel-von",
             Crate::Mcp => "voxel-mcp",
@@ -260,6 +265,7 @@ impl Crate {
             Crate::Work => "crates/voxel-work",
             Crate::Ui => "crates/voxel-ui",
             Crate::Client => "crates/voxel-client",
+            Crate::FarWasm => "crates/voxel-far-wasm",
             Crate::Package => "crates/voxel-package",
             Crate::Von => "crates/voxel-von",
             Crate::Mcp => "crates/voxel-mcp",
@@ -299,6 +305,7 @@ impl Crate {
             Crate::Work => "crates/voxel-work/src/lib.rs",
             Crate::Ui => "crates/voxel-ui/src/lib.rs",
             Crate::Client => "crates/voxel-client/src/lib.rs",
+            Crate::FarWasm => "crates/voxel-far-wasm/src/lib.rs",
             Crate::Package => "crates/voxel-package/src/lib.rs",
             Crate::Von => "crates/voxel-von/src/lib.rs",
             Crate::Mcp => "crates/voxel-mcp/src/lib.rs",
@@ -366,6 +373,7 @@ pub const ROWS: [CrateRow; CRATE_COUNT] = [
     CrateRow { crate_: Crate::Work, means: "the budget and the pool: work is bounded and dispatched", required: true },
     CrateRow { crate_: Crate::Ui, means: "the design system resolves colour, type and elevation, and refuses unrepresentable values", required: false },
     CrateRow { crate_: Crate::Client, means: "the GPU side, shared with the offscreen test that measures it", required: true },
+    CrateRow { crate_: Crate::FarWasm, means: "the far terrain mesher compiled for a browser: it includes voxel-client's own lod and far_terrain source files by path and exports a flat quad buffer; it is a wasm target, not part of the desktop alpha, so its witness is shown rather than required", required: false },
     CrateRow { crate_: Crate::Package, means: "a package is admitted by validation, never by optimism", required: true },
     CrateRow { crate_: Crate::Von, means: "the classifier port: the gate's questions answered by a model this project did not write, and never took on faith", required: false },
     CrateRow { crate_: Crate::Mcp, means: "the gate's read surface: a tool server over numbers the package already computed, so a tool call cannot disagree with the build", required: false },
@@ -2295,6 +2303,10 @@ mod tests {
                 // — a library no code reads *yet* rather than one nothing will. It leaves this
                 // list the commit `voxel-gaia` depends on it, which is the next slice.
                 "voxel-axis-being".to_string(),
+                // **The browser client target (`52ed003`).** It exports the far mesher for
+                // `wasm32-unknown-unknown` and nothing in this workspace depends on it; a
+                // desktop crate must not link a cdylib built to be called from JavaScript.
+                "voxel-far-wasm".to_string(),
                 "voxel-instrument".to_string(),
             ],
             "the set of libraries nothing in the workspace depends on changed. If a crate was \

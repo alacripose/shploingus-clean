@@ -71,6 +71,7 @@ voxel-appearance	19
 voxel-work	15
 voxel-ui	8
 voxel-client	16
+voxel-far-wasm	0
 voxel-package	13
 voxel-von	5
 voxel-mcp	9

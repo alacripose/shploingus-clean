@@ -227,6 +227,36 @@ fn break_frames_from_env() -> Vec<u64> {
     frames
 }
 
+/// **The tick the game opens at** — `SHPLOINGUS_TICK=<tick>`, or [`TICK`] (`GAME_TICK`) when it is
+/// not set.
+///
+/// The shipped game opens at `GAME_TICK = TICKS_PER_DAY * 3 / 8` (morning, sun 10.57°). A
+/// measurement of a storm at noon needs the clock to *be* at noon, so `SHPLOINGUS_TICK=108000`
+/// (`TICKS_PER_DAY / 2`, the noon tick) opens the clock there; the clock then keeps advancing at
+/// `TICK_HZ`, so the day passes at three real hours per day and the sky moves on from noon. The
+/// value is a whole tick count and a malformed one refuses by name rather than falling back.
+fn boot_tick_from(text: Option<&str>) -> Result<u64, String> {
+    match text {
+        None => Ok(TICK),
+        Some(text) => text.trim().parse::<u64>().map_err(|_| {
+            format!("SHPLOINGUS_TICK must be a whole tick number (TICKS_PER_DAY / 2 = 108000 is noon), not {text:?}")
+        }),
+    }
+}
+
+fn boot_tick() -> u64 {
+    match std::env::var("SHPLOINGUS_TICK") {
+        Ok(text) => match boot_tick_from(Some(&text)) {
+            Ok(tick) => tick,
+            Err(why) => {
+                eprintln!("shploingus: {why}");
+                std::process::exit(2);
+            }
+        },
+        Err(_) => TICK,
+    }
+}
+
 /// **A held pose** — `SHPLOINGUS_EYE="x,y,z[,pitch_deg]"`, in metres and degrees.
 ///
 /// The demo's walk is frame-rate driven, so the ghost's path — and every defect that depends on
@@ -2356,7 +2386,7 @@ impl App {
             changes_seen: 0,
             window_floor: None,
             corner_refusals_seen: 0,
-        clock: Clock::at(TICK),
+        clock: Clock::at(boot_tick()),
         tick_driver: voxel_work::TickDriver::full()
             .expect("the default pipeline and its horizons validate"),
         process: voxel_shapers::process::ProcessScheduler::world_defaults()
@@ -5964,6 +5994,22 @@ mod tests {
             now,
             None
         ));
+    }
+
+    /// **`SHPLOINGUS_TICK` pins the boot tick or refuses by name.** Unset is the shipped morning
+    /// tick; a number is that tick; noon is `TICKS_PER_DAY / 2` = 108000; anything else is refused.
+    #[test]
+    fn the_boot_tick_pin_takes_a_whole_tick_and_refuses_anything_else() {
+        assert_eq!(boot_tick_from(None), Ok(TICK));
+        assert_eq!(boot_tick_from(Some("108000")), Ok(108000));
+        assert_eq!(
+            voxel_shapers::climate::TICKS_PER_DAY / 2,
+            108000,
+            "noon is 108000 ticks"
+        );
+        let why = boot_tick_from(Some("noon")).expect_err("a word is not a tick");
+        assert!(why.contains("SHPLOINGUS_TICK"), "the refusal names the pin: {why}");
+        assert!(boot_tick_from(Some("-1")).is_err(), "a negative tick is not a tick");
     }
 
     /// **A refused cell is not blacklisted.** The worker sends no refusal, so the only memory of

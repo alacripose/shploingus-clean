@@ -2026,7 +2026,9 @@ divergences\t0
         // (the trust boundary), `voxel-axis-mcp` (the authority layer) and `voxel-axis-balance` (the
         // CPU/GPU census) each add a row of six, and the grid is the crate table's rather than a
         // second list, so this number moved with `CRATE_COUNT` and nothing else in this file did.
-        assert_eq!(AXIS_SUBJECT_COUNT, 203, "29 crates x 7 axes");
+        // **29 → 30 crates**: `voxel-far-wasm` (the browser client target, commit `52ed003`) joins
+        // the census table (PATCH-097), so the axis grid is 30 × 7.
+        assert_eq!(AXIS_SUBJECT_COUNT, 210, "30 crates x 7 axes");
         // **80 → 86 → 98 → 105 → 128 → 152 → 164 → 170 → 176 → 182 → 188.** The six declared numbers
         // join the vocabulary, then the doc stage adds a sixth axis, then the civilian ladders, then
         // the bridge's surface, then the four crates the census was not measuring, then the two axis
@@ -2034,7 +2036,7 @@ divergences\t0
         // and printed by the gate rather than living in a module nothing calls. A literal, so an arm
         // added without its rows does not compile.
         assert_eq!(
-            SUBJECT_COUNT, 262,
+            SUBJECT_COUNT, 269,
             "161 axis subjects + 20 features + the recipe + 6 declared numbers + 7 civilian \
              ladders + 23 tool rows — the bridge's surface, so a capability is a decided subject \
              rather than a table beside the seam"

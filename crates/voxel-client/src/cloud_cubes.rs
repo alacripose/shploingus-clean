@@ -80,7 +80,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use voxel_mesh::{Node, SparseVoxelOctree};
 use voxel_model::{Face, MaterialId, SUBVOXEL_SIDE};
-use voxel_shapers::clouds::TROPOPAUSE_M;
+use voxel_shapers::clouds::{STORM_OVERSHOOT_M, TROPOPAUSE_M};
 
 use crate::cloud_field::{
     cloud_transmittance, density_of, CloudField, CLOUD_COLUMNS, CLOUD_COLUMN_M, CLOUD_SAMPLE_M,
@@ -399,7 +399,7 @@ fn domain_corner_m(field: &CloudField) -> [f64; 3] {
     let snap = |metres: f64| (metres / CLOUD_SAMPLE_M).floor() * CLOUD_SAMPLE_M;
     [
         snap((first[0] + last[0]) / 2.0 - half),
-        snap(TROPOPAUSE_M / 2.0 - half),
+        snap((TROPOPAUSE_M + STORM_OVERSHOOT_M) / 2.0 - half),
         snap((first[1] + last[1]) / 2.0 - half),
     ]
 }
@@ -499,11 +499,11 @@ fn classify(
     ];
     let hi = [lo[0] + side_m, lo[1] + side_m, lo[2] + side_m];
 
-    // **The bound is the model's own ceiling.** At and above the tropopause the model condenses
-    // nothing (`clouds` clamps every column's top to it), so the whole box above it is empty and
-    // the recursion stops without asking the field at all. This is the atmosphere of the cuboid
-    // globe doing the bounding — not a row count.
-    if lo[1] >= TROPOPAUSE_M {
+    // **The bound is the model's own ceiling.** At and above the tropopause plus its storm
+    // overshoot the model condenses nothing (`clouds` caps every column's top there), so the
+    // whole box above it is empty and the recursion stops without asking the field at all.
+    // This is the atmosphere of the cuboid globe doing the bounding — not a row count.
+    if lo[1] >= TROPOPAUSE_M + STORM_OVERSHOOT_M {
         return;
     }
 
@@ -1486,7 +1486,7 @@ mod tests {
         // The domain brackets the tropopause, and it is the cube the constant says it is.
         let corner = cubes.domain_corner_m;
         assert!(
-            corner[1] < 0.0 && corner[1] + CLOUD_DOMAIN_M > TROPOPAUSE_M,
+            corner[1] < 0.0 && corner[1] + CLOUD_DOMAIN_M > TROPOPAUSE_M + STORM_OVERSHOOT_M,
             "the domain does not bracket the model's own ceiling: {corner:?}"
         );
         assert_eq!(
@@ -1509,7 +1509,7 @@ mod tests {
                 corner[2] + origin[2] as f64 * cubes.cell_m,
             ];
             assert!(
-                lo[1] < TROPOPAUSE_M,
+                lo[1] < TROPOPAUSE_M + STORM_OVERSHOOT_M,
                 "a cloud cell was written above the model's own ceiling: {lo:?}"
             );
             assert!(

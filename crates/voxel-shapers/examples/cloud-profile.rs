@@ -14,7 +14,7 @@
 //! from, which is the number the rain fill interface depends on.
 
 use voxel_shapers::climate::TICKS_PER_DAY;
-use voxel_shapers::clouds::{self, CloudKind};
+use voxel_shapers::clouds::{self, CloudGenus, CloudKind};
 use voxel_shapers::spec::{Config, WorldSpec};
 use voxel_shapers::terrain;
 use voxel_shapers::weather;
@@ -29,6 +29,12 @@ const HALF_EXTENT_M: f64 = 10_000.0;
 const STEP_M: f64 = 250.0;
 /// Columns per axis: `(2 · HALF_EXTENT / STEP) + 1`.
 const GRID: usize = 81;
+
+/// The guide's high-cloud base, 6 km real at 1 voxel = 8 m, in engine metres. A
+/// cumulonimbus with a base this high is an **anvil** (the storm's outflow aloft), not a
+/// surface-rooted tower. Named here because the model's own copy is private and the
+/// measurement must classify columns the same way an observer does.
+const HIGH_BASE_AGL_M: f64 = 750.0;
 
 fn main() {
     let raw = std::env::args().nth(1);
@@ -88,7 +94,22 @@ fn main() {
         let mut stratus = 0usize;
         let mut base_min = f64::INFINITY;
         let mut base_max = f64::NEG_INFINITY;
+        let mut base_sum = 0.0;
         let mut top_max = f64::NEG_INFINITY;
+        let mut top_sum = 0.0;
+        let mut depth_max = f64::NEG_INFINITY;
+        let mut cb_tower = 0usize;
+        let mut tower_top_max = 0.0f64;
+        let mut tower_at = (0.0f64, 0.0f64);
+        let mut cb_deep = 0usize;
+        let mut cb_anvil = 0usize;
+        let mut anvil_core_far = 0.0f64;
+        let mut anvil_xmin = f64::INFINITY;
+        let mut anvil_xmax = f64::NEG_INFINITY;
+        let mut anvil_zmin = f64::INFINITY;
+        let mut anvil_zmax = f64::NEG_INFINITY;
+        let mut anvil_top_max = f64::NEG_INFINITY;
+        let mut max_onset = 0.0f64;
         let mut water_sum = 0.0;
         let mut columns = 0usize;
         let mut genera: std::collections::BTreeMap<&'static str, usize> =
@@ -100,6 +121,7 @@ fn main() {
             for j in 0..GRID {
                 let x = i as f64 * STEP_M - HALF_EXTENT_M;
                 let z = j as f64 * STEP_M - HALF_EXTENT_M;
+                max_onset = max_onset.max(weather::onset(&spec, x, z, tick));
                 if let Some(column) = clouds::cloud_column(&spec, x, z, tick) {
                     match column.kind {
                         CloudKind::Fog => fog += 1,
@@ -111,16 +133,41 @@ fn main() {
                         *fronts.entry(front.kind.name()).or_insert(0) += 1;
                     }
                     let ground = voxel_shapers::terrain::elevation_m(&spec, x, z);
+                    let base_agl = column.base_m - ground;
                     if column
                         .genus
                         .envelope()
-                        .holds(column.base_m - ground, column.top_m - ground)
+                        .holds(base_agl, column.top_m - ground)
                     {
                         inside += 1;
                     }
                     base_min = base_min.min(column.base_m);
                     base_max = base_max.max(column.base_m);
+                    base_sum += column.base_m;
                     top_max = top_max.max(column.top_m);
+                    top_sum += column.top_m;
+                    depth_max = depth_max.max(column.top_m - column.base_m);
+                    if column.genus == CloudGenus::Cumulonimbus {
+                        if base_agl >= HIGH_BASE_AGL_M {
+                            cb_anvil += 1;
+                            anvil_xmin = anvil_xmin.min(x);
+                            anvil_xmax = anvil_xmax.max(x);
+                            anvil_zmin = anvil_zmin.min(z);
+                            anvil_zmax = anvil_zmax.max(z);
+                            anvil_top_max = anvil_top_max.max(column.top_m);
+                            if let Some(distance) = clouds::storm_core_distance_m(&spec, x, z, tick) {
+                                anvil_core_far = anvil_core_far.max(distance);
+                            }
+                        } else if clouds::is_storm_core(&spec, x, z, tick) {
+                            cb_tower += 1;
+                            if column.top_m > tower_top_max {
+                                tower_top_max = column.top_m;
+                                tower_at = (x, z);
+                            }
+                        } else {
+                            cb_deep += 1;
+                        }
+                    }
                     water_sum += column.water;
                     columns += 1;
                 }
@@ -132,13 +179,63 @@ fn main() {
         );
         if columns > 0 {
             println!(
-                "  base {base_min:.0} … {base_max:.0} m, top to {top_max:.0} m, mean water {:.2}",
+                "  base {base_min:.0} … {base_max:.0} m (mean {:.0}), top to {top_max:.0} m (mean {:.0}), mean water {:.2}",
+                base_sum / columns as f64,
+                top_sum / columns as f64,
                 water_sum / columns as f64
             );
+            println!(
+                "  vertical extent (engine m; ×8 = real m): deepest {:.0} m ({:.1} km real), top max {:.0} m ({:.1} km real)",
+                depth_max,
+                depth_max * 8.0 / 1000.0,
+                top_max,
+                top_max * 8.0 / 1000.0
+            );
+            let deep_note = if cb_deep > 0 {
+                " — the deep columns without anvil sit outside the 30 km real anvil radius"
+            } else {
+                ""
+            };
+            println!(
+                "  cumulonimbus: {cb_tower} tower core(s), {cb_deep} deep column(s) without anvil, {cb_anvil} anvil column(s) (base above {} m AGL above datum){deep_note}",
+                HIGH_BASE_AGL_M
+            );
+            if cb_tower > 0 {
+                println!(
+                    "  tallest tower core at ({:.0}, {:.0}) engine m, top {:.0} engine m ({:.1} km real)",
+                    tower_at.0,
+                    tower_at.1,
+                    tower_top_max,
+                    tower_top_max * 8.0 / 1000.0
+                );
+            }
+            if cb_tower > 0 && cb_anvil > 0 {
+                println!(
+                    "  anvil footprint: {cb_anvil} column(s) vs {cb_tower} tower core(s) ({:.1}× the core); farthest anvil column {:.0} m ({:.1} km real) from a tower core on the model's core lattice (radius 30 km real)",
+                    cb_anvil as f64 / cb_tower as f64,
+                    anvil_core_far,
+                    anvil_core_far * 8.0 / 1000.0
+                );
+            }
+            if cb_anvil > 0 {
+                println!(
+                    "  anvil spread: {:.0} m in x × {:.0} m in z (engine), top to {:.0} m ({:.1} km real)",
+                    anvil_xmax - anvil_xmin,
+                    anvil_zmax - anvil_zmin,
+                    anvil_top_max,
+                    anvil_top_max * 8.0 / 1000.0
+                );
+            }
+            println!("  max onset over the square at {label}: {max_onset:.3}");
             println!("  genera: {genera:?}");
             println!("  fronts: {fronts:?}");
+            let anvil_note = if cb_anvil > 0 {
+                " — anvil columns sit outside the low cumulonimbus base band"
+            } else {
+                ""
+            };
             println!(
-                "  inside their genus's envelope: {inside} of {columns} ({} %)",
+                "  inside their genus's envelope: {inside} of {columns} ({} %){anvil_note}",
                 inside * 100 / columns
             );
         } else {

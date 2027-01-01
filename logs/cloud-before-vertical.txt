@@ -1,0 +1,36 @@
+seed 2468 (written 2468 (default))
+config: sea 16 m, base 16 m, relief 40 m
+
+LCL over a 20 km square at noon (6561 columns): min 52 m, mean 151 m, max 378 m
+LCL over a 20 km square at midnight (6561 columns): min 1 m, mean 100 m, max 327 m
+clouds at noon: 1196 of 6561 columns (fog 0, cumulus 259, stratus 937)
+  base 66 … 824 m (mean 432), top to 970 m (mean 678), mean water 0.10
+  vertical extent (engine m; ×8 = real m): deepest 562 m (4.5 km real), top max 970 m (7.8 km real)
+  cumulonimbus: 0 tower column(s), 0 anvil column(s) (base above 750 m AGL above datum)
+  max onset over the square at noon: 0.435
+  genera: {"Ac": 196, "As": 169, "Cc": 20, "Ci": 7, "Cs": 18, "Cu": 259, "Ns": 527}
+  fronts: {"cold front": 220, "stationary front": 127, "warm front": 813}
+  inside their genus's envelope: 836 of 1196 (69 %)
+clouds at midnight: 2077 of 6561 columns (fog 1, cumulus 0, stratus 2076)
+  base 15 … 836 m (mean 542), top to 914 m (mean 795), mean water 0.16
+  vertical extent (engine m; ×8 = real m): deepest 562 m (4.5 km real), top max 914 m (7.3 km real)
+  cumulonimbus: 0 tower column(s), 0 anvil column(s) (base above 750 m AGL above datum)
+  max onset over the square at midnight: 0.471
+  genera: {"Ac": 417, "As": 683, "Cc": 91, "Ci": 132, "Cs": 56, "Ns": 697, "St": 1}
+  fronts: {"stationary front": 280, "warm front": 1649}
+  inside their genus's envelope: 1828 of 2077 (88 %)
+coupling at noon: 750 of 750 raining columns have a cloud
+world sweep (100 km, 1 km step): moisture max 0.780 at (-18000.0, 17000.0)
+  clouds at midnight over 10201 columns: fog 1, cumulus 0, stratus 3214
+  wettest column at midnight: RH 0.780, T 13.4 °C (dew 13.6 °C), night LCL 0 m, cloud Some(Fog)
+
+rainy column (-10000, -4250) over one day:
+  tick      0 (): clear
+  tick  27000 (): clear
+  tick  54000 (): clear
+  tick  81000 (): clear
+  tick 108000 (noon): stratus
+  tick 135000 (): clear
+  tick 162000 (): clear
+  tick 189000 (): clear
+  surface on the ground: 18.0 m, LCL noon 170 m

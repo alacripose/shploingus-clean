@@ -1,0 +1,134 @@
+cloud cadence cost on the Debian box — the noon play run of branch tovah/cloud-towers at 60fd3b8a
+Recorded 2027-01-01 by Marlowe (Debian box, root shell on DISPLAY :0) from the two runs asked for in
+logs/collisions/2027-01-01-tovah-cloud-towers.jsonl item 14 (owed commons row, request-debian-desktop-run).
+Not a commons row: the Basement Chat commons route was not used; this file is the kept reading.
+
+## The question this number answers
+
+PATCH-097 §3 pins the clock with SHPLOINGUS_TICK=108000 (noon). That pin decides *when* the sky is
+drawn; it does not say whether the sky can be played. The number that decides that is the cloud
+worker's derivation time per cloud cadence, read from the game's own `cloud\t<tick>\t...` lines.
+
+## What was run
+
+Binary: /srv/scratch/cloud-towers-run/target/release/shploingus, 16,945,496 bytes, built 04:44 from
+HEAD 60fd3b8a (branch tovah/cloud-towers). Renderer line: "shploingus on NVIDIA GeForce GTX 1060 6GB
+(Vulkan) — 8 worker threads, window 605×11 chunks, 256 MB ceiling".
+Run 1: /srv/scratch/cloud-towers-run/run1.sh, output run1.out, frames capture/ (571 frames, ticks
+108002..108919). Run 2: run2.out, frames capture2/ (1168 frames, ticks 108002..109570). Both runs
+were ended by the harness after the game had run on (not a crash line): each run1.err/run2.err ends
+on the same refused judgement write (logs/laya-decisions/laya-0265.musli: Permission denied, refused
+rather than overwritten) — the game continued drawing frames after that refusal.
+Env: SHPLOINGUS_TICK=108000 SHPLOINGUS_EYE="5000,900,-700,12" SHPLOINGUS_WALK=1
+SHPLOINGUS_WALK_SECONDS=25 SHPLOINGUS_FRAMES=1 SHPLOINGUS_CAPTURE_DIR capture|capture2 DISPLAY=:0.
+
+## The cadence cost — the 25.6 s figure
+
+The cloud is derived on its own thread once per cloud cadence. `voxel_client::cloud_cubes::cadence_ticks()`
+is `Cadence::Sediment.period_ticks()` = **20 ticks** (crates/voxel-shapers/src/stages.rs:101), and at
+TICK_HZ = 20 that is **one cadence per 1.0 s of game time**. Each line is `field + tree = total` ms
+for the cloud field and its cube tree on the Debian box:
+
+run 1 (run1.out, 4 cadences; ticks 108000..108060):
+  t108000  field 38778.7 ms + tree 690.6 ms = 39469.3 ms  (42461 cells, 18418 records)
+  t108020  field 25485.5 ms + tree 167.3 ms = 25652.7 ms  (41867 cells, 17902 records)  <- 25.6 s
+  t108040  field 25435.5 ms + tree 198.5 ms = 25633.9 ms  (41840 cells, 18145 records)  <- 25.6 s
+  t108060  field 17928.8 ms + tree 149.1 ms = 18077.8 ms  (41838 cells, 18249 records)
+  mean of the four: 27.21 s; mean of the two middle cadences: 25.64 s
+
+run 2 (run2.out, 6 cadences; ticks 108000..108100):
+  t108000  field 45202.1 ms + tree 270.6 ms = 45472.7 ms  (42461 cells, 18418 records)
+  t108020  field 28946.9 ms + tree 388.5 ms = 29335.3 ms  (41867 cells, 17902 records)
+  t108040  field 24343.8 ms + tree 198.2 ms = 24542.0 ms  (41840 cells, 18145 records)
+  t108060  field 22848.0 ms + tree 206.0 ms = 23054.0 ms  (41838 cells, 18249 records)
+  t108080  field 16416.7 ms + tree 143.8 ms = 16560.5 ms  (42064 cells, 18049 records)
+  t108100  field 15704.2 ms + tree 147.2 ms = 15851.5 ms  (43481 cells, 17922 records)
+  mean of the six: **25.8 s**
+
+**The 25.6 s per cadence figure is the middle of run 1: 25 652.7 ms and 25 633.9 ms per 20-tick
+cadence (run 2's six mean 25.8 s; the first cadence of each run is the dearest, 39.5 s and 45.5 s).**
+The field is 16.4-28.9 s of it; the tree is 0.14-0.69 s. It runs **off the frame thread**
+(crates/shploingus/src/main.rs:1636 `CloudWorker`, :2094-2176), so it is not a single frame stall.
+
+## What it means for play on this box
+
+* A cadence is due every 20 ticks = **1.0 s of game time at TICK_HZ 20**, and takes **15.9-45.5 s**
+  of wall time (mean 25.8 s) — **16-45x longer than its own period**. The worker therefore lags
+  the clock: a new tree cannot arrive once per game-second.
+* The frame thread keeps drawing while the worker runs; frames are paced by their own cost, not by
+  the cadence. Measured over capture2/frames.tsv: 1168 frames, ticks 108002..109570 over 103.4 s
+  wall = **15.2 ticks/s** against the 20 ticks/s clock (run 1: 571 frames, 108002..108919 over
+  57.7 s = 15.9 ticks/s); frame-rate lines in run2.out read 12-16 fps, frame-summary mean 70-78 ms
+  (roster+judge+scene+shell+draw; e.g. `draw 50.0-54.1 ms` at 4x MSAA 2560x1440 class window).
+  So the clock is not held at 20 ticks/s, and the cloud picture is the cross-fade join of the two
+  most recent derivations (main.rs:4448-4464), which at a 25 s derivation against a 1 s cadence
+  means the picture shown is always a join of old derivations.
+* **Verdict for the record: the cloud sky as of 60fd3b8a is not playable in real time on the Debian
+  box.** On this box the cloud derivation costs 25.6 s (run 1 middle cadences; 25.8 s run 2 mean)
+  per 20-tick cadence against a 1.0 s cadence period, 16-45x over budget. This is a reading of this
+  binary on this box (GTX 1060 6GB, Vulkan, 8 worker threads); no other box was measured here.
+## Addendum 2027-01-01 — was the cloud drawn at all? Yes, from 45.5 s, and the worker never caught up
+
+Measured from run2.out (same binary, same env, SHPLOINGUS_TICK=108000, eye 5000,900,-700 pitch 12).
+Frames are capture2/f-0001..f-1167.ppm, 1280x720, wall clock in capture2/frames.tsv.
+
+* **First cloud on screen at tick 108690, wall 45.5 s.** The cloud worker's first derivation
+  (`t108000`, 45 472.7 ms) is logged at run2.out:2909 and the status line switches from
+  `0 cloud rect(s)` to `18418 cloud rect(s)` at run2.out:2924, at frame 464 (tick 108690).
+  Over the left-sky window (x 60..360, y 330..470, 4 px steps) the pixel luminance std goes
+  13.49 -> 13.83 (f-0455) -> 15.16 (f-0464) -> 22.59 (f-0476) and holds at 22.7 through f-1167.
+  That ramp is exactly one cadence of 20 ticks: `fade_weight` reaches 1 at 20 ticks
+  (cloud_cubes.rs:275, cadence_ticks = Cadence::Sediment.period_ticks() = 20). At the measured
+  15.2 ticks/s a cadence is 1.32 s wall, hence ticks 108690..108710 = frames 464..476.
+  Before f-0464 the sky is the smooth gradient (std 13.5, identical to f-0235/f-0519 centre).
+* **The later trees joined as new rect counts, not as a visible jump.** Status line: 18418 ->
+  36320 rect(s) at run2.out:3888 (near tick 109219) -> 36047 at run2.out:4341 (near tick 109490).
+  The left-sky std stays ~22.7 across both, so the second and third trees are a cross-fade of
+  nearly the same picture at this eye, not a pop.
+* **The worker never caught up, so the picture is always the first tree's sky.** Six derivations
+  were logged in 103 s of play: t108000 (45.5 s), t108020 (29.3 s), t108040 (24.5 s),
+  t108060 (23.1 s), t108080 (16.6 s), t108100 (15.9 s). By the end of the run the clock was at
+  109570, i.e. 73 cadences had fallen due while the worker had finished six of them (t108000
+  ..t108100, the last 1470 ticks = 73.5 cadences stale). A 20-tick cadence at 15.2 ticks/s is
+  1.32 s wall; the median derivation is 23.8 s, about 18x its period.
+* This addendum corrects any reading that took the early frames (f-0001..f-0463) as the whole
+  run: the sky is empty for the first 45.5 s because the first tree is still being derived, and
+  the cloud is visible (left of frame at this eye) for the rest of the run. The 25.6 s/cadence
+  verdict in the body above is unchanged.
+
+## Addendum 2027-01-01 — the eye pin is not held from frame 0: the first ~32 s are at the spawn eye
+
+The env line and the addendum above describe the run at the pinned eye `5000,900,-700,12`.
+Measured from each run's own frame trace (`frames.tsv`: frame, wall ms, x, y, z, yaw, pitch,
+tick) that is true only **after the window has settled**: `SHPLOINGUS_EYE` is applied inside the
+walk branch of `App` (crates/shploingus/src/main.rs:3739-3760), which arms only once
+`settled` — `streamer.len() + streamer.stale_len() == window().count()` — i.e. 605/605 chunks
+resident around the eye the game booted at.
+
+| run | frames at spawn eye | last spawn frame | first pinned frame | jump |
+|---|---|---|---|---|
+| capture (run 1) | f-0000..f-0233 | f-0233, tick 108444, wall 31.81 s | f-0234, tick 108446, wall 31.98 s | 5.11 km |
+| capture2 (run 2) | f-0000..f-0227 | f-0227, tick 108436, wall 32.41 s | f-0228, tick 108438, wall 32.59 s | 5.11 km |
+
+* **Spawn eye** `0.50000, 19.62000, -95.50000` (chunk `[0, 0, -3]`, yaw 0, pitch -4.58°);
+  **pinned eye** `5000, 900, -700`, pitch 12° (chunk `[156, 28, -22]`). The trace columns switch
+  in one frame with no interpolation: the jump is 5 112.3 m.
+* **The jump evicts the whole window.** On the first pump after the centre moves, every chunk
+  outside the new window is released (`crates/voxel-work/src/stream.rs:860-905`, `evicted += 1`
+  per mesh outside `window.contains(centre, p)`), and the status line reports `evicted 605` at
+  `38.6 MB` scratch: run1.out:2392 (after the seam), run2.out:2462 (same). Coincident log lines:
+  run 2 map `284 resident` at t108434 → `0 resident` at t108440 (run2.out:2444→2450); the eye in
+  the status line was already walking to `x=5000 z=-700` (run2.out:2459).
+* **The window refills from zero and is full again within ~7 s**: run 2 reaches `605/605 chunks`
+  at run2.out:2669, tick ~108570, wall 39.55 s — 6.96 s after the jump. Between f-0228 and
+  f-0321 the world drawn is the new place refilling; `evicted 605` is the reading of that, not a
+  streaming defect.
+* **What this does not change.** The cloud onset (f-0464, tick 108690, wall 45.57 s) and the
+  luminance ramp (std 13.5 → 22.7 over f-0455..f-0476) were all measured at the pinned eye:
+  f-0228 onward. The std baseline 13.5 is the pinned-eye empty sky at f-0230/f-0455; the
+  spawn-eye frames f-0000..f-0227 have a different, terrain-filled sky (left-sky std 40.2 at
+  f-0227) and are not comparable with them. The 25.6 s/cadence verdict and the "not drawn until
+  45.5 s" finding are unchanged.
+* Also corrected: the frame traces start at tick 108000 (f-0000), not 108002; capture has 572
+  rows f-0000..f-0571 (ticks 108000..108919, 57.8 s) and capture2 has 1169 rows
+  f-0000..f-1168 (ticks 108000..109570, 103.4 s).

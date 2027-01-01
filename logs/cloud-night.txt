@@ -1,0 +1,40 @@
+seed 2468 (written 2468 (default))
+config: sea 16 m, base 16 m, relief 40 m
+
+LCL over a 20 km square at noon (6561 columns): min 52 m, mean 151 m, max 378 m
+LCL over a 20 km square at midnight (6561 columns): min 1 m, mean 100 m, max 327 m
+clouds at noon: 1196 of 6561 columns (fog 0, cumulus 259, stratus 937)
+  base 66 … 1437 m (mean 521), top to 1533 m (mean 900), mean water 0.11
+  vertical extent (engine m; ×8 = real m): deepest 1434 m (11.5 km real), top max 1533 m (12.3 km real)
+  cumulonimbus: 10 tower core(s), 5 deep column(s) without anvil, 92 anvil column(s) (base above 750 m AGL above datum) — the deep columns without anvil sit outside the 30 km real anvil radius
+  anvil footprint: 92 column(s) vs 10 tower core(s) (9.2× the core); farthest anvil column 3354 m (26.8 km real) from a tower core on the model's core lattice (radius 30 km real)
+  anvil spread: 19750 m in x × 19750 m in z (engine), top to 1487 m (11.9 km real)
+  max onset over the square at noon: 0.435
+  genera: {"Ac": 196, "As": 169, "Cb": 107, "Cc": 17, "Ci": 7, "Cs": 21, "Cu": 152, "Ns": 527}
+  fronts: {"cold front": 220, "stationary front": 127, "warm front": 813}
+  inside their genus's envelope: 627 of 1196 (52 %) — anvil columns sit outside the low cumulonimbus base band
+clouds at midnight: 2077 of 6561 columns (fog 1, cumulus 42, stratus 2034)
+  base 15 … 1364 m (mean 550), top to 1528 m (mean 907), mean water 0.15
+  vertical extent (engine m; ×8 = real m): deepest 1474 m (11.8 km real), top max 1528 m (12.2 km real)
+  cumulonimbus: 10 tower core(s), 7 deep column(s) without anvil, 14 anvil column(s) (base above 750 m AGL above datum) — the deep columns without anvil sit outside the 30 km real anvil radius
+  anvil footprint: 14 column(s) vs 10 tower core(s) (1.4× the core); farthest anvil column 572 m (4.6 km real) from a tower core on the model's core lattice (radius 30 km real)
+  anvil spread: 16000 m in x × 13500 m in z (engine), top to 1486 m (11.9 km real)
+  max onset over the square at midnight: 0.471
+  genera: {"Ac": 417, "As": 683, "Cb": 31, "Cc": 82, "Ci": 113, "Cs": 84, "Cu": 11, "Ns": 655, "St": 1}
+  fronts: {"stationary front": 280, "warm front": 1649}
+  inside their genus's envelope: 1604 of 2077 (77 %) — anvil columns sit outside the low cumulonimbus base band
+coupling at noon: 750 of 750 raining columns have a cloud
+world sweep (100 km, 1 km step): moisture max 0.780 at (-18000.0, 17000.0)
+  clouds at midnight over 10201 columns: fog 1, cumulus 56, stratus 3158
+  wettest column at midnight: RH 0.780, T 13.4 °C (dew 13.6 °C), night LCL 0 m, cloud Some(Fog)
+
+rainy column (-10000, -4250) over one day:
+  tick      0 (): clear
+  tick  27000 (): clear
+  tick  54000 (): clear
+  tick  81000 (): clear
+  tick 108000 (noon): stratus
+  tick 135000 (): clear
+  tick 162000 (): clear
+  tick 189000 (): clear
+  surface on the ground: 18.0 m, LCL noon 170 m

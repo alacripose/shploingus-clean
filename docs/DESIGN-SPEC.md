@@ -136,6 +136,16 @@ The axis crates are one layer, and each row is a question the tree asks about it
 | `voxel-axis-mcp` | the authority an agent speaks through, and what a grant permits |
 | `voxel-axis-balance` | how much of this tree is CPU and GPU code, and which public visual items reach no renderer |
 
+### 3.2 The browser client target
+
+The far terrain mesher is compiled a second time for `wasm32-unknown-unknown`, from the same
+source files the desktop client uses, so a browser with no GPU of its own draws the family's far
+field rather than a reimplementation of it (commit `52ed003`).
+
+| crate | the question it answers |
+|---|---|
+| `voxel-far-wasm` | the far terrain mesher compiled for WebAssembly: it includes `voxel-client`'s own `lod.rs` and `far_terrain.rs` by path and exports a flat quad buffer for a browser with no `wgpu` or window |
+
 ## 4. The spec sections (SPEC-1 … SPEC-11)
 
 All kept except **SPEC-10, retired by user ruling.** The two that bind this repo
